@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -55,19 +55,21 @@ export const MarketingCreateEmailTemplateRequest$outboundSchema: z.ZodType<
   MarketingCreateEmailTemplateRequest$Outbound,
   z.ZodTypeDef,
   MarketingCreateEmailTemplateRequest
-> = z.object({
-  marketingCreateEmailTemplateRequestDto:
-    shared.MarketingCreateEmailTemplateRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
     marketingCreateEmailTemplateRequestDto:
-      "MarketingCreateEmailTemplateRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+      shared.MarketingCreateEmailTemplateRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      marketingCreateEmailTemplateRequestDto:
+        "MarketingCreateEmailTemplateRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function marketingCreateEmailTemplateRequestToJSON(
   marketingCreateEmailTemplateRequest: MarketingCreateEmailTemplateRequest,
@@ -84,21 +86,23 @@ export const MarketingCreateEmailTemplateResponse$inboundSchema: z.ZodType<
   MarketingCreateEmailTemplateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  CreateResult: shared.CreateResult$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "CreateResult": "createResult",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    CreateResult: shared.CreateResult$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "CreateResult": "createResult",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function marketingCreateEmailTemplateResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -108,13 +108,16 @@ export const IamListResourceUsersQueryParamFilter$outboundSchema: z.ZodType<
   IamListResourceUsersQueryParamFilter$Outbound,
   z.ZodTypeDef,
   IamListResourceUsersQueryParamFilter
-> = z.object({
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function iamListResourceUsersQueryParamFilterToJSON(
   iamListResourceUsersQueryParamFilter: IamListResourceUsersQueryParamFilter,
@@ -148,32 +151,35 @@ export const IamListResourceUsersRequest$outboundSchema: z.ZodType<
   IamListResourceUsersRequest$Outbound,
   z.ZodTypeDef,
   IamListResourceUsersRequest
-> = z.object({
-  prefer: z.string().optional(),
-  cursor: z.nullable(z.string()).optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => IamListResourceUsersQueryParamFilter$outboundSchema),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  resourceId: z.string(),
-  resourceType: z.string(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    resourceId: "resource_id",
-    resourceType: "resource_type",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    cursor: z.nullable(z.string()).optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => IamListResourceUsersQueryParamFilter$outboundSchema),
+    ).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    resourceId: z.string(),
+    resourceType: z.string(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      resourceId: "resource_id",
+      resourceType: "resource_type",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function iamListResourceUsersRequestToJSON(
   iamListResourceUsersRequest: IamListResourceUsersRequest,
@@ -190,21 +196,23 @@ export const IamListResourceUsersResponse$inboundSchema: z.ZodType<
   IamListResourceUsersResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  IamUsersPaginated: shared.IamUsersPaginated$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "IamUsersPaginated": "iamUsersPaginated",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    IamUsersPaginated: shared.IamUsersPaginated$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "IamUsersPaginated": "iamUsersPaginated",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function iamListResourceUsersResponseFromJSON(
   jsonString: string,

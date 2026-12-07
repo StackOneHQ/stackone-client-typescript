@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -114,16 +114,19 @@ export const HrisListEmployeesQueryParamFilter$outboundSchema: z.ZodType<
   HrisListEmployeesQueryParamFilter$Outbound,
   z.ZodTypeDef,
   HrisListEmployeesQueryParamFilter
-> = z.object({
-  email: z.nullable(z.string()).optional(),
-  employeeNumber: z.nullable(z.string()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    employeeNumber: "employee_number",
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.nullable(z.string()).optional(),
+    employeeNumber: z.nullable(z.string()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      employeeNumber: "employee_number",
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function hrisListEmployeesQueryParamFilterToJSON(
   hrisListEmployeesQueryParamFilter: HrisListEmployeesQueryParamFilter,
@@ -156,29 +159,32 @@ export const HrisListEmployeesRequest$outboundSchema: z.ZodType<
   HrisListEmployeesRequest$Outbound,
   z.ZodTypeDef,
   HrisListEmployeesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  expand: z.nullable(z.string()).optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => HrisListEmployeesQueryParamFilter$outboundSchema),
-  ).optional(),
-  include: z.nullable(z.string()).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    expand: z.nullable(z.string()).optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => HrisListEmployeesQueryParamFilter$outboundSchema),
+    ).optional(),
+    include: z.nullable(z.string()).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListEmployeesRequestToJSON(
   hrisListEmployeesRequest: HrisListEmployeesRequest,
@@ -193,21 +199,23 @@ export const HrisListEmployeesResponse$inboundSchema: z.ZodType<
   HrisListEmployeesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  EmployeesPaginated: shared.EmployeesPaginated$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "EmployeesPaginated": "employeesPaginated",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    EmployeesPaginated: shared.EmployeesPaginated$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "EmployeesPaginated": "employeesPaginated",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisListEmployeesResponseFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { GuideStepMeta, GuideStepMeta$inboundSchema } from "./guidestepmeta.js";
@@ -50,11 +50,13 @@ export type GuideSectionMeta = {
 };
 
 /** @internal */
-export const Image$inboundSchema: z.ZodType<Image, z.ZodTypeDef, unknown> = z
-  .object({
-    alt: z.string(),
-    src: z.string(),
-  });
+export const Image$inboundSchema: z.ZodType<Image, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      alt: z.string(),
+      src: z.string(),
+    })
+  );
 
 export function imageFromJSON(
   jsonString: string,
@@ -71,14 +73,16 @@ export const GuideSectionMeta$inboundSchema: z.ZodType<
   GuideSectionMeta,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  applicableScopes: z.nullable(z.array(z.string())).optional(),
-  content: z.string(),
-  image: z.nullable(z.lazy(() => Image$inboundSchema)).optional(),
-  list: z.nullable(z.array(z.string())).optional(),
-  steps: z.nullable(z.array(GuideStepMeta$inboundSchema)).optional(),
-  title: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    applicableScopes: z.nullable(z.array(z.string())).optional(),
+    content: z.string(),
+    image: z.nullable(z.lazy(() => Image$inboundSchema)).optional(),
+    list: z.nullable(z.array(z.string())).optional(),
+    steps: z.nullable(z.array(GuideStepMeta$inboundSchema)).optional(),
+    title: z.string(),
+  })
+);
 
 export function guideSectionMetaFromJSON(
   jsonString: string,

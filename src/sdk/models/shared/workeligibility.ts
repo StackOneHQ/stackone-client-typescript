@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -1678,7 +1678,7 @@ export const WorkEligibilitySchemasDocument4$inboundSchema: z.ZodType<
   WorkEligibilitySchemasDocument4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function workEligibilitySchemasDocument4FromJSON(
   jsonString: string,
@@ -1695,13 +1695,15 @@ export const WorkEligibilitySchemasDocumentSourceValue$inboundSchema: z.ZodType<
   WorkEligibilitySchemasDocumentSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => WorkEligibilitySchemasDocument4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => WorkEligibilitySchemasDocument4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function workEligibilitySchemasDocumentSourceValueFromJSON(
   jsonString: string,
@@ -1724,22 +1726,24 @@ export const WorkEligibilityCategory$inboundSchema: z.ZodType<
   WorkEligibilityCategory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => WorkEligibilitySchemasDocument4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => WorkEligibilitySchemasDocument4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function workEligibilityCategoryFromJSON(
   jsonString: string,
@@ -1756,7 +1760,7 @@ export const WorkEligibilitySchemasDocumentFileFormat4$inboundSchema: z.ZodType<
   WorkEligibilitySchemasDocumentFileFormat4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function workEligibilitySchemasDocumentFileFormat4FromJSON(
   jsonString: string,
@@ -1780,13 +1784,15 @@ export const WorkEligibilitySchemasDocumentFileFormatSourceValue$inboundSchema:
     WorkEligibilitySchemasDocumentFileFormatSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => WorkEligibilitySchemasDocumentFileFormat4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => WorkEligibilitySchemasDocumentFileFormat4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function workEligibilitySchemasDocumentFileFormatSourceValueFromJSON(
   jsonString: string,
@@ -1809,30 +1815,34 @@ export const WorkEligibilitySchemasDocumentValue$inboundSchema: z.ZodType<
   WorkEligibilitySchemasDocumentValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(WorkEligibilitySchemasDocumentValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(WorkEligibilitySchemasDocumentValue)
+);
 
 /** @internal */
 export const WorkEligibilityFileFormat$inboundSchema: z.ZodType<
   WorkEligibilityFileFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => WorkEligibilitySchemasDocumentFileFormat4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(WorkEligibilitySchemasDocumentValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => WorkEligibilitySchemasDocumentFileFormat4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(WorkEligibilitySchemasDocumentValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function workEligibilityFileFormatFromJSON(
   jsonString: string,
@@ -1849,33 +1859,36 @@ export const WorkEligibilityDocument$inboundSchema: z.ZodType<
   WorkEligibilityDocument,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  category: z.nullable(z.lazy(() => WorkEligibilityCategory$inboundSchema))
-    .optional(),
-  category_id: z.nullable(z.string()).optional(),
-  contents: z.nullable(z.array(Content$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  file_format: z.nullable(z.lazy(() => WorkEligibilityFileFormat$inboundSchema))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_url: z.nullable(z.string()).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "category_id": "categoryId",
-    "created_at": "createdAt",
-    "file_format": "fileFormat",
-    "remote_id": "remoteId",
-    "remote_url": "remoteUrl",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(z.lazy(() => WorkEligibilityCategory$inboundSchema))
+      .optional(),
+    category_id: z.nullable(z.string()).optional(),
+    contents: z.nullable(z.array(Content$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    file_format: z.nullable(
+      z.lazy(() => WorkEligibilityFileFormat$inboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_url: z.nullable(z.string()).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "category_id": "categoryId",
+      "created_at": "createdAt",
+      "file_format": "fileFormat",
+      "remote_id": "remoteId",
+      "remote_url": "remoteUrl",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function workEligibilityDocumentFromJSON(
   jsonString: string,
@@ -1892,7 +1905,7 @@ export const WorkEligibility4$inboundSchema: z.ZodType<
   WorkEligibility4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function workEligibility4FromJSON(
   jsonString: string,
@@ -1909,13 +1922,15 @@ export const WorkEligibilitySourceValue$inboundSchema: z.ZodType<
   WorkEligibilitySourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => WorkEligibility4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => WorkEligibility4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function workEligibilitySourceValueFromJSON(
   jsonString: string,
@@ -1932,29 +1947,33 @@ export const WorkEligibilityValue$inboundSchema: z.ZodType<
   WorkEligibilityValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(WorkEligibilityValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(WorkEligibilityValue)
+);
 
 /** @internal */
 export const WorkEligibilityIssuedBy$inboundSchema: z.ZodType<
   WorkEligibilityIssuedBy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => WorkEligibility4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(WorkEligibilityValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => WorkEligibility4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(WorkEligibilityValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function workEligibilityIssuedByFromJSON(
   jsonString: string,
@@ -1971,7 +1990,7 @@ export const WorkEligibilitySchemas4$inboundSchema: z.ZodType<
   WorkEligibilitySchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function workEligibilitySchemas4FromJSON(
   jsonString: string,
@@ -1988,13 +2007,15 @@ export const WorkEligibilitySchemasSourceValue$inboundSchema: z.ZodType<
   WorkEligibilitySchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => WorkEligibilitySchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => WorkEligibilitySchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function workEligibilitySchemasSourceValueFromJSON(
   jsonString: string,
@@ -2011,29 +2032,33 @@ export const WorkEligibilitySchemasValue$inboundSchema: z.ZodType<
   WorkEligibilitySchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(WorkEligibilitySchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(WorkEligibilitySchemasValue)
+);
 
 /** @internal */
 export const WorkEligibilityType$inboundSchema: z.ZodType<
   WorkEligibilityType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => WorkEligibilitySchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(WorkEligibilitySchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => WorkEligibilitySchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(WorkEligibilitySchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function workEligibilityTypeFromJSON(
   jsonString: string,
@@ -2050,31 +2075,34 @@ export const WorkEligibility$inboundSchema: z.ZodType<
   WorkEligibility,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  document: z.nullable(z.lazy(() => WorkEligibilityDocument$inboundSchema))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  issued_by: z.nullable(z.lazy(() => WorkEligibilityIssuedBy$inboundSchema))
-    .optional(),
-  number: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  sub_type: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => WorkEligibilityType$inboundSchema)).optional(),
-  valid_from: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  valid_to: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "issued_by": "issuedBy",
-    "remote_id": "remoteId",
-    "sub_type": "subType",
-    "valid_from": "validFrom",
-    "valid_to": "validTo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    document: z.nullable(z.lazy(() => WorkEligibilityDocument$inboundSchema))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    issued_by: z.nullable(z.lazy(() => WorkEligibilityIssuedBy$inboundSchema))
+      .optional(),
+    number: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    sub_type: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => WorkEligibilityType$inboundSchema))
+      .optional(),
+    valid_from: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    valid_to: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "issued_by": "issuedBy",
+      "remote_id": "remoteId",
+      "sub_type": "subType",
+      "valid_from": "validFrom",
+      "valid_to": "validTo",
+    });
+  })
+);
 
 export function workEligibilityFromJSON(
   jsonString: string,

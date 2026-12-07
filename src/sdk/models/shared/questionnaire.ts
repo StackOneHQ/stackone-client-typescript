@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Answer, Answer$inboundSchema } from "./answer.js";
@@ -26,15 +26,17 @@ export const Questionnaire$inboundSchema: z.ZodType<
   Questionnaire,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  answers: z.nullable(z.array(Answer$inboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    answers: z.nullable(z.array(Answer$inboundSchema)).optional(),
+    id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function questionnaireFromJSON(
   jsonString: string,

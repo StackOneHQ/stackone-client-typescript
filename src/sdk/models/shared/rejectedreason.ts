@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -86,7 +86,7 @@ export const RejectedReason4$inboundSchema: z.ZodType<
   RejectedReason4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function rejectedReason4FromJSON(
   jsonString: string,
@@ -103,13 +103,15 @@ export const RejectedReasonSourceValue$inboundSchema: z.ZodType<
   RejectedReasonSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => RejectedReason4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => RejectedReason4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function rejectedReasonSourceValueFromJSON(
   jsonString: string,
@@ -126,29 +128,33 @@ export const RejectedReasonValue$inboundSchema: z.ZodType<
   RejectedReasonValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(RejectedReasonValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(RejectedReasonValue)
+);
 
 /** @internal */
 export const RejectedReasonType$inboundSchema: z.ZodType<
   RejectedReasonType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => RejectedReason4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(RejectedReasonValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => RejectedReason4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(RejectedReasonValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function rejectedReasonTypeFromJSON(
   jsonString: string,
@@ -165,22 +171,24 @@ export const RejectedReason$inboundSchema: z.ZodType<
   RejectedReason,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  rejected_reason_type: z.nullable(
-    z.lazy(() => RejectedReasonType$inboundSchema),
-  ).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  type: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "rejected_reason_type": "rejectedReasonType",
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    rejected_reason_type: z.nullable(
+      z.lazy(() => RejectedReasonType$inboundSchema),
+    ).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    type: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "rejected_reason_type": "rejectedReasonType",
+      "remote_id": "remoteId",
+      "unified_custom_fields": "unifiedCustomFields",
+    });
+  })
+);
 
 export function rejectedReasonFromJSON(
   jsonString: string,

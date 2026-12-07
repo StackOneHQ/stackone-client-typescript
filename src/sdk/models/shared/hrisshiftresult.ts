@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -162,7 +162,7 @@ export const HrisShiftResult4$inboundSchema: z.ZodType<
   HrisShiftResult4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisShiftResult4FromJSON(
   jsonString: string,
@@ -179,13 +179,15 @@ export const HrisShiftResultSourceValue$inboundSchema: z.ZodType<
   HrisShiftResultSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HrisShiftResult4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HrisShiftResult4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisShiftResultSourceValueFromJSON(
   jsonString: string,
@@ -202,29 +204,33 @@ export const HrisShiftResultValue$inboundSchema: z.ZodType<
   HrisShiftResultValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HrisShiftResultValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HrisShiftResultValue)
+);
 
 /** @internal */
 export const HrisShiftResultApprovalStatus$inboundSchema: z.ZodType<
   HrisShiftResultApprovalStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisShiftResult4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisShiftResultValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisShiftResult4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisShiftResultValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisShiftResultApprovalStatusFromJSON(
   jsonString: string,
@@ -241,7 +247,7 @@ export const HrisShiftResultSchemas4$inboundSchema: z.ZodType<
   HrisShiftResultSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisShiftResultSchemas4FromJSON(
   jsonString: string,
@@ -258,13 +264,15 @@ export const HrisShiftResultSchemasSourceValue$inboundSchema: z.ZodType<
   HrisShiftResultSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HrisShiftResultSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HrisShiftResultSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisShiftResultSchemasSourceValueFromJSON(
   jsonString: string,
@@ -281,29 +289,33 @@ export const HrisShiftResultSchemasValue$inboundSchema: z.ZodType<
   HrisShiftResultSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HrisShiftResultSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HrisShiftResultSchemasValue)
+);
 
 /** @internal */
 export const HrisShiftResultStatus$inboundSchema: z.ZodType<
   HrisShiftResultStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisShiftResultSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisShiftResultSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisShiftResultSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisShiftResultSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisShiftResultStatusFromJSON(
   jsonString: string,
@@ -320,41 +332,43 @@ export const HrisShiftResultData$inboundSchema: z.ZodType<
   HrisShiftResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  approval_status: z.nullable(
-    z.lazy(() => HrisShiftResultApprovalStatus$inboundSchema),
-  ).optional(),
-  break_duration: z.nullable(z.string()).optional(),
-  breaks: z.nullable(z.array(ShiftBreak$inboundSchema)).optional(),
-  company_id: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  employee_id: z.nullable(z.string()).optional(),
-  end_time: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  location_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  start_time: z.nullable(z.string()).optional(),
-  status: z.nullable(z.lazy(() => HrisShiftResultStatus$inboundSchema))
-    .optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "approval_status": "approvalStatus",
-    "break_duration": "breakDuration",
-    "company_id": "companyId",
-    "created_at": "createdAt",
-    "employee_id": "employeeId",
-    "end_time": "endTime",
-    "location_id": "locationId",
-    "remote_id": "remoteId",
-    "start_time": "startTime",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    approval_status: z.nullable(
+      z.lazy(() => HrisShiftResultApprovalStatus$inboundSchema),
+    ).optional(),
+    break_duration: z.nullable(z.string()).optional(),
+    breaks: z.nullable(z.array(ShiftBreak$inboundSchema)).optional(),
+    company_id: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    employee_id: z.nullable(z.string()).optional(),
+    end_time: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    location_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    start_time: z.nullable(z.string()).optional(),
+    status: z.nullable(z.lazy(() => HrisShiftResultStatus$inboundSchema))
+      .optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "approval_status": "approvalStatus",
+      "break_duration": "breakDuration",
+      "company_id": "companyId",
+      "created_at": "createdAt",
+      "employee_id": "employeeId",
+      "end_time": "endTime",
+      "location_id": "locationId",
+      "remote_id": "remoteId",
+      "start_time": "startTime",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function hrisShiftResultDataFromJSON(
   jsonString: string,
@@ -371,10 +385,13 @@ export const HrisShiftResult$inboundSchema: z.ZodType<
   HrisShiftResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => HrisShiftResultData$inboundSchema)).optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => HrisShiftResultData$inboundSchema))
+      .optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function hrisShiftResultFromJSON(
   jsonString: string,

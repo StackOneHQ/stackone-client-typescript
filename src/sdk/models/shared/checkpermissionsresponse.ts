@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -39,10 +39,12 @@ export const Resource$inboundSchema: z.ZodType<
   Resource,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string().optional(),
-  type: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+    type: z.string().optional(),
+  })
+);
 
 export function resourceFromJSON(
   jsonString: string,
@@ -55,11 +57,13 @@ export function resourceFromJSON(
 }
 
 /** @internal */
-export const User$inboundSchema: z.ZodType<User, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.string().optional(),
-    permissions: z.array(z.string()).optional(),
-  });
+export const User$inboundSchema: z.ZodType<User, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.string().optional(),
+      permissions: z.array(z.string()).optional(),
+    })
+  );
 
 export function userFromJSON(
   jsonString: string,
@@ -76,12 +80,14 @@ export const CheckPermissionsResponseData$inboundSchema: z.ZodType<
   CheckPermissionsResponseData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  action: z.string().optional(),
-  allowed: z.boolean().optional(),
-  resource: z.lazy(() => Resource$inboundSchema).optional(),
-  user: z.lazy(() => User$inboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: z.string().optional(),
+    allowed: z.boolean().optional(),
+    resource: z.lazy(() => Resource$inboundSchema).optional(),
+    user: z.lazy(() => User$inboundSchema).optional(),
+  })
+);
 
 export function checkPermissionsResponseDataFromJSON(
   jsonString: string,
@@ -98,10 +104,12 @@ export const CheckPermissionsResponse$inboundSchema: z.ZodType<
   CheckPermissionsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => CheckPermissionsResponseData$inboundSchema))
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => CheckPermissionsResponseData$inboundSchema))
+      .optional(),
+  })
+);
 
 export function checkPermissionsResponseFromJSON(
   jsonString: string,

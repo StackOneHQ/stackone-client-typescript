@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -68,19 +68,21 @@ export const IamGetOrganizationRequest$outboundSchema: z.ZodType<
   IamGetOrganizationRequest$Outbound,
   z.ZodTypeDef,
   IamGetOrganizationRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  id: z.string(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    id: z.string(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function iamGetOrganizationRequestToJSON(
   iamGetOrganizationRequest: IamGetOrganizationRequest,
@@ -95,21 +97,24 @@ export const IamGetOrganizationResponse$inboundSchema: z.ZodType<
   IamGetOrganizationResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  IamOrganizationResult: shared.IamOrganizationResult$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "IamOrganizationResult": "iamOrganizationResult",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    IamOrganizationResult: shared.IamOrganizationResult$inboundSchema
+      .optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "IamOrganizationResult": "iamOrganizationResult",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function iamGetOrganizationResponseFromJSON(
   jsonString: string,

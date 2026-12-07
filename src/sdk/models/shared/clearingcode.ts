@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -84,7 +84,7 @@ export const ClearingCode4$inboundSchema: z.ZodType<
   ClearingCode4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function clearingCode4FromJSON(
   jsonString: string,
@@ -101,13 +101,15 @@ export const ClearingCodeSourceValue$inboundSchema: z.ZodType<
   ClearingCodeSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => ClearingCode4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => ClearingCode4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function clearingCodeSourceValueFromJSON(
   jsonString: string,
@@ -124,29 +126,33 @@ export const ClearingCodeValue$inboundSchema: z.ZodType<
   ClearingCodeValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ClearingCodeValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ClearingCodeValue)
+);
 
 /** @internal */
 export const ClearingCodeType$inboundSchema: z.ZodType<
   ClearingCodeType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => ClearingCode4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ClearingCodeValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => ClearingCode4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ClearingCodeValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function clearingCodeTypeFromJSON(
   jsonString: string,
@@ -163,10 +169,12 @@ export const ClearingCode$inboundSchema: z.ZodType<
   ClearingCode,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: z.nullable(z.lazy(() => ClearingCodeType$inboundSchema)).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.nullable(z.lazy(() => ClearingCodeType$inboundSchema)).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 
 export function clearingCodeFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,15 +28,17 @@ export const PolicyLogObservedField$inboundSchema: z.ZodType<
   PolicyLogObservedField,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  level: z.nullable(z.string()).optional(),
-  path: z.string(),
-  policy_ids: z.array(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "policy_ids": "policyIds",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    level: z.nullable(z.string()).optional(),
+    path: z.string(),
+    policy_ids: z.array(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "policy_ids": "policyIds",
+    });
+  })
+);
 
 export function policyLogObservedFieldFromJSON(
   jsonString: string,

@@ -26,6 +26,11 @@ import * as operations from "../sdk/models/operations/index.js";
 import { APICall, APIPromise } from "../sdk/types/async.js";
 import { Result } from "../sdk/types/fp.js";
 
+export enum McpPostAcceptEnum {
+  applicationJson = "application/json",
+  textEventStream = "text/event-stream",
+}
+
 /**
  * Send MCP JSON-RPC message
  *
@@ -36,7 +41,7 @@ export function mcpMCPPost(
   client: StackOneCore,
   security: operations.StackoneMcpPostSecurity,
   request: operations.StackoneMcpPostRequest,
-  options?: RequestOptions,
+  options?: RequestOptions & { acceptHeaderOverride?: McpPostAcceptEnum },
 ): APIPromise<
   Result<
     operations.StackoneMcpPostResponse,
@@ -74,7 +79,7 @@ async function $do(
   client: StackOneCore,
   security: operations.StackoneMcpPostSecurity,
   request: operations.StackoneMcpPostRequest,
-  options?: RequestOptions,
+  options?: RequestOptions & { acceptHeaderOverride?: McpPostAcceptEnum },
 ): Promise<
   [
     Result<
@@ -126,7 +131,8 @@ async function $do(
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
-    Accept: "application/json",
+    Accept: options?.acceptHeaderOverride
+      || "application/json;q=1, text/event-stream;q=0",
     "x-account-id": encodeSimple("x-account-id", payload["x-account-id"], {
       explode: false,
       charEncoding: "none",
@@ -238,6 +244,10 @@ async function $do(
   >(
     M.json(200, operations.StackoneMcpPostResponse$inboundSchema, {
       key: "object",
+    }),
+    M.text(200, operations.StackoneMcpPostResponse$inboundSchema, {
+      ctype: "text/event-stream",
+      key: "res",
     }),
     M.jsonErr(400, errors.BadRequestResponse$inboundSchema),
     M.jsonErr(401, errors.UnauthorizedResponse$inboundSchema),

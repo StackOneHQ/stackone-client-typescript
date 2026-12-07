@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type MessagingMessageSendRequestDto = {
   /**
@@ -31,11 +32,13 @@ export const MessagingMessageSendRequestDto$outboundSchema: z.ZodType<
   MessagingMessageSendRequestDto$Outbound,
   z.ZodTypeDef,
   MessagingMessageSendRequestDto
-> = z.object({
-  content: z.nullable(z.string()).optional(),
-  recipient: z.nullable(z.string()).optional(),
-  sender: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    content: z.nullable(z.string()).optional(),
+    recipient: z.nullable(z.string()).optional(),
+    sender: z.nullable(z.string()).optional(),
+  })
+);
 
 export function messagingMessageSendRequestDtoToJSON(
   messagingMessageSendRequestDto: MessagingMessageSendRequestDto,

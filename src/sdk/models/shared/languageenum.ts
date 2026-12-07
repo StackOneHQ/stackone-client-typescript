@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -466,7 +466,7 @@ export const LanguageEnum4$inboundSchema: z.ZodType<
   LanguageEnum4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type LanguageEnum4$Outbound = {};
 
@@ -475,7 +475,7 @@ export const LanguageEnum4$outboundSchema: z.ZodType<
   LanguageEnum4$Outbound,
   z.ZodTypeDef,
   LanguageEnum4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function languageEnum4ToJSON(languageEnum4: LanguageEnum4): string {
   return JSON.stringify(LanguageEnum4$outboundSchema.parse(languageEnum4));
@@ -495,13 +495,15 @@ export const LanguageEnumSourceValue$inboundSchema: z.ZodType<
   LanguageEnumSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => LanguageEnum4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => LanguageEnum4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type LanguageEnumSourceValue$Outbound =
   | string
@@ -515,13 +517,15 @@ export const LanguageEnumSourceValue$outboundSchema: z.ZodType<
   LanguageEnumSourceValue$Outbound,
   z.ZodTypeDef,
   LanguageEnumSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => LanguageEnum4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => LanguageEnum4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function languageEnumSourceValueToJSON(
   languageEnumSourceValue: LanguageEnumSourceValue,
@@ -545,35 +549,41 @@ export const LanguageEnumValue$inboundSchema: z.ZodType<
   LanguageEnumValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(LanguageEnumValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(LanguageEnumValue)
+);
 /** @internal */
 export const LanguageEnumValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   LanguageEnumValueOpen
-> = openEnums.outboundSchema(LanguageEnumValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LanguageEnumValue)
+);
 
 /** @internal */
 export const LanguageEnum$inboundSchema: z.ZodType<
   LanguageEnum,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => LanguageEnum4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(LanguageEnumValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => LanguageEnum4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(LanguageEnumValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type LanguageEnum$Outbound = {
   source_value?:
@@ -592,22 +602,24 @@ export const LanguageEnum$outboundSchema: z.ZodType<
   LanguageEnum$Outbound,
   z.ZodTypeDef,
   LanguageEnum
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => LanguageEnum4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(LanguageEnumValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => LanguageEnum4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(LanguageEnumValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function languageEnumToJSON(languageEnum: LanguageEnum): string {
   return JSON.stringify(LanguageEnum$outboundSchema.parse(languageEnum));

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -54,6 +54,10 @@ export type ActionMetaItem = {
    */
   supportsIncremental?: boolean | null | undefined;
   /**
+   * Whether the action supports deletion verification, so its sync config can set `verify_deletions`.
+   */
+  supportsVerifyDeletions?: boolean | null | undefined;
+  /**
    * Whether this action can be synced with the datasync v2 sync engine.
    */
   syncable?: boolean | null | undefined;
@@ -68,30 +72,34 @@ export const ActionMetaItem$inboundSchema: z.ZodType<
   ActionMetaItem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  action_details: z.nullable(z.record(z.any())).optional(),
-  authentication: z.nullable(z.array(AuthenticationMetaItem$inboundSchema))
-    .optional(),
-  description: z.nullable(z.string()).optional(),
-  has_required_parameters: z.nullable(z.boolean()).optional(),
-  id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  lookback_default_window: z.nullable(z.string()).optional(),
-  required_scopes: z.nullable(z.array(z.string())).optional(),
-  schema_type: z.nullable(z.string()).optional(),
-  supports_incremental: z.nullable(z.boolean()).optional(),
-  syncable: z.nullable(z.boolean()).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "action_details": "actionDetails",
-    "has_required_parameters": "hasRequiredParameters",
-    "lookback_default_window": "lookbackDefaultWindow",
-    "required_scopes": "requiredScopes",
-    "schema_type": "schemaType",
-    "supports_incremental": "supportsIncremental",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action_details: z.nullable(z.record(z.any())).optional(),
+    authentication: z.nullable(z.array(AuthenticationMetaItem$inboundSchema))
+      .optional(),
+    description: z.nullable(z.string()).optional(),
+    has_required_parameters: z.nullable(z.boolean()).optional(),
+    id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    lookback_default_window: z.nullable(z.string()).optional(),
+    required_scopes: z.nullable(z.array(z.string())).optional(),
+    schema_type: z.nullable(z.string()).optional(),
+    supports_incremental: z.nullable(z.boolean()).optional(),
+    supports_verify_deletions: z.nullable(z.boolean()).optional(),
+    syncable: z.nullable(z.boolean()).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "action_details": "actionDetails",
+      "has_required_parameters": "hasRequiredParameters",
+      "lookback_default_window": "lookbackDefaultWindow",
+      "required_scopes": "requiredScopes",
+      "schema_type": "schemaType",
+      "supports_incremental": "supportsIncremental",
+      "supports_verify_deletions": "supportsVerifyDeletions",
+    });
+  })
+);
 
 export function actionMetaItemFromJSON(
   jsonString: string,

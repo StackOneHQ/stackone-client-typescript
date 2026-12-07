@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -600,7 +601,7 @@ export const CreateCategoriesApiModel4$outboundSchema: z.ZodType<
   CreateCategoriesApiModel4$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createCategoriesApiModel4ToJSON(
   createCategoriesApiModel4: CreateCategoriesApiModel4,
@@ -623,13 +624,15 @@ export const CreateCategoriesApiModelSourceValue$outboundSchema: z.ZodType<
   CreateCategoriesApiModelSourceValue$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModelSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CreateCategoriesApiModel4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CreateCategoriesApiModel4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function createCategoriesApiModelSourceValueToJSON(
   createCategoriesApiModelSourceValue: CreateCategoriesApiModelSourceValue,
@@ -646,7 +649,9 @@ export const CreateCategoriesApiModelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateCategoriesApiModelValueOpen
-> = openEnums.outboundSchema(CreateCategoriesApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateCategoriesApiModelValue)
+);
 
 /** @internal */
 export type CreateCategoriesApiModelHierarchy$Outbound = {
@@ -666,22 +671,24 @@ export const CreateCategoriesApiModelHierarchy$outboundSchema: z.ZodType<
   CreateCategoriesApiModelHierarchy$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModelHierarchy
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateCategoriesApiModel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateCategoriesApiModelValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateCategoriesApiModel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateCategoriesApiModelValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createCategoriesApiModelHierarchyToJSON(
   createCategoriesApiModelHierarchy: CreateCategoriesApiModelHierarchy,
@@ -701,7 +708,7 @@ export const CreateCategoriesApiModelSchemas4$outboundSchema: z.ZodType<
   CreateCategoriesApiModelSchemas4$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModelSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createCategoriesApiModelSchemas4ToJSON(
   createCategoriesApiModelSchemas4: CreateCategoriesApiModelSchemas4,
@@ -727,13 +734,15 @@ export const CreateCategoriesApiModelSchemasSourceValue$outboundSchema:
     CreateCategoriesApiModelSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     CreateCategoriesApiModelSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateCategoriesApiModelSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateCategoriesApiModelSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createCategoriesApiModelSchemasSourceValueToJSON(
   createCategoriesApiModelSchemasSourceValue:
@@ -751,7 +760,9 @@ export const CreateCategoriesApiModelSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateCategoriesApiModelSchemasValueOpen
-> = openEnums.outboundSchema(CreateCategoriesApiModelSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateCategoriesApiModelSchemasValue)
+);
 
 /** @internal */
 export type CreateCategoriesApiModelLanguage$Outbound = {
@@ -771,23 +782,25 @@ export const CreateCategoriesApiModelLanguage$outboundSchema: z.ZodType<
   CreateCategoriesApiModelLanguage$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModelLanguage
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateCategoriesApiModelSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateCategoriesApiModelSchemasValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateCategoriesApiModelSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateCategoriesApiModelSchemasValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createCategoriesApiModelLanguageToJSON(
   createCategoriesApiModelLanguage: CreateCategoriesApiModelLanguage,
@@ -807,7 +820,7 @@ export const CreateCategoriesApiModelSchemasLevel4$outboundSchema: z.ZodType<
   CreateCategoriesApiModelSchemasLevel4$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModelSchemasLevel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createCategoriesApiModelSchemasLevel4ToJSON(
   createCategoriesApiModelSchemasLevel4: CreateCategoriesApiModelSchemasLevel4,
@@ -833,13 +846,15 @@ export const CreateCategoriesApiModelSchemasLevelSourceValue$outboundSchema:
     CreateCategoriesApiModelSchemasLevelSourceValue$Outbound,
     z.ZodTypeDef,
     CreateCategoriesApiModelSchemasLevelSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateCategoriesApiModelSchemasLevel4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateCategoriesApiModelSchemasLevel4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createCategoriesApiModelSchemasLevelSourceValueToJSON(
   createCategoriesApiModelSchemasLevelSourceValue:
@@ -858,7 +873,9 @@ export const CreateCategoriesApiModelSchemasLevelValue$outboundSchema:
     string,
     z.ZodTypeDef,
     CreateCategoriesApiModelSchemasLevelValueOpen
-  > = openEnums.outboundSchema(CreateCategoriesApiModelSchemasLevelValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(CreateCategoriesApiModelSchemasLevelValue)
+  );
 
 /** @internal */
 export type CreateCategoriesApiModelLevel$Outbound = {
@@ -878,23 +895,25 @@ export const CreateCategoriesApiModelLevel$outboundSchema: z.ZodType<
   CreateCategoriesApiModelLevel$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModelLevel
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateCategoriesApiModelSchemasLevel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateCategoriesApiModelSchemasLevelValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateCategoriesApiModelSchemasLevel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateCategoriesApiModelSchemasLevelValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createCategoriesApiModelLevelToJSON(
   createCategoriesApiModelLevel: CreateCategoriesApiModelLevel,
@@ -921,23 +940,26 @@ export const CreateCategoriesApiModel$outboundSchema: z.ZodType<
   CreateCategoriesApiModel$Outbound,
   z.ZodTypeDef,
   CreateCategoriesApiModel
-> = z.object({
-  hierarchy: z.nullable(
-    z.lazy(() => CreateCategoriesApiModelHierarchy$outboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  language: z.nullable(
-    z.lazy(() => CreateCategoriesApiModelLanguage$outboundSchema),
-  ).optional(),
-  level: z.nullable(z.lazy(() => CreateCategoriesApiModelLevel$outboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    unifiedCustomFields: "unified_custom_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hierarchy: z.nullable(
+      z.lazy(() => CreateCategoriesApiModelHierarchy$outboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    language: z.nullable(
+      z.lazy(() => CreateCategoriesApiModelLanguage$outboundSchema),
+    ).optional(),
+    level: z.nullable(
+      z.lazy(() => CreateCategoriesApiModelLevel$outboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      unifiedCustomFields: "unified_custom_fields",
+    });
+  })
+);
 
 export function createCategoriesApiModelToJSON(
   createCategoriesApiModel: CreateCategoriesApiModel,

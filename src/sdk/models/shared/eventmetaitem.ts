@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -48,21 +48,23 @@ export const EventMetaItem$inboundSchema: z.ZodType<
   EventMetaItem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  authentication: z.nullable(z.array(AuthenticationMetaItem$inboundSchema))
-    .optional(),
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  release_stage: z.nullable(z.string()).optional(),
-  requires_manual_setup: z.nullable(z.boolean()).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "release_stage": "releaseStage",
-    "requires_manual_setup": "requiresManualSetup",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authentication: z.nullable(z.array(AuthenticationMetaItem$inboundSchema))
+      .optional(),
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    release_stage: z.nullable(z.string()).optional(),
+    requires_manual_setup: z.nullable(z.boolean()).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "release_stage": "releaseStage",
+      "requires_manual_setup": "requiresManualSetup",
+    });
+  })
+);
 
 export function eventMetaItemFromJSON(
   jsonString: string,

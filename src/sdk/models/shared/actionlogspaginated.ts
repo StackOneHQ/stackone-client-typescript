@@ -3,15 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ActionLog, ActionLog$inboundSchema } from "./actionlog.js";
-
-/**
- * Pagination metadata
- */
-export type Query = {};
 
 export type ActionLogsPaginated = {
   /**
@@ -19,39 +15,36 @@ export type ActionLogsPaginated = {
    */
   data: Array<ActionLog>;
   /**
-   * Pagination metadata
+   * The page number returned
    */
-  query?: Query | null | undefined;
+  page: number;
   /**
-   * Total number of logs
+   * The number of results per page
    */
-  total?: number | null | undefined;
+  pageSize: number;
+  /**
+   * Total number of logs matching the filters
+   */
+  total: number;
 };
-
-/** @internal */
-export const Query$inboundSchema: z.ZodType<Query, z.ZodTypeDef, unknown> = z
-  .object({});
-
-export function queryFromJSON(
-  jsonString: string,
-): SafeParseResult<Query, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Query$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Query' from JSON`,
-  );
-}
 
 /** @internal */
 export const ActionLogsPaginated$inboundSchema: z.ZodType<
   ActionLogsPaginated,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.array(ActionLog$inboundSchema),
-  query: z.nullable(z.lazy(() => Query$inboundSchema)).optional(),
-  total: z.nullable(z.number()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(ActionLog$inboundSchema),
+    page: z.number(),
+    page_size: z.number(),
+    total: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "page_size": "pageSize",
+    });
+  })
+);
 
 export function actionLogsPaginatedFromJSON(
   jsonString: string,

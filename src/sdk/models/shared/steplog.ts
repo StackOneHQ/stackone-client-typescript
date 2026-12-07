@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -97,52 +97,54 @@ export const StepLogLogType$inboundSchema: z.ZodType<
   StepLogLogTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(StepLogLogType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(StepLogLogType));
 
 /** @internal */
 export const StepLog$inboundSchema: z.ZodType<StepLog, z.ZodTypeDef, unknown> =
-  z.object({
-    account_id: z.nullable(z.string()).optional(),
-    action_run_id: z.string(),
-    duration_ms: z.nullable(z.number()).optional(),
-    end_time: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    event_time: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    log_type: StepLogLogType$inboundSchema,
-    message: z.nullable(z.string()).optional(),
-    project_id: z.nullable(z.string()).optional(),
-    skipped: z.nullable(z.boolean()).optional(),
-    start_time: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    status_code: z.nullable(z.number()).optional(),
-    step_function_name: z.nullable(z.string()).optional(),
-    step_function_version: z.nullable(z.string()).optional(),
-    step_id: z.nullable(z.string()).optional(),
-    step_index: z.number(),
-    step_iterations: z.nullable(z.number()).optional(),
-    success: z.nullable(z.boolean()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "account_id": "accountId",
-      "action_run_id": "actionRunId",
-      "duration_ms": "durationMs",
-      "end_time": "endTime",
-      "event_time": "eventTime",
-      "log_type": "logType",
-      "project_id": "projectId",
-      "start_time": "startTime",
-      "status_code": "statusCode",
-      "step_function_name": "stepFunctionName",
-      "step_function_version": "stepFunctionVersion",
-      "step_id": "stepId",
-      "step_index": "stepIndex",
-      "step_iterations": "stepIterations",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      account_id: z.nullable(z.string()).optional(),
+      action_run_id: z.string(),
+      duration_ms: z.nullable(z.number()).optional(),
+      end_time: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      event_time: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      log_type: StepLogLogType$inboundSchema,
+      message: z.nullable(z.string()).optional(),
+      project_id: z.nullable(z.string()).optional(),
+      skipped: z.nullable(z.boolean()).optional(),
+      start_time: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      status_code: z.nullable(z.number()).optional(),
+      step_function_name: z.nullable(z.string()).optional(),
+      step_function_version: z.nullable(z.string()).optional(),
+      step_id: z.nullable(z.string()).optional(),
+      step_index: z.number(),
+      step_iterations: z.nullable(z.number()).optional(),
+      success: z.nullable(z.boolean()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "account_id": "accountId",
+        "action_run_id": "actionRunId",
+        "duration_ms": "durationMs",
+        "end_time": "endTime",
+        "event_time": "eventTime",
+        "log_type": "logType",
+        "project_id": "projectId",
+        "start_time": "startTime",
+        "status_code": "statusCode",
+        "step_function_name": "stepFunctionName",
+        "step_function_version": "stepFunctionVersion",
+        "step_id": "stepId",
+        "step_index": "stepIndex",
+        "step_iterations": "stepIterations",
+      });
+    })
+  );
 
 export function stepLogFromJSON(
   jsonString: string,

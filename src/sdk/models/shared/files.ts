@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -1365,8 +1365,8 @@ export type Files = {
 };
 
 /** @internal */
-export const Files4$inboundSchema: z.ZodType<Files4, z.ZodTypeDef, unknown> = z
-  .object({});
+export const Files4$inboundSchema: z.ZodType<Files4, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function files4FromJSON(
   jsonString: string,
@@ -1383,13 +1383,15 @@ export const FilesSourceValue$inboundSchema: z.ZodType<
   FilesSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Files4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Files4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function filesSourceValueFromJSON(
   jsonString: string,
@@ -1406,29 +1408,31 @@ export const FilesValue$inboundSchema: z.ZodType<
   FilesValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(FilesValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(FilesValue));
 
 /** @internal */
 export const FilesFileFormat$inboundSchema: z.ZodType<
   FilesFileFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Files4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(FilesValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Files4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(FilesValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function filesFileFormatFromJSON(
   jsonString: string,
@@ -1441,15 +1445,17 @@ export function filesFileFormatFromJSON(
 }
 
 /** @internal */
-export const Files2$inboundSchema: z.ZodNativeEnum<typeof Files2> = z
-  .nativeEnum(Files2);
+export const Files2$inboundSchema: z.ZodNativeEnum<typeof Files2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Files2));
 
 /** @internal */
 export const HasChildren$inboundSchema: z.ZodType<
   HasChildren,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Files2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Files2$inboundSchema])
+);
 
 export function hasChildrenFromJSON(
   jsonString: string,
@@ -1464,14 +1470,16 @@ export function hasChildrenFromJSON(
 /** @internal */
 export const FilesSchemas2$inboundSchema: z.ZodNativeEnum<
   typeof FilesSchemas2
-> = z.nativeEnum(FilesSchemas2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FilesSchemas2));
 
 /** @internal */
 export const HasContent$inboundSchema: z.ZodType<
   HasContent,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), FilesSchemas2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), FilesSchemas2$inboundSchema])
+);
 
 export function hasContentFromJSON(
   jsonString: string,
@@ -1484,56 +1492,59 @@ export function hasContentFromJSON(
 }
 
 /** @internal */
-export const Files$inboundSchema: z.ZodType<Files, z.ZodTypeDef, unknown> = z
-  .object({
-    all_parent_folder_ids: z.nullable(z.array(z.string())).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    default_download_format: z.nullable(z.string()).optional(),
-    description: z.nullable(z.string()).optional(),
-    drive_id: z.nullable(z.string()).optional(),
-    export_formats: z.nullable(z.array(z.string())).optional(),
-    file_format: z.nullable(z.lazy(() => FilesFileFormat$inboundSchema))
-      .optional(),
-    folder_id: z.nullable(z.string()).optional(),
-    has_children: z.nullable(z.union([z.boolean(), Files2$inboundSchema]))
-      .optional(),
-    has_content: z.nullable(z.union([z.boolean(), FilesSchemas2$inboundSchema]))
-      .optional(),
-    icon: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    owner_id: z.nullable(z.string()).optional(),
-    path: z.nullable(z.string()).optional(),
-    remote_drive_id: z.nullable(z.string()).optional(),
-    remote_folder_id: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    remote_owner_id: z.nullable(z.string()).optional(),
-    size: z.nullable(z.number()).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    url: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "all_parent_folder_ids": "allParentFolderIds",
-      "created_at": "createdAt",
-      "default_download_format": "defaultDownloadFormat",
-      "drive_id": "driveId",
-      "export_formats": "exportFormats",
-      "file_format": "fileFormat",
-      "folder_id": "folderId",
-      "has_children": "hasChildren",
-      "has_content": "hasContent",
-      "owner_id": "ownerId",
-      "remote_drive_id": "remoteDriveId",
-      "remote_folder_id": "remoteFolderId",
-      "remote_id": "remoteId",
-      "remote_owner_id": "remoteOwnerId",
-      "updated_at": "updatedAt",
-    });
-  });
+export const Files$inboundSchema: z.ZodType<Files, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      all_parent_folder_ids: z.nullable(z.array(z.string())).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      default_download_format: z.nullable(z.string()).optional(),
+      description: z.nullable(z.string()).optional(),
+      drive_id: z.nullable(z.string()).optional(),
+      export_formats: z.nullable(z.array(z.string())).optional(),
+      file_format: z.nullable(z.lazy(() => FilesFileFormat$inboundSchema))
+        .optional(),
+      folder_id: z.nullable(z.string()).optional(),
+      has_children: z.nullable(z.union([z.boolean(), Files2$inboundSchema]))
+        .optional(),
+      has_content: z.nullable(
+        z.union([z.boolean(), FilesSchemas2$inboundSchema]),
+      ).optional(),
+      icon: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      owner_id: z.nullable(z.string()).optional(),
+      path: z.nullable(z.string()).optional(),
+      remote_drive_id: z.nullable(z.string()).optional(),
+      remote_folder_id: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      remote_owner_id: z.nullable(z.string()).optional(),
+      size: z.nullable(z.number()).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      url: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "all_parent_folder_ids": "allParentFolderIds",
+        "created_at": "createdAt",
+        "default_download_format": "defaultDownloadFormat",
+        "drive_id": "driveId",
+        "export_formats": "exportFormats",
+        "file_format": "fileFormat",
+        "folder_id": "folderId",
+        "has_children": "hasChildren",
+        "has_content": "hasContent",
+        "owner_id": "ownerId",
+        "remote_drive_id": "remoteDriveId",
+        "remote_folder_id": "remoteFolderId",
+        "remote_id": "remoteId",
+        "remote_owner_id": "remoteOwnerId",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function filesFromJSON(
   jsonString: string,

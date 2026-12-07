@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -93,23 +93,25 @@ export const StackoneListLinkedAccountsRequest$outboundSchema: z.ZodType<
   StackoneListLinkedAccountsRequest$Outbound,
   z.ZodTypeDef,
   StackoneListLinkedAccountsRequest
-> = z.object({
-  accountIds: z.array(z.string()).optional(),
-  originOwnerId: z.nullable(z.string()).optional(),
-  originOwnerIds: z.array(z.string()).optional(),
-  page: z.nullable(z.number()).optional(),
-  pageSize: z.nullable(z.number().default(25)),
-  provider: z.nullable(z.string()).optional(),
-  providers: z.array(z.string()).optional(),
-  status: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountIds: "account_ids",
-    originOwnerId: "origin_owner_id",
-    originOwnerIds: "origin_owner_ids",
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountIds: z.array(z.string()).optional(),
+    originOwnerId: z.nullable(z.string()).optional(),
+    originOwnerIds: z.array(z.string()).optional(),
+    page: z.nullable(z.number()).optional(),
+    pageSize: z.nullable(z.number().default(25)),
+    provider: z.nullable(z.string()).optional(),
+    providers: z.array(z.string()).optional(),
+    status: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountIds: "account_ids",
+      originOwnerId: "origin_owner_id",
+      originOwnerIds: "origin_owner_ids",
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function stackoneListLinkedAccountsRequestToJSON(
   stackoneListLinkedAccountsRequest: StackoneListLinkedAccountsRequest,
@@ -126,10 +128,12 @@ export const StackoneListLinkedAccountsResponseBody$inboundSchema: z.ZodType<
   StackoneListLinkedAccountsResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  shared.LinkedAccountsPaginated$inboundSchema,
-  z.array(shared.LinkedAccount$inboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    shared.LinkedAccountsPaginated$inboundSchema,
+    z.array(shared.LinkedAccount$inboundSchema),
+  ])
+);
 
 export function stackoneListLinkedAccountsResponseBodyFromJSON(
   jsonString: string,
@@ -147,23 +151,25 @@ export const StackoneListLinkedAccountsResponse$inboundSchema: z.ZodType<
   StackoneListLinkedAccountsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  oneOf: z.union([
-    shared.LinkedAccountsPaginated$inboundSchema,
-    z.array(shared.LinkedAccount$inboundSchema),
-  ]).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    oneOf: z.union([
+      shared.LinkedAccountsPaginated$inboundSchema,
+      z.array(shared.LinkedAccount$inboundSchema),
+    ]).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneListLinkedAccountsResponseFromJSON(
   jsonString: string,

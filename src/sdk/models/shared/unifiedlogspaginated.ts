@@ -3,15 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { UnifiedLog, UnifiedLog$inboundSchema } from "./unifiedlog.js";
-
-/**
- * Pagination metadata
- */
-export type UnifiedLogsPaginatedQuery = {};
 
 export type UnifiedLogsPaginated = {
   /**
@@ -19,43 +15,36 @@ export type UnifiedLogsPaginated = {
    */
   data: Array<UnifiedLog>;
   /**
-   * Pagination metadata
+   * The page number returned
    */
-  query?: UnifiedLogsPaginatedQuery | null | undefined;
+  page: number;
   /**
-   * Total number of logs
+   * The number of results per page
    */
-  total?: number | null | undefined;
+  pageSize: number;
+  /**
+   * Total number of logs matching the filters
+   */
+  total: number;
 };
-
-/** @internal */
-export const UnifiedLogsPaginatedQuery$inboundSchema: z.ZodType<
-  UnifiedLogsPaginatedQuery,
-  z.ZodTypeDef,
-  unknown
-> = z.object({});
-
-export function unifiedLogsPaginatedQueryFromJSON(
-  jsonString: string,
-): SafeParseResult<UnifiedLogsPaginatedQuery, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => UnifiedLogsPaginatedQuery$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UnifiedLogsPaginatedQuery' from JSON`,
-  );
-}
 
 /** @internal */
 export const UnifiedLogsPaginated$inboundSchema: z.ZodType<
   UnifiedLogsPaginated,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.array(UnifiedLog$inboundSchema),
-  query: z.nullable(z.lazy(() => UnifiedLogsPaginatedQuery$inboundSchema))
-    .optional(),
-  total: z.nullable(z.number()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(UnifiedLog$inboundSchema),
+    page: z.number(),
+    page_size: z.number(),
+    total: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "page_size": "pageSize",
+    });
+  })
+);
 
 export function unifiedLogsPaginatedFromJSON(
   jsonString: string,

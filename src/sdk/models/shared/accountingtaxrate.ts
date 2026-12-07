@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -52,14 +52,16 @@ export type AccountingTaxRate = {
 /** @internal */
 export const AccountingTaxRate2$inboundSchema: z.ZodNativeEnum<
   typeof AccountingTaxRate2
-> = z.nativeEnum(AccountingTaxRate2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AccountingTaxRate2));
 
 /** @internal */
 export const AccountingTaxRateActive$inboundSchema: z.ZodType<
   AccountingTaxRateActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), AccountingTaxRate2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), AccountingTaxRate2$inboundSchema])
+);
 
 export function accountingTaxRateActiveFromJSON(
   jsonString: string,
@@ -76,21 +78,23 @@ export const AccountingTaxRate$inboundSchema: z.ZodType<
   AccountingTaxRate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), AccountingTaxRate2$inboundSchema]))
-    .optional(),
-  code: z.nullable(z.string()).optional(),
-  company_id: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  percentage: z.nullable(z.number()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_id": "companyId",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), AccountingTaxRate2$inboundSchema]))
+      .optional(),
+    code: z.nullable(z.string()).optional(),
+    company_id: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    percentage: z.nullable(z.number()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_id": "companyId",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function accountingTaxRateFromJSON(
   jsonString: string,

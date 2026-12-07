@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,17 +28,19 @@ export const ActionsSyncedSyncChoice$inboundSchema: z.ZodType<
   ActionsSyncedSyncChoice,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  sync_id: z.string(),
-  sync_label: z.string(),
-  sync_name: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "sync_id": "syncId",
-    "sync_label": "syncLabel",
-    "sync_name": "syncName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sync_id: z.string(),
+    sync_label: z.string(),
+    sync_name: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "sync_id": "syncId",
+      "sync_label": "syncLabel",
+      "sync_name": "syncName",
+    });
+  })
+);
 
 export function actionsSyncedSyncChoiceFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -276,16 +276,18 @@ export const Organization$inboundSchema: z.ZodType<
   Organization,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  domain: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    domain: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function organizationFromJSON(
   jsonString: string,
@@ -302,7 +304,7 @@ export const TicketingReadTicket4$inboundSchema: z.ZodType<
   TicketingReadTicket4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function ticketingReadTicket4FromJSON(
   jsonString: string,
@@ -319,13 +321,15 @@ export const TicketingReadTicketSourceValue$inboundSchema: z.ZodType<
   TicketingReadTicketSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TicketingReadTicket4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TicketingReadTicket4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function ticketingReadTicketSourceValueFromJSON(
   jsonString: string,
@@ -342,30 +346,34 @@ export const TicketingReadTicketValue$inboundSchema: z.ZodType<
   TicketingReadTicketValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TicketingReadTicketValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TicketingReadTicketValue)
+);
 
 /** @internal */
 export const Priority$inboundSchema: z.ZodType<
   Priority,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TicketingReadTicket4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TicketingReadTicketValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TicketingReadTicket4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TicketingReadTicketValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function priorityFromJSON(
   jsonString: string,
@@ -382,7 +390,7 @@ export const TicketingReadTicketSchemas4$inboundSchema: z.ZodType<
   TicketingReadTicketSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function ticketingReadTicketSchemas4FromJSON(
   jsonString: string,
@@ -399,13 +407,15 @@ export const TicketingReadTicketSchemasSourceValue$inboundSchema: z.ZodType<
   TicketingReadTicketSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TicketingReadTicketSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TicketingReadTicketSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function ticketingReadTicketSchemasSourceValueFromJSON(
   jsonString: string,
@@ -423,29 +433,33 @@ export const TicketingReadTicketSchemasValue$inboundSchema: z.ZodType<
   TicketingReadTicketSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TicketingReadTicketSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TicketingReadTicketSchemasValue)
+);
 
 /** @internal */
 export const TicketingReadTicketSchemasType$inboundSchema: z.ZodType<
   TicketingReadTicketSchemasType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TicketingReadTicketSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TicketingReadTicketSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TicketingReadTicketSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TicketingReadTicketSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function ticketingReadTicketSchemasTypeFromJSON(
   jsonString: string,
@@ -462,12 +476,14 @@ export const TicketingReadTicketStatus$inboundSchema: z.ZodType<
   TicketingReadTicketStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => TicketingReadTicketSchemasType$inboundSchema))
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => TicketingReadTicketSchemasType$inboundSchema))
+      .optional(),
+  })
+);
 
 export function ticketingReadTicketStatusFromJSON(
   jsonString: string,
@@ -484,15 +500,17 @@ export const TicketingReadTicketType$inboundSchema: z.ZodType<
   TicketingReadTicketType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  project_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "project_id": "projectId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    project_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "project_id": "projectId",
+    });
+  })
+);
 
 export function ticketingReadTicketTypeFromJSON(
   jsonString: string,
@@ -509,49 +527,53 @@ export const TicketingReadTicket$inboundSchema: z.ZodType<
   TicketingReadTicket,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  assignees: z.nullable(z.array(z.string())).optional(),
-  closed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  components: z.nullable(z.array(TicketingComponent$inboundSchema)).optional(),
-  content: z.nullable(z.array(TicketingContent$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  creator_id: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  organization: z.nullable(z.lazy(() => Organization$inboundSchema)).optional(),
-  parent_id: z.nullable(z.string()).optional(),
-  priority: z.nullable(z.lazy(() => Priority$inboundSchema)).optional(),
-  projects: z.nullable(z.array(TicketingProject$inboundSchema)).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  reporters: z.nullable(z.array(z.string())).optional(),
-  status: z.nullable(z.lazy(() => TicketingReadTicketStatus$inboundSchema))
-    .optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  ticket_number: z.nullable(z.string()).optional(),
-  ticket_url: z.nullable(z.string()).optional(),
-  title: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => TicketingReadTicketType$inboundSchema))
-    .optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "closed_at": "closedAt",
-    "created_at": "createdAt",
-    "creator_id": "creatorId",
-    "parent_id": "parentId",
-    "remote_id": "remoteId",
-    "ticket_number": "ticketNumber",
-    "ticket_url": "ticketUrl",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assignees: z.nullable(z.array(z.string())).optional(),
+    closed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    components: z.nullable(z.array(TicketingComponent$inboundSchema))
+      .optional(),
+    content: z.nullable(z.array(TicketingContent$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    creator_id: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    organization: z.nullable(z.lazy(() => Organization$inboundSchema))
+      .optional(),
+    parent_id: z.nullable(z.string()).optional(),
+    priority: z.nullable(z.lazy(() => Priority$inboundSchema)).optional(),
+    projects: z.nullable(z.array(TicketingProject$inboundSchema)).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    reporters: z.nullable(z.array(z.string())).optional(),
+    status: z.nullable(z.lazy(() => TicketingReadTicketStatus$inboundSchema))
+      .optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    ticket_number: z.nullable(z.string()).optional(),
+    ticket_url: z.nullable(z.string()).optional(),
+    title: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => TicketingReadTicketType$inboundSchema))
+      .optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "closed_at": "closedAt",
+      "created_at": "createdAt",
+      "creator_id": "creatorId",
+      "parent_id": "parentId",
+      "remote_id": "remoteId",
+      "ticket_number": "ticketNumber",
+      "ticket_url": "ticketUrl",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function ticketingReadTicketFromJSON(
   jsonString: string,

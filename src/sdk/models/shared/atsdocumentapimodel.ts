@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -1431,7 +1431,7 @@ export const AtsDocumentApiModel4$inboundSchema: z.ZodType<
   AtsDocumentApiModel4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsDocumentApiModel4FromJSON(
   jsonString: string,
@@ -1448,13 +1448,15 @@ export const AtsDocumentApiModelSourceValue$inboundSchema: z.ZodType<
   AtsDocumentApiModelSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsDocumentApiModel4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsDocumentApiModel4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsDocumentApiModelSourceValueFromJSON(
   jsonString: string,
@@ -1471,29 +1473,33 @@ export const AtsDocumentApiModelValue$inboundSchema: z.ZodType<
   AtsDocumentApiModelValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AtsDocumentApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AtsDocumentApiModelValue)
+);
 
 /** @internal */
 export const AtsDocumentApiModelCategory$inboundSchema: z.ZodType<
   AtsDocumentApiModelCategory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsDocumentApiModel4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsDocumentApiModelValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsDocumentApiModel4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsDocumentApiModelValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function atsDocumentApiModelCategoryFromJSON(
   jsonString: string,
@@ -1510,7 +1516,7 @@ export const AtsDocumentApiModelSchemas4$inboundSchema: z.ZodType<
   AtsDocumentApiModelSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsDocumentApiModelSchemas4FromJSON(
   jsonString: string,
@@ -1527,13 +1533,15 @@ export const AtsDocumentApiModelSchemasSourceValue$inboundSchema: z.ZodType<
   AtsDocumentApiModelSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsDocumentApiModelSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsDocumentApiModelSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsDocumentApiModelSchemasSourceValueFromJSON(
   jsonString: string,
@@ -1551,29 +1559,33 @@ export const AtsDocumentApiModelSchemasValue$inboundSchema: z.ZodType<
   AtsDocumentApiModelSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AtsDocumentApiModelSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AtsDocumentApiModelSchemasValue)
+);
 
 /** @internal */
 export const AtsDocumentApiModelFileFormat$inboundSchema: z.ZodType<
   AtsDocumentApiModelFileFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsDocumentApiModelSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsDocumentApiModelSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsDocumentApiModelSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsDocumentApiModelSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function atsDocumentApiModelFileFormatFromJSON(
   jsonString: string,
@@ -1590,7 +1602,7 @@ export const AtsDocumentApiModelSchemasType4$inboundSchema: z.ZodType<
   AtsDocumentApiModelSchemasType4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsDocumentApiModelSchemasType4FromJSON(
   jsonString: string,
@@ -1607,13 +1619,15 @@ export const AtsDocumentApiModelSchemasTypeSourceValue$inboundSchema: z.ZodType<
   AtsDocumentApiModelSchemasTypeSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsDocumentApiModelSchemasType4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsDocumentApiModelSchemasType4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsDocumentApiModelSchemasTypeSourceValueFromJSON(
   jsonString: string,
@@ -1636,30 +1650,34 @@ export const AtsDocumentApiModelSchemasTypeValue$inboundSchema: z.ZodType<
   AtsDocumentApiModelSchemasTypeValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AtsDocumentApiModelSchemasTypeValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AtsDocumentApiModelSchemasTypeValue)
+);
 
 /** @internal */
 export const AtsDocumentApiModelType$inboundSchema: z.ZodType<
   AtsDocumentApiModelType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsDocumentApiModelSchemasType4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsDocumentApiModelSchemasTypeValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsDocumentApiModelSchemasType4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsDocumentApiModelSchemasTypeValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function atsDocumentApiModelTypeFromJSON(
   jsonString: string,
@@ -1676,38 +1694,41 @@ export const AtsDocumentApiModel$inboundSchema: z.ZodType<
   AtsDocumentApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  category: z.nullable(z.lazy(() => AtsDocumentApiModelCategory$inboundSchema))
-    .optional(),
-  category_id: z.nullable(z.string()).optional(),
-  contents: z.nullable(z.array(Content$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  file_format: z.nullable(
-    z.lazy(() => AtsDocumentApiModelFileFormat$inboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_url: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => AtsDocumentApiModelType$inboundSchema))
-    .optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "category_id": "categoryId",
-    "created_at": "createdAt",
-    "file_format": "fileFormat",
-    "remote_id": "remoteId",
-    "remote_url": "remoteUrl",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(
+      z.lazy(() => AtsDocumentApiModelCategory$inboundSchema),
+    ).optional(),
+    category_id: z.nullable(z.string()).optional(),
+    contents: z.nullable(z.array(Content$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    file_format: z.nullable(
+      z.lazy(() => AtsDocumentApiModelFileFormat$inboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_url: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => AtsDocumentApiModelType$inboundSchema))
+      .optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "category_id": "categoryId",
+      "created_at": "createdAt",
+      "file_format": "fileFormat",
+      "remote_id": "remoteId",
+      "remote_url": "remoteUrl",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function atsDocumentApiModelFromJSON(
   jsonString: string,

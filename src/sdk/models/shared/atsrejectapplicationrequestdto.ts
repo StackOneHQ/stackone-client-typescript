@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type AtsRejectApplicationRequestDto = {
   /**
@@ -27,14 +28,16 @@ export const AtsRejectApplicationRequestDto$outboundSchema: z.ZodType<
   AtsRejectApplicationRequestDto$Outbound,
   z.ZodTypeDef,
   AtsRejectApplicationRequestDto
-> = z.object({
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  rejectedReasonId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    rejectedReasonId: "rejected_reason_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    rejectedReasonId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      rejectedReasonId: "rejected_reason_id",
+    });
+  })
+);
 
 export function atsRejectApplicationRequestDtoToJSON(
   atsRejectApplicationRequestDto: AtsRejectApplicationRequestDto,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -45,14 +45,16 @@ export const StackoneUpdateAccountRequest$outboundSchema: z.ZodType<
   StackoneUpdateAccountRequest$Outbound,
   z.ZodTypeDef,
   StackoneUpdateAccountRequest
-> = z.object({
-  patchAccountExternalDto: shared.PatchAccountExternalDto$outboundSchema,
-  id: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    patchAccountExternalDto: "PatchAccountExternalDto",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    patchAccountExternalDto: shared.PatchAccountExternalDto$outboundSchema,
+    id: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      patchAccountExternalDto: "PatchAccountExternalDto",
+    });
+  })
+);
 
 export function stackoneUpdateAccountRequestToJSON(
   stackoneUpdateAccountRequest: StackoneUpdateAccountRequest,
@@ -69,21 +71,23 @@ export const StackoneUpdateAccountResponse$inboundSchema: z.ZodType<
   StackoneUpdateAccountResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  LinkedAccount: shared.LinkedAccount$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "LinkedAccount": "linkedAccount",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    LinkedAccount: shared.LinkedAccount$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "LinkedAccount": "linkedAccount",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneUpdateAccountResponseFromJSON(
   jsonString: string,

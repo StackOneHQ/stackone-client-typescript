@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -51,17 +51,19 @@ export const HrisBatchUploadEmployeeDocumentRequest$outboundSchema: z.ZodType<
   HrisBatchUploadEmployeeDocumentRequest$Outbound,
   z.ZodTypeDef,
   HrisBatchUploadEmployeeDocumentRequest
-> = z.object({
-  hrisBatchDocumentUploadRequestDto:
-    shared.HrisBatchDocumentUploadRequestDto$outboundSchema,
-  id: z.string(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    hrisBatchDocumentUploadRequestDto: "HrisBatchDocumentUploadRequestDto",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hrisBatchDocumentUploadRequestDto:
+      shared.HrisBatchDocumentUploadRequestDto$outboundSchema,
+    id: z.string(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      hrisBatchDocumentUploadRequestDto: "HrisBatchDocumentUploadRequestDto",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisBatchUploadEmployeeDocumentRequestToJSON(
   hrisBatchUploadEmployeeDocumentRequest:
@@ -79,21 +81,23 @@ export const HrisBatchUploadEmployeeDocumentResponse$inboundSchema: z.ZodType<
   HrisBatchUploadEmployeeDocumentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  BatchResultApiModel: shared.BatchResultApiModel$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "BatchResultApiModel": "batchResultApiModel",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    BatchResultApiModel: shared.BatchResultApiModel$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "BatchResultApiModel": "batchResultApiModel",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisBatchUploadEmployeeDocumentResponseFromJSON(
   jsonString: string,

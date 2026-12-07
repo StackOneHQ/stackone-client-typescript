@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -294,7 +294,7 @@ export const JournalLine4$inboundSchema: z.ZodType<
   JournalLine4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function journalLine4FromJSON(
   jsonString: string,
@@ -311,13 +311,15 @@ export const JournalLineSourceValue$inboundSchema: z.ZodType<
   JournalLineSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => JournalLine4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => JournalLine4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function journalLineSourceValueFromJSON(
   jsonString: string,
@@ -334,29 +336,33 @@ export const JournalLineValue$inboundSchema: z.ZodType<
   JournalLineValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(JournalLineValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(JournalLineValue)
+);
 
 /** @internal */
 export const JournalLineAccountType$inboundSchema: z.ZodType<
   JournalLineAccountType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => JournalLine4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(JournalLineValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => JournalLine4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(JournalLineValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function journalLineAccountTypeFromJSON(
   jsonString: string,
@@ -373,7 +379,7 @@ export const JournalLineSchemas4$inboundSchema: z.ZodType<
   JournalLineSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function journalLineSchemas4FromJSON(
   jsonString: string,
@@ -390,13 +396,15 @@ export const JournalLineSchemasSourceValue$inboundSchema: z.ZodType<
   JournalLineSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => JournalLineSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => JournalLineSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function journalLineSchemasSourceValueFromJSON(
   jsonString: string,
@@ -413,29 +421,33 @@ export const JournalLineSchemasValue$inboundSchema: z.ZodType<
   JournalLineSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(JournalLineSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(JournalLineSchemasValue)
+);
 
 /** @internal */
 export const JournalLineCurrencyCode$inboundSchema: z.ZodType<
   JournalLineCurrencyCode,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => JournalLineSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(JournalLineSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => JournalLineSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(JournalLineSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function journalLineCurrencyCodeFromJSON(
   jsonString: string,
@@ -452,28 +464,31 @@ export const JournalLine$inboundSchema: z.ZodType<
   JournalLine,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_id: z.nullable(z.string()).optional(),
-  account_type: z.nullable(z.lazy(() => JournalLineAccountType$inboundSchema))
-    .optional(),
-  amount: z.nullable(z.number()).optional(),
-  currency_code: z.nullable(z.lazy(() => JournalLineCurrencyCode$inboundSchema))
-    .optional(),
-  description: z.nullable(z.string()).optional(),
-  exchange_rate: z.nullable(z.number()).optional(),
-  id: z.nullable(z.string()).optional(),
-  tax_amount: z.nullable(z.number()).optional(),
-  tax_rate_percentage: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_id": "accountId",
-    "account_type": "accountType",
-    "currency_code": "currencyCode",
-    "exchange_rate": "exchangeRate",
-    "tax_amount": "taxAmount",
-    "tax_rate_percentage": "taxRatePercentage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_id: z.nullable(z.string()).optional(),
+    account_type: z.nullable(z.lazy(() => JournalLineAccountType$inboundSchema))
+      .optional(),
+    amount: z.nullable(z.number()).optional(),
+    currency_code: z.nullable(
+      z.lazy(() => JournalLineCurrencyCode$inboundSchema),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    exchange_rate: z.nullable(z.number()).optional(),
+    id: z.nullable(z.string()).optional(),
+    tax_amount: z.nullable(z.number()).optional(),
+    tax_rate_percentage: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_id": "accountId",
+      "account_type": "accountType",
+      "currency_code": "currencyCode",
+      "exchange_rate": "exchangeRate",
+      "tax_amount": "taxAmount",
+      "tax_rate_percentage": "taxRatePercentage",
+    });
+  })
+);
 
 export function journalLineFromJSON(
   jsonString: string,

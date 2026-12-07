@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -85,9 +85,11 @@ export const InAppMessagesMessageContent$inboundSchema: z.ZodType<
   InAppMessagesMessageContent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  body: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    body: z.nullable(z.string()).optional(),
+  })
+);
 /** @internal */
 export type InAppMessagesMessageContent$Outbound = {
   body?: string | null | undefined;
@@ -98,9 +100,11 @@ export const InAppMessagesMessageContent$outboundSchema: z.ZodType<
   InAppMessagesMessageContent$Outbound,
   z.ZodTypeDef,
   InAppMessagesMessageContent
-> = z.object({
-  body: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    body: z.nullable(z.string()).optional(),
+  })
+);
 
 export function inAppMessagesMessageContentToJSON(
   inAppMessagesMessageContent: InAppMessagesMessageContent,
@@ -126,7 +130,7 @@ export const InAppMessages4$inboundSchema: z.ZodType<
   InAppMessages4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type InAppMessages4$Outbound = {};
 
@@ -135,7 +139,7 @@ export const InAppMessages4$outboundSchema: z.ZodType<
   InAppMessages4$Outbound,
   z.ZodTypeDef,
   InAppMessages4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function inAppMessages4ToJSON(inAppMessages4: InAppMessages4): string {
   return JSON.stringify(InAppMessages4$outboundSchema.parse(inAppMessages4));
@@ -155,13 +159,15 @@ export const InAppMessagesSourceValue$inboundSchema: z.ZodType<
   InAppMessagesSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => InAppMessages4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => InAppMessages4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type InAppMessagesSourceValue$Outbound =
   | string
@@ -175,13 +181,15 @@ export const InAppMessagesSourceValue$outboundSchema: z.ZodType<
   InAppMessagesSourceValue$Outbound,
   z.ZodTypeDef,
   InAppMessagesSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => InAppMessages4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => InAppMessages4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function inAppMessagesSourceValueToJSON(
   inAppMessagesSourceValue: InAppMessagesSourceValue,
@@ -205,35 +213,41 @@ export const InAppMessagesValue$inboundSchema: z.ZodType<
   InAppMessagesValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(InAppMessagesValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(InAppMessagesValue)
+);
 /** @internal */
 export const InAppMessagesValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   InAppMessagesValueOpen
-> = openEnums.outboundSchema(InAppMessagesValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(InAppMessagesValue)
+);
 
 /** @internal */
 export const InAppMessagesMessageType$inboundSchema: z.ZodType<
   InAppMessagesMessageType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => InAppMessages4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(InAppMessagesValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => InAppMessages4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(InAppMessagesValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type InAppMessagesMessageType$Outbound = {
   source_value?:
@@ -252,22 +266,24 @@ export const InAppMessagesMessageType$outboundSchema: z.ZodType<
   InAppMessagesMessageType$Outbound,
   z.ZodTypeDef,
   InAppMessagesMessageType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => InAppMessages4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(InAppMessagesValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => InAppMessages4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(InAppMessagesValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function inAppMessagesMessageTypeToJSON(
   inAppMessagesMessageType: InAppMessagesMessageType,
@@ -291,22 +307,25 @@ export const InAppMessages$inboundSchema: z.ZodType<
   InAppMessages,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  message_content: z.nullable(
-    z.lazy(() => InAppMessagesMessageContent$inboundSchema),
-  ).optional(),
-  message_type: z.nullable(z.lazy(() => InAppMessagesMessageType$inboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "message_content": "messageContent",
-    "message_type": "messageType",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    message_content: z.nullable(
+      z.lazy(() => InAppMessagesMessageContent$inboundSchema),
+    ).optional(),
+    message_type: z.nullable(
+      z.lazy(() => InAppMessagesMessageType$inboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "message_content": "messageContent",
+      "message_type": "messageType",
+      "remote_id": "remoteId",
+    });
+  })
+);
 /** @internal */
 export type InAppMessages$Outbound = {
   id?: string | null | undefined;
@@ -321,22 +340,25 @@ export const InAppMessages$outboundSchema: z.ZodType<
   InAppMessages$Outbound,
   z.ZodTypeDef,
   InAppMessages
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  messageContent: z.nullable(
-    z.lazy(() => InAppMessagesMessageContent$outboundSchema),
-  ).optional(),
-  messageType: z.nullable(z.lazy(() => InAppMessagesMessageType$outboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    messageContent: "message_content",
-    messageType: "message_type",
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    messageContent: z.nullable(
+      z.lazy(() => InAppMessagesMessageContent$outboundSchema),
+    ).optional(),
+    messageType: z.nullable(
+      z.lazy(() => InAppMessagesMessageType$outboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      messageContent: "message_content",
+      messageType: "message_type",
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function inAppMessagesToJSON(inAppMessages: InAppMessages): string {
   return JSON.stringify(InAppMessages$outboundSchema.parse(inAppMessages));

@@ -4,9 +4,28 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+
+/**
+ * Why it was withheld. `rule`: a rule refused it, and `policy_ids` names it. `no-permit`: no rule refused it, but nothing at its level permitted it either, so `policy_ids` is empty. `fault`: the policy could not be evaluated for it, so it was withheld to fail safe. `unchecked`: it was never decided, so it was withheld to fail safe. Absent on decisions stored before the reason was recorded, which are kept for a year, so treat absent as unknown.
+ */
+export enum PolicyLogMaskedFieldReason {
+  Rule = "rule",
+  NoPermit = "no-permit",
+  Fault = "fault",
+  Unchecked = "unchecked",
+  UnmappedValue = "unmapped_value",
+}
+/**
+ * Why it was withheld. `rule`: a rule refused it, and `policy_ids` names it. `no-permit`: no rule refused it, but nothing at its level permitted it either, so `policy_ids` is empty. `fault`: the policy could not be evaluated for it, so it was withheld to fail safe. `unchecked`: it was never decided, so it was withheld to fail safe. Absent on decisions stored before the reason was recorded, which are kept for a year, so treat absent as unknown.
+ */
+export type PolicyLogMaskedFieldReasonOpen = OpenEnum<
+  typeof PolicyLogMaskedFieldReason
+>;
 
 export type PolicyLogMaskedField = {
   /**
@@ -18,25 +37,41 @@ export type PolicyLogMaskedField = {
    */
   path: string;
   /**
-   * The rules that refused this field
+   * The rules that refused this field. Empty when no rule did, see `reason`.
    */
   policyIds: Array<string>;
+  /**
+   * Why it was withheld. `rule`: a rule refused it, and `policy_ids` names it. `no-permit`: no rule refused it, but nothing at its level permitted it either, so `policy_ids` is empty. `fault`: the policy could not be evaluated for it, so it was withheld to fail safe. `unchecked`: it was never decided, so it was withheld to fail safe. Absent on decisions stored before the reason was recorded, which are kept for a year, so treat absent as unknown.
+   */
+  reason?: PolicyLogMaskedFieldReasonOpen | null | undefined;
 };
+
+/** @internal */
+export const PolicyLogMaskedFieldReason$inboundSchema: z.ZodType<
+  PolicyLogMaskedFieldReasonOpen,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PolicyLogMaskedFieldReason)
+);
 
 /** @internal */
 export const PolicyLogMaskedField$inboundSchema: z.ZodType<
   PolicyLogMaskedField,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  level: z.nullable(z.string()).optional(),
-  path: z.string(),
-  policy_ids: z.array(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "policy_ids": "policyIds",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    level: z.nullable(z.string()).optional(),
+    path: z.string(),
+    policy_ids: z.array(z.string()),
+    reason: z.nullable(PolicyLogMaskedFieldReason$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "policy_ids": "policyIds",
+    });
+  })
+);
 
 export function policyLogMaskedFieldFromJSON(
   jsonString: string,

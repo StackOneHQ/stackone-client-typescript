@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -56,17 +56,19 @@ export const StackoneProxyRequestRequest$outboundSchema: z.ZodType<
   StackoneProxyRequestRequest$Outbound,
   z.ZodTypeDef,
   StackoneProxyRequestRequest
-> = z.object({
-  prefer: z.string().optional(),
-  proxyRequestBody: shared.ProxyRequestBody$outboundSchema,
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    proxyRequestBody: "ProxyRequestBody",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    proxyRequestBody: shared.ProxyRequestBody$outboundSchema,
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      proxyRequestBody: "ProxyRequestBody",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function stackoneProxyRequestRequestToJSON(
   stackoneProxyRequestRequest: StackoneProxyRequestRequest,
@@ -83,21 +85,24 @@ export const StackoneProxyRequestResponse$inboundSchema: z.ZodType<
   StackoneProxyRequestResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  ProxyResponseApiModel: shared.ProxyResponseApiModel$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "ProxyResponseApiModel": "proxyResponseApiModel",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    ProxyResponseApiModel: shared.ProxyResponseApiModel$inboundSchema
+      .optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "ProxyResponseApiModel": "proxyResponseApiModel",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneProxyRequestResponseFromJSON(
   jsonString: string,

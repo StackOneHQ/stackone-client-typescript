@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -78,8 +78,8 @@ export type IamResource = {
 };
 
 /** @internal */
-export const Four$inboundSchema: z.ZodType<Four, z.ZodTypeDef, unknown> = z
-  .object({});
+export const Four$inboundSchema: z.ZodType<Four, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function fourFromJSON(
   jsonString: string,
@@ -96,13 +96,15 @@ export const SourceValue$inboundSchema: z.ZodType<
   SourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Four$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Four$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function sourceValueFromJSON(
   jsonString: string,
@@ -116,29 +118,31 @@ export function sourceValueFromJSON(
 
 /** @internal */
 export const Value$inboundSchema: z.ZodType<ValueOpen, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Value);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Value));
 
 /** @internal */
 export const IamResourceTypeEnumSchemas$inboundSchema: z.ZodType<
   IamResourceTypeEnumSchemas,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Four$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(Value$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Four$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(Value$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function iamResourceTypeEnumSchemasFromJSON(
   jsonString: string,
@@ -155,10 +159,9 @@ export const IamResourceType$inboundSchema: z.ZodType<
   IamResourceType,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.lazy(() => IamResourceTypeEnumSchemas$inboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.string(), z.lazy(() => IamResourceTypeEnumSchemas$inboundSchema)])
+);
 
 export function iamResourceTypeFromJSON(
   jsonString: string,
@@ -175,31 +178,31 @@ export const IamResource$inboundSchema: z.ZodType<
   IamResource,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  location: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  type: z.nullable(
-    z.union([
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    location: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    type: z.nullable(z.union([
       z.string(),
       z.lazy(() => IamResourceTypeEnumSchemas$inboundSchema),
-    ]),
-  ).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+    ])).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function iamResourceFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -13,7 +13,7 @@ export type LogsDimensionValue = {
    */
   count: number;
   /**
-   * A human-readable label for the value. Currently only resolved for the `connector_key` dimension, where it is the connector display name (falling back to the key itself when the connector is unknown). Absent for every other dimension.
+   * A human-readable label for the value. Resolved for the `connector_key` dimension, where it is the connector display name (falling back to the key itself when the connector is unknown), and for the `account_secure_id` dimension, where it is the account name (falling back to the account ID when the account is unknown or has no name). Absent for every other dimension.
    */
   label?: string | null | undefined;
   /**
@@ -27,11 +27,13 @@ export const LogsDimensionValue$inboundSchema: z.ZodType<
   LogsDimensionValue,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  count: z.number(),
-  label: z.nullable(z.string()).optional(),
-  value: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: z.number(),
+    label: z.nullable(z.string()).optional(),
+    value: z.string(),
+  })
+);
 
 export function logsDimensionValueFromJSON(
   jsonString: string,

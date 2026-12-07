@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -416,7 +416,7 @@ export const HRISLocation4$inboundSchema: z.ZodType<
   HRISLocation4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisLocation4FromJSON(
   jsonString: string,
@@ -433,13 +433,15 @@ export const HRISLocationSourceValue$inboundSchema: z.ZodType<
   HRISLocationSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HRISLocation4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HRISLocation4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisLocationSourceValueFromJSON(
   jsonString: string,
@@ -456,29 +458,33 @@ export const HRISLocationValue$inboundSchema: z.ZodType<
   HRISLocationValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HRISLocationValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HRISLocationValue)
+);
 
 /** @internal */
 export const HRISLocationCountry$inboundSchema: z.ZodType<
   HRISLocationCountry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HRISLocation4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HRISLocationValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HRISLocation4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HRISLocationValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisLocationCountryFromJSON(
   jsonString: string,
@@ -495,7 +501,7 @@ export const HRISLocationSchemas4$inboundSchema: z.ZodType<
   HRISLocationSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisLocationSchemas4FromJSON(
   jsonString: string,
@@ -512,13 +518,15 @@ export const HRISLocationSchemasSourceValue$inboundSchema: z.ZodType<
   HRISLocationSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HRISLocationSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HRISLocationSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisLocationSchemasSourceValueFromJSON(
   jsonString: string,
@@ -535,29 +543,33 @@ export const HRISLocationSchemasValue$inboundSchema: z.ZodType<
   HRISLocationSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HRISLocationSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HRISLocationSchemasValue)
+);
 
 /** @internal */
 export const HRISLocationLocationType$inboundSchema: z.ZodType<
   HRISLocationLocationType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HRISLocationSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HRISLocationSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HRISLocationSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HRISLocationSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisLocationLocationTypeFromJSON(
   jsonString: string,
@@ -574,45 +586,47 @@ export const HRISLocation$inboundSchema: z.ZodType<
   HRISLocation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  city: z.nullable(z.string()).optional(),
-  country: z.nullable(z.lazy(() => HRISLocationCountry$inboundSchema))
-    .optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  employee_id: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  location_type: z.nullable(
-    z.lazy(() => HRISLocationLocationType$inboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  phone_number: z.nullable(z.string()).optional(),
-  remote_employee_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  state: z.nullable(z.string()).optional(),
-  street_1: z.nullable(z.string()).optional(),
-  street_2: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  zip_code: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "employee_id": "employeeId",
-    "location_type": "locationType",
-    "phone_number": "phoneNumber",
-    "remote_employee_id": "remoteEmployeeId",
-    "remote_id": "remoteId",
-    "street_1": "street1",
-    "street_2": "street2",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-    "zip_code": "zipCode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    city: z.nullable(z.string()).optional(),
+    country: z.nullable(z.lazy(() => HRISLocationCountry$inboundSchema))
+      .optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    employee_id: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    location_type: z.nullable(
+      z.lazy(() => HRISLocationLocationType$inboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    phone_number: z.nullable(z.string()).optional(),
+    remote_employee_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    state: z.nullable(z.string()).optional(),
+    street_1: z.nullable(z.string()).optional(),
+    street_2: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    zip_code: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "employee_id": "employeeId",
+      "location_type": "locationType",
+      "phone_number": "phoneNumber",
+      "remote_employee_id": "remoteEmployeeId",
+      "remote_id": "remoteId",
+      "street_1": "street1",
+      "street_2": "street2",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+      "zip_code": "zipCode",
+    });
+  })
+);
 
 export function hrisLocationFromJSON(
   jsonString: string,

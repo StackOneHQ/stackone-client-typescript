@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -108,18 +108,20 @@ export const Status$inboundSchema: z.ZodType<
   StatusOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Status);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Status));
 
 /** @internal */
 export const Details$inboundSchema: z.ZodType<Details, z.ZodTypeDef, unknown> =
-  z.object({
-    expiresAt: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    status: Status$inboundSchema,
-    statusReasons: z.nullable(z.array(shared.StatusReason$inboundSchema))
-      .optional(),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      expiresAt: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      status: Status$inboundSchema,
+      statusReasons: z.nullable(z.array(shared.StatusReason$inboundSchema))
+        .optional(),
+    })
+  );
 
 export function detailsFromJSON(
   jsonString: string,
@@ -136,27 +138,33 @@ export const ErrorCode$inboundSchema: z.ZodType<
   ErrorCodeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ErrorCode);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ErrorCode));
 
 /** @internal */
 export const PreconditionFailedResponse$inboundSchema: z.ZodType<
   PreconditionFailedResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  details: z.nullable(z.lazy(() => Details$inboundSchema)).optional(),
-  errorCode: ErrorCode$inboundSchema,
-  message: z.string(),
-  statusCode: z.number(),
-  timestamp: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new PreconditionFailedResponse(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    details: z.nullable(z.lazy(() => Details$inboundSchema)).optional(),
+    errorCode: ErrorCode$inboundSchema,
+    message: z.string(),
+    statusCode: z.number(),
+    timestamp: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new PreconditionFailedResponse(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

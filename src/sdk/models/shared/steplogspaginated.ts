@@ -3,15 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { StepLog, StepLog$inboundSchema } from "./steplog.js";
-
-/**
- * Pagination metadata
- */
-export type StepLogsPaginatedQuery = {};
 
 export type StepLogsPaginated = {
   /**
@@ -19,43 +15,36 @@ export type StepLogsPaginated = {
    */
   data: Array<StepLog>;
   /**
-   * Pagination metadata
+   * The page number returned
    */
-  query?: StepLogsPaginatedQuery | null | undefined;
+  page: number;
   /**
-   * Total number of logs
+   * The number of results per page
    */
-  total?: number | null | undefined;
+  pageSize: number;
+  /**
+   * Total number of logs matching the filters
+   */
+  total: number;
 };
-
-/** @internal */
-export const StepLogsPaginatedQuery$inboundSchema: z.ZodType<
-  StepLogsPaginatedQuery,
-  z.ZodTypeDef,
-  unknown
-> = z.object({});
-
-export function stepLogsPaginatedQueryFromJSON(
-  jsonString: string,
-): SafeParseResult<StepLogsPaginatedQuery, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => StepLogsPaginatedQuery$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'StepLogsPaginatedQuery' from JSON`,
-  );
-}
 
 /** @internal */
 export const StepLogsPaginated$inboundSchema: z.ZodType<
   StepLogsPaginated,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.array(StepLog$inboundSchema),
-  query: z.nullable(z.lazy(() => StepLogsPaginatedQuery$inboundSchema))
-    .optional(),
-  total: z.nullable(z.number()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(StepLog$inboundSchema),
+    page: z.number(),
+    page_size: z.number(),
+    total: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "page_size": "pageSize",
+    });
+  })
+);
 
 export function stepLogsPaginatedFromJSON(
   jsonString: string,

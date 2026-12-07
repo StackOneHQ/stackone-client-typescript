@@ -4,13 +4,17 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
 
 export type StackoneGetActionLogRequest = {
   actionRunId: string;
+  /**
+   * A comma-separated list of additional fields to expand. Supported values: `connector` (the connector display data — name, logo, categories — for each row) and `effects` (what each action row's action does to the external system, such as `read` or `write`). Both are returned only when requested. `connector_key`, `connector_version` and `connector_owner` are always returned regardless.
+   */
+  expand?: string | null | undefined;
 };
 
 export type StackoneGetActionLogResponse = {
@@ -36,6 +40,7 @@ export type StackoneGetActionLogResponse = {
 /** @internal */
 export type StackoneGetActionLogRequest$Outbound = {
   actionRunId: string;
+  expand?: string | null | undefined;
 };
 
 /** @internal */
@@ -43,9 +48,12 @@ export const StackoneGetActionLogRequest$outboundSchema: z.ZodType<
   StackoneGetActionLogRequest$Outbound,
   z.ZodTypeDef,
   StackoneGetActionLogRequest
-> = z.object({
-  actionRunId: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actionRunId: z.string(),
+    expand: z.nullable(z.string()).optional(),
+  })
+);
 
 export function stackoneGetActionLogRequestToJSON(
   stackoneGetActionLogRequest: StackoneGetActionLogRequest,
@@ -62,21 +70,23 @@ export const StackoneGetActionLogResponse$inboundSchema: z.ZodType<
   StackoneGetActionLogResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ActionLog: shared.ActionLog$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ActionLog": "actionLog",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ActionLog: shared.ActionLog$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ActionLog": "actionLog",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneGetActionLogResponseFromJSON(
   jsonString: string,

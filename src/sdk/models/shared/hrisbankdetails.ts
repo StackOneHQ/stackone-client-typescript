@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -606,7 +606,7 @@ export const HRISBankDetails4$inboundSchema: z.ZodType<
   HRISBankDetails4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisBankDetails4FromJSON(
   jsonString: string,
@@ -623,13 +623,15 @@ export const HRISBankDetailsSourceValue$inboundSchema: z.ZodType<
   HRISBankDetailsSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HRISBankDetails4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HRISBankDetails4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisBankDetailsSourceValueFromJSON(
   jsonString: string,
@@ -646,29 +648,33 @@ export const HRISBankDetailsValue$inboundSchema: z.ZodType<
   HRISBankDetailsValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HRISBankDetailsValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HRISBankDetailsValue)
+);
 
 /** @internal */
 export const AccountType$inboundSchema: z.ZodType<
   AccountType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HRISBankDetails4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HRISBankDetailsValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HRISBankDetails4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HRISBankDetailsValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function accountTypeFromJSON(
   jsonString: string,
@@ -685,7 +691,7 @@ export const HRISBankDetailsSchemas4$inboundSchema: z.ZodType<
   HRISBankDetailsSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisBankDetailsSchemas4FromJSON(
   jsonString: string,
@@ -702,13 +708,15 @@ export const HRISBankDetailsSchemasSourceValue$inboundSchema: z.ZodType<
   HRISBankDetailsSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HRISBankDetailsSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HRISBankDetailsSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisBankDetailsSchemasSourceValueFromJSON(
   jsonString: string,
@@ -725,29 +733,33 @@ export const HRISBankDetailsSchemasValue$inboundSchema: z.ZodType<
   HRISBankDetailsSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HRISBankDetailsSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HRISBankDetailsSchemasValue)
+);
 
 /** @internal */
 export const CountryCode$inboundSchema: z.ZodType<
   CountryCode,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HRISBankDetailsSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HRISBankDetailsSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HRISBankDetailsSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HRISBankDetailsSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function countryCodeFromJSON(
   jsonString: string,
@@ -764,7 +776,7 @@ export const HRISBankDetailsSchemasCurrencyCode4$inboundSchema: z.ZodType<
   HRISBankDetailsSchemasCurrencyCode4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisBankDetailsSchemasCurrencyCode4FromJSON(
   jsonString: string,
@@ -783,13 +795,15 @@ export const HRISBankDetailsSchemasCurrencyCodeSourceValue$inboundSchema:
     HRISBankDetailsSchemasCurrencyCodeSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HRISBankDetailsSchemasCurrencyCode4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => HRISBankDetailsSchemasCurrencyCode4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisBankDetailsSchemasCurrencyCodeSourceValueFromJSON(
   jsonString: string,
@@ -812,30 +826,34 @@ export const HRISBankDetailsSchemasCurrencyCodeValue$inboundSchema: z.ZodType<
   HRISBankDetailsSchemasCurrencyCodeValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HRISBankDetailsSchemasCurrencyCodeValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HRISBankDetailsSchemasCurrencyCodeValue)
+);
 
 /** @internal */
 export const HRISBankDetailsCurrencyCode$inboundSchema: z.ZodType<
   HRISBankDetailsCurrencyCode,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HRISBankDetailsSchemasCurrencyCode4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HRISBankDetailsSchemasCurrencyCodeValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HRISBankDetailsSchemasCurrencyCode4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HRISBankDetailsSchemasCurrencyCodeValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisBankDetailsCurrencyCodeFromJSON(
   jsonString: string,
@@ -850,14 +868,16 @@ export function hrisBankDetailsCurrencyCodeFromJSON(
 /** @internal */
 export const HRISBankDetails2$inboundSchema: z.ZodNativeEnum<
   typeof HRISBankDetails2
-> = z.nativeEnum(HRISBankDetails2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(HRISBankDetails2));
 
 /** @internal */
 export const IsPrimary$inboundSchema: z.ZodType<
   IsPrimary,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), HRISBankDetails2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), HRISBankDetails2$inboundSchema])
+);
 
 export function isPrimaryFromJSON(
   jsonString: string,
@@ -874,36 +894,41 @@ export const HRISBankDetails$inboundSchema: z.ZodType<
   HRISBankDetails,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_name: z.nullable(z.string()).optional(),
-  account_type: z.nullable(z.lazy(() => AccountType$inboundSchema)).optional(),
-  bank_name: z.nullable(z.string()).optional(),
-  clearing_codes: z.nullable(z.array(ClearingCode$inboundSchema)).optional(),
-  country_code: z.nullable(z.lazy(() => CountryCode$inboundSchema)).optional(),
-  currency_code: z.nullable(
-    z.lazy(() => HRISBankDetailsCurrencyCode$inboundSchema),
-  ).optional(),
-  iban: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  is_primary: z.nullable(z.union([z.boolean(), HRISBankDetails2$inboundSchema]))
-    .optional(),
-  local_account_number: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  swift_bic: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_name": "accountName",
-    "account_type": "accountType",
-    "bank_name": "bankName",
-    "clearing_codes": "clearingCodes",
-    "country_code": "countryCode",
-    "currency_code": "currencyCode",
-    "is_primary": "isPrimary",
-    "local_account_number": "localAccountNumber",
-    "remote_id": "remoteId",
-    "swift_bic": "swiftBic",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_name: z.nullable(z.string()).optional(),
+    account_type: z.nullable(z.lazy(() => AccountType$inboundSchema))
+      .optional(),
+    bank_name: z.nullable(z.string()).optional(),
+    clearing_codes: z.nullable(z.array(ClearingCode$inboundSchema)).optional(),
+    country_code: z.nullable(z.lazy(() => CountryCode$inboundSchema))
+      .optional(),
+    currency_code: z.nullable(
+      z.lazy(() => HRISBankDetailsCurrencyCode$inboundSchema),
+    ).optional(),
+    iban: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    is_primary: z.nullable(
+      z.union([z.boolean(), HRISBankDetails2$inboundSchema]),
+    ).optional(),
+    local_account_number: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    swift_bic: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_name": "accountName",
+      "account_type": "accountType",
+      "bank_name": "bankName",
+      "clearing_codes": "clearingCodes",
+      "country_code": "countryCode",
+      "currency_code": "currencyCode",
+      "is_primary": "isPrimary",
+      "local_account_number": "localAccountNumber",
+      "remote_id": "remoteId",
+      "swift_bic": "swiftBic",
+    });
+  })
+);
 
 export function hrisBankDetailsFromJSON(
   jsonString: string,

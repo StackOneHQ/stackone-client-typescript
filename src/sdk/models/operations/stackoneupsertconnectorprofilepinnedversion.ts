@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -50,16 +50,18 @@ export const StackoneUpsertConnectorProfilePinnedVersionRequest$outboundSchema:
     StackoneUpsertConnectorProfilePinnedVersionRequest$Outbound,
     z.ZodTypeDef,
     StackoneUpsertConnectorProfilePinnedVersionRequest
-  > = z.object({
-    upsertConnectorProfilePinnedVersion:
-      shared.UpsertConnectorProfilePinnedVersion$outboundSchema,
-    connectorProfileId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
       upsertConnectorProfilePinnedVersion:
-        "UpsertConnectorProfilePinnedVersion",
-    });
-  });
+        shared.UpsertConnectorProfilePinnedVersion$outboundSchema,
+      connectorProfileId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        upsertConnectorProfilePinnedVersion:
+          "UpsertConnectorProfilePinnedVersion",
+      });
+    })
+  );
 
 export function stackoneUpsertConnectorProfilePinnedVersionRequestToJSON(
   stackoneUpsertConnectorProfilePinnedVersionRequest:
@@ -78,22 +80,24 @@ export const StackoneUpsertConnectorProfilePinnedVersionResponse$inboundSchema:
     StackoneUpsertConnectorProfilePinnedVersionResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    ConnectorProfilePinnedVersion: shared
-      .ConnectorProfilePinnedVersion$inboundSchema.optional(),
-    ContentType: z.string(),
-    Headers: z.record(z.array(z.string())).default({}),
-    StatusCode: z.number().int(),
-    RawResponse: z.instanceof(Response),
-  }).transform((v) => {
-    return remap$(v, {
-      "ConnectorProfilePinnedVersion": "connectorProfilePinnedVersion",
-      "ContentType": "contentType",
-      "Headers": "headers",
-      "StatusCode": "statusCode",
-      "RawResponse": "rawResponse",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ConnectorProfilePinnedVersion: shared
+        .ConnectorProfilePinnedVersion$inboundSchema.optional(),
+      ContentType: z.string(),
+      Headers: z.record(z.array(z.string())).default({}),
+      StatusCode: z.number().int(),
+      RawResponse: z.instanceof(Response),
+    }).transform((v) => {
+      return remap$(v, {
+        "ConnectorProfilePinnedVersion": "connectorProfilePinnedVersion",
+        "ContentType": "contentType",
+        "Headers": "headers",
+        "StatusCode": "statusCode",
+        "RawResponse": "rawResponse",
+      });
+    })
+  );
 
 export function stackoneUpsertConnectorProfilePinnedVersionResponseFromJSON(
   jsonString: string,

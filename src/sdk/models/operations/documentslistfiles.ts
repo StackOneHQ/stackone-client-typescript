@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -137,21 +137,25 @@ export const DocumentsListFilesQueryParamFilter$outboundSchema: z.ZodType<
   DocumentsListFilesQueryParamFilter$Outbound,
   z.ZodTypeDef,
   DocumentsListFilesQueryParamFilter
-> = z.object({
-  content: z.nullable(z.string()).optional(),
-  createdAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  driveId: z.nullable(z.string()).optional(),
-  folderId: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    createdAfter: "created_after",
-    driveId: "drive_id",
-    folderId: "folder_id",
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    content: z.nullable(z.string()).optional(),
+    createdAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    driveId: z.nullable(z.string()).optional(),
+    folderId: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      createdAfter: "created_after",
+      driveId: "drive_id",
+      folderId: "folder_id",
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function documentsListFilesQueryParamFilterToJSON(
   documentsListFilesQueryParamFilter: DocumentsListFilesQueryParamFilter,
@@ -186,34 +190,37 @@ export const DocumentsListFilesRequest$outboundSchema: z.ZodType<
   DocumentsListFilesRequest$Outbound,
   z.ZodTypeDef,
   DocumentsListFilesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => DocumentsListFilesQueryParamFilter$outboundSchema),
-  ).optional(),
-  folderId: z.nullable(z.string()).optional(),
-  include: z.nullable(z.string()).optional(),
-  nestedItems: z.nullable(z.string().default("false")),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-  xStackoneApiSessionToken: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    folderId: "folder_id",
-    nestedItems: "nested_items",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-    xStackoneApiSessionToken: "x-stackone-api-session-token",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => DocumentsListFilesQueryParamFilter$outboundSchema),
+    ).optional(),
+    folderId: z.nullable(z.string()).optional(),
+    include: z.nullable(z.string()).optional(),
+    nestedItems: z.nullable(z.string().default("false")),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+    xStackoneApiSessionToken: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      folderId: "folder_id",
+      nestedItems: "nested_items",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+      xStackoneApiSessionToken: "x-stackone-api-session-token",
+    });
+  })
+);
 
 export function documentsListFilesRequestToJSON(
   documentsListFilesRequest: DocumentsListFilesRequest,
@@ -228,21 +235,23 @@ export const DocumentsListFilesResponse$inboundSchema: z.ZodType<
   DocumentsListFilesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  FilesPaginated: shared.FilesPaginated$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "FilesPaginated": "filesPaginated",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    FilesPaginated: shared.FilesPaginated$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "FilesPaginated": "filesPaginated",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function documentsListFilesResponseFromJSON(
   jsonString: string,

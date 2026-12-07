@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -12,7 +12,7 @@ import * as shared from "../shared/index.js";
 export type StackoneListLogsRequest = {
   logsPostDto: shared.LogsPostDto;
   /**
-   * A comma-separated list of additional fields to expand. Supported values: `connector` (the connector display data — name, logo, categories — for each row). Omitted unless requested, as resolving it is more expensive. `connector_key`, `connector_version` and `connector_owner` are always returned regardless.
+   * A comma-separated list of additional fields to expand. Supported values: `connector` (the connector display data — name, logo, categories — for each row) and `effects` (what each action row's action does to the external system, such as `read` or `write`). Both are returned only when requested. `connector_key`, `connector_version` and `connector_owner` are always returned regardless.
    */
   expand?: string | null | undefined;
 };
@@ -48,14 +48,16 @@ export const StackoneListLogsRequest$outboundSchema: z.ZodType<
   StackoneListLogsRequest$Outbound,
   z.ZodTypeDef,
   StackoneListLogsRequest
-> = z.object({
-  logsPostDto: shared.LogsPostDto$outboundSchema,
-  expand: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    logsPostDto: "LogsPostDto",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    logsPostDto: shared.LogsPostDto$outboundSchema,
+    expand: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      logsPostDto: "LogsPostDto",
+    });
+  })
+);
 
 export function stackoneListLogsRequestToJSON(
   stackoneListLogsRequest: StackoneListLogsRequest,
@@ -70,21 +72,23 @@ export const StackoneListLogsResponse$inboundSchema: z.ZodType<
   StackoneListLogsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  LogsPaginated: shared.LogsPaginated$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "LogsPaginated": "logsPaginated",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    LogsPaginated: shared.LogsPaginated$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "LogsPaginated": "logsPaginated",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneListLogsResponseFromJSON(
   jsonString: string,

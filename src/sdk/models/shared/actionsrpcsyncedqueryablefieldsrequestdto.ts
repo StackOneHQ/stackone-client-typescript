@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type ActionsRpcSyncedQueryableFieldsRequestDto = {
   /**
@@ -22,9 +23,11 @@ export const ActionsRpcSyncedQueryableFieldsRequestDto$outboundSchema:
     ActionsRpcSyncedQueryableFieldsRequestDto$Outbound,
     z.ZodTypeDef,
     ActionsRpcSyncedQueryableFieldsRequestDto
-  > = z.object({
-    action: z.string(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      action: z.string(),
+    })
+  );
 
 export function actionsRpcSyncedQueryableFieldsRequestDtoToJSON(
   actionsRpcSyncedQueryableFieldsRequestDto:

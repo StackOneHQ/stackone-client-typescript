@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -83,7 +84,7 @@ export type IamUpdateUserRequestDto = {
 /** @internal */
 export const IamUpdateUserRequestDto2$outboundSchema: z.ZodNativeEnum<
   typeof IamUpdateUserRequestDto2
-> = z.nativeEnum(IamUpdateUserRequestDto2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(IamUpdateUserRequestDto2));
 
 /** @internal */
 export type IsBotUser$Outbound = boolean | string;
@@ -93,7 +94,9 @@ export const IsBotUser$outboundSchema: z.ZodType<
   IsBotUser$Outbound,
   z.ZodTypeDef,
   IsBotUser
-> = z.union([z.boolean(), IamUpdateUserRequestDto2$outboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), IamUpdateUserRequestDto2$outboundSchema])
+);
 
 export function isBotUserToJSON(isBotUser: IsBotUser): string {
   return JSON.stringify(IsBotUser$outboundSchema.parse(isBotUser));
@@ -107,7 +110,7 @@ export const IamUpdateUserRequestDto4$outboundSchema: z.ZodType<
   IamUpdateUserRequestDto4$Outbound,
   z.ZodTypeDef,
   IamUpdateUserRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function iamUpdateUserRequestDto4ToJSON(
   iamUpdateUserRequestDto4: IamUpdateUserRequestDto4,
@@ -130,13 +133,15 @@ export const IamUpdateUserRequestDtoSourceValue$outboundSchema: z.ZodType<
   IamUpdateUserRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   IamUpdateUserRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => IamUpdateUserRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => IamUpdateUserRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function iamUpdateUserRequestDtoSourceValueToJSON(
   iamUpdateUserRequestDtoSourceValue: IamUpdateUserRequestDtoSourceValue,
@@ -153,7 +158,9 @@ export const IamUpdateUserRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   IamUpdateUserRequestDtoValueOpen
-> = openEnums.outboundSchema(IamUpdateUserRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(IamUpdateUserRequestDtoValue)
+);
 
 /** @internal */
 export type IamUpdateUserRequestDtoStatus$Outbound = {
@@ -173,22 +180,24 @@ export const IamUpdateUserRequestDtoStatus$outboundSchema: z.ZodType<
   IamUpdateUserRequestDtoStatus$Outbound,
   z.ZodTypeDef,
   IamUpdateUserRequestDtoStatus
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => IamUpdateUserRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(IamUpdateUserRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => IamUpdateUserRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(IamUpdateUserRequestDtoValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function iamUpdateUserRequestDtoStatusToJSON(
   iamUpdateUserRequestDtoStatus: IamUpdateUserRequestDtoStatus,
@@ -217,26 +226,29 @@ export const IamUpdateUserRequestDto$outboundSchema: z.ZodType<
   IamUpdateUserRequestDto$Outbound,
   z.ZodTypeDef,
   IamUpdateUserRequestDto
-> = z.object({
-  firstName: z.nullable(z.string()).optional(),
-  isBotUser: z.nullable(
-    z.union([z.boolean(), IamUpdateUserRequestDto2$outboundSchema]),
-  ).optional(),
-  lastName: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  primaryEmailAddress: z.nullable(z.string()).optional(),
-  status: z.nullable(z.lazy(() => IamUpdateUserRequestDtoStatus$outboundSchema))
-    .optional(),
-  username: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    isBotUser: "is_bot_user",
-    lastName: "last_name",
-    primaryEmailAddress: "primary_email_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firstName: z.nullable(z.string()).optional(),
+    isBotUser: z.nullable(
+      z.union([z.boolean(), IamUpdateUserRequestDto2$outboundSchema]),
+    ).optional(),
+    lastName: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    primaryEmailAddress: z.nullable(z.string()).optional(),
+    status: z.nullable(
+      z.lazy(() => IamUpdateUserRequestDtoStatus$outboundSchema),
+    ).optional(),
+    username: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      isBotUser: "is_bot_user",
+      lastName: "last_name",
+      primaryEmailAddress: "primary_email_address",
+    });
+  })
+);
 
 export function iamUpdateUserRequestDtoToJSON(
   iamUpdateUserRequestDto: IamUpdateUserRequestDto,

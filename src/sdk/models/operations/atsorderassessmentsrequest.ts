@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -55,19 +55,21 @@ export const AtsOrderAssessmentsRequestRequest$outboundSchema: z.ZodType<
   AtsOrderAssessmentsRequestRequest$Outbound,
   z.ZodTypeDef,
   AtsOrderAssessmentsRequestRequest
-> = z.object({
-  atsCreateCandidatesAssessmentsRequestDto:
-    shared.AtsCreateCandidatesAssessmentsRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
     atsCreateCandidatesAssessmentsRequestDto:
-      "AtsCreateCandidatesAssessmentsRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+      shared.AtsCreateCandidatesAssessmentsRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      atsCreateCandidatesAssessmentsRequestDto:
+        "AtsCreateCandidatesAssessmentsRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function atsOrderAssessmentsRequestRequestToJSON(
   atsOrderAssessmentsRequestRequest: AtsOrderAssessmentsRequestRequest,
@@ -84,22 +86,24 @@ export const AtsOrderAssessmentsRequestResponse$inboundSchema: z.ZodType<
   AtsOrderAssessmentsRequestResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  CreateAssessmentOrderResult: shared.CreateAssessmentOrderResult$inboundSchema
-    .optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "CreateAssessmentOrderResult": "createAssessmentOrderResult",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    CreateAssessmentOrderResult: shared
+      .CreateAssessmentOrderResult$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "CreateAssessmentOrderResult": "createAssessmentOrderResult",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function atsOrderAssessmentsRequestResponseFromJSON(
   jsonString: string,

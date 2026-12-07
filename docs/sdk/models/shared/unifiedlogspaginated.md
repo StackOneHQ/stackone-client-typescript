@@ -62,15 +62,17 @@ let value: UnifiedLogsPaginated = {
       userAgent: "Mozilla/5.0",
     },
   ],
-  query: {},
+  page: 1,
+  pageSize: 25,
   total: 100,
 };
 ```
 
 ## Fields
 
-| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 | Example                                                                                     |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `data`                                                                                      | [shared.UnifiedLog](../../../sdk/models/shared/unifiedlog.md)[]                             | :heavy_check_mark:                                                                          | The list of unified logs                                                                    |                                                                                             |
-| `query`                                                                                     | [shared.UnifiedLogsPaginatedQuery](../../../sdk/models/shared/unifiedlogspaginatedquery.md) | :heavy_minus_sign:                                                                          | Pagination metadata                                                                         | {<br/>"page": 1,<br/>"page_size": 25<br/>}                                                  |
-| `total`                                                                                     | *number*                                                                                    | :heavy_minus_sign:                                                                          | Total number of logs                                                                        | 100                                                                                         |
+| Field                                                           | Type                                                            | Required                                                        | Description                                                     | Example                                                         |
+| --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| `data`                                                          | [shared.UnifiedLog](../../../sdk/models/shared/unifiedlog.md)[] | :heavy_check_mark:                                              | The list of unified logs                                        |                                                                 |
+| `page`                                                          | *number*                                                        | :heavy_check_mark:                                              | The page number returned                                        | 1                                                               |
+| `pageSize`                                                      | *number*                                                        | :heavy_check_mark:                                              | The number of results per page                                  | 25                                                              |
+| `total`                                                         | *number*                                                        | :heavy_check_mark:                                              | Total number of logs matching the filters                       | 100                                                             |

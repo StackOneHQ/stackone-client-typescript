@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   AccountingJournalCreateRequestDto,
   AccountingJournalCreateRequestDto$Outbound,
@@ -26,9 +27,11 @@ export const AccountingJournalBatchCreateRequestDto$outboundSchema: z.ZodType<
   AccountingJournalBatchCreateRequestDto$Outbound,
   z.ZodTypeDef,
   AccountingJournalBatchCreateRequestDto
-> = z.object({
-  items: z.array(AccountingJournalCreateRequestDto$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    items: z.array(AccountingJournalCreateRequestDto$outboundSchema),
+  })
+);
 
 export function accountingJournalBatchCreateRequestDtoToJSON(
   accountingJournalBatchCreateRequestDto:
