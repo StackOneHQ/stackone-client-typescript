@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -62,7 +62,7 @@ export const ChannelsEnum4$inboundSchema: z.ZodType<
   ChannelsEnum4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function channelsEnum4FromJSON(
   jsonString: string,
@@ -79,13 +79,15 @@ export const ChannelsEnumSourceValue$inboundSchema: z.ZodType<
   ChannelsEnumSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => ChannelsEnum4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => ChannelsEnum4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function channelsEnumSourceValueFromJSON(
   jsonString: string,
@@ -102,29 +104,33 @@ export const ChannelsEnumValue$inboundSchema: z.ZodType<
   ChannelsEnumValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ChannelsEnumValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ChannelsEnumValue)
+);
 
 /** @internal */
 export const ChannelsEnum$inboundSchema: z.ZodType<
   ChannelsEnum,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => ChannelsEnum4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ChannelsEnumValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => ChannelsEnum4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ChannelsEnumValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function channelsEnumFromJSON(
   jsonString: string,

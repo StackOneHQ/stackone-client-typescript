@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   CustomFields,
   CustomFields$Outbound,
@@ -67,27 +68,29 @@ export const CrmCreateContactRequestDto$outboundSchema: z.ZodType<
   CrmCreateContactRequestDto$Outbound,
   z.ZodTypeDef,
   CrmCreateContactRequestDto
-> = z.object({
-  accountIds: z.nullable(z.array(z.string())).optional(),
-  companyName: z.nullable(z.string()).optional(),
-  customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
-  dealIds: z.nullable(z.array(z.string())).optional(),
-  emails: z.nullable(z.array(z.string())).optional(),
-  firstName: z.nullable(z.string()).optional(),
-  lastName: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  phoneNumbers: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountIds: "account_ids",
-    companyName: "company_name",
-    customFields: "custom_fields",
-    dealIds: "deal_ids",
-    firstName: "first_name",
-    lastName: "last_name",
-    phoneNumbers: "phone_numbers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountIds: z.nullable(z.array(z.string())).optional(),
+    companyName: z.nullable(z.string()).optional(),
+    customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
+    dealIds: z.nullable(z.array(z.string())).optional(),
+    emails: z.nullable(z.array(z.string())).optional(),
+    firstName: z.nullable(z.string()).optional(),
+    lastName: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    phoneNumbers: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountIds: "account_ids",
+      companyName: "company_name",
+      customFields: "custom_fields",
+      dealIds: "deal_ids",
+      firstName: "first_name",
+      lastName: "last_name",
+      phoneNumbers: "phone_numbers",
+    });
+  })
+);
 
 export function crmCreateContactRequestDtoToJSON(
   crmCreateContactRequestDto: CrmCreateContactRequestDto,

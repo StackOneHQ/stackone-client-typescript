@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -1314,7 +1314,7 @@ export const TicketingAttachmentResult4$inboundSchema: z.ZodType<
   TicketingAttachmentResult4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function ticketingAttachmentResult4FromJSON(
   jsonString: string,
@@ -1331,13 +1331,15 @@ export const TicketingAttachmentResultSourceValue$inboundSchema: z.ZodType<
   TicketingAttachmentResultSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TicketingAttachmentResult4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TicketingAttachmentResult4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function ticketingAttachmentResultSourceValueFromJSON(
   jsonString: string,
@@ -1355,29 +1357,33 @@ export const TicketingAttachmentResultValue$inboundSchema: z.ZodType<
   TicketingAttachmentResultValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TicketingAttachmentResultValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TicketingAttachmentResultValue)
+);
 
 /** @internal */
 export const TicketingAttachmentResultFileFormat$inboundSchema: z.ZodType<
   TicketingAttachmentResultFileFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TicketingAttachmentResult4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TicketingAttachmentResultValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TicketingAttachmentResult4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TicketingAttachmentResultValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function ticketingAttachmentResultFileFormatFromJSON(
   jsonString: string,
@@ -1395,35 +1401,37 @@ export const TicketingAttachmentResultData$inboundSchema: z.ZodType<
   TicketingAttachmentResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  file_format: z.nullable(
-    z.lazy(() => TicketingAttachmentResultFileFormat$inboundSchema),
-  ).optional(),
-  file_name: z.nullable(z.string()).optional(),
-  file_url: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  size: z.nullable(z.number()).optional(),
-  ticket_id: z.nullable(z.string()).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  user_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "file_format": "fileFormat",
-    "file_name": "fileName",
-    "file_url": "fileUrl",
-    "remote_id": "remoteId",
-    "ticket_id": "ticketId",
-    "updated_at": "updatedAt",
-    "user_id": "userId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    file_format: z.nullable(
+      z.lazy(() => TicketingAttachmentResultFileFormat$inboundSchema),
+    ).optional(),
+    file_name: z.nullable(z.string()).optional(),
+    file_url: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    size: z.nullable(z.number()).optional(),
+    ticket_id: z.nullable(z.string()).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    user_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "file_format": "fileFormat",
+      "file_name": "fileName",
+      "file_url": "fileUrl",
+      "remote_id": "remoteId",
+      "ticket_id": "ticketId",
+      "updated_at": "updatedAt",
+      "user_id": "userId",
+    });
+  })
+);
 
 export function ticketingAttachmentResultDataFromJSON(
   jsonString: string,
@@ -1440,11 +1448,13 @@ export const TicketingAttachmentResult$inboundSchema: z.ZodType<
   TicketingAttachmentResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => TicketingAttachmentResultData$inboundSchema))
-    .optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => TicketingAttachmentResultData$inboundSchema))
+      .optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function ticketingAttachmentResultFromJSON(
   jsonString: string,

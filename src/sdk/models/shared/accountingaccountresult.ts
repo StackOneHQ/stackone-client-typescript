@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -105,14 +105,16 @@ export type AccountingAccountResult = {
 /** @internal */
 export const AccountingAccountResult2$inboundSchema: z.ZodNativeEnum<
   typeof AccountingAccountResult2
-> = z.nativeEnum(AccountingAccountResult2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AccountingAccountResult2));
 
 /** @internal */
 export const AccountingAccountResultActive$inboundSchema: z.ZodType<
   AccountingAccountResultActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), AccountingAccountResult2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), AccountingAccountResult2$inboundSchema])
+);
 
 export function accountingAccountResultActiveFromJSON(
   jsonString: string,
@@ -129,7 +131,7 @@ export const AccountingAccountResult4$inboundSchema: z.ZodType<
   AccountingAccountResult4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function accountingAccountResult4FromJSON(
   jsonString: string,
@@ -146,13 +148,15 @@ export const AccountingAccountResultSourceValue$inboundSchema: z.ZodType<
   AccountingAccountResultSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AccountingAccountResult4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AccountingAccountResult4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function accountingAccountResultSourceValueFromJSON(
   jsonString: string,
@@ -170,29 +174,33 @@ export const AccountingAccountResultValue$inboundSchema: z.ZodType<
   AccountingAccountResultValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AccountingAccountResultValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AccountingAccountResultValue)
+);
 
 /** @internal */
 export const AccountingAccountResultType$inboundSchema: z.ZodType<
   AccountingAccountResultType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AccountingAccountResult4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AccountingAccountResultValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AccountingAccountResult4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AccountingAccountResultValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function accountingAccountResultTypeFromJSON(
   jsonString: string,
@@ -205,24 +213,26 @@ export function accountingAccountResultTypeFromJSON(
 }
 
 /** @internal */
-export const Data$inboundSchema: z.ZodType<Data, z.ZodTypeDef, unknown> = z
-  .object({
-    active: z.nullable(
-      z.union([z.boolean(), AccountingAccountResult2$inboundSchema]),
-    ).optional(),
-    code: z.nullable(z.string()).optional(),
-    company_id: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    type: z.nullable(z.lazy(() => AccountingAccountResultType$inboundSchema))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "company_id": "companyId",
-      "remote_id": "remoteId",
-    });
-  });
+export const Data$inboundSchema: z.ZodType<Data, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: z.nullable(
+        z.union([z.boolean(), AccountingAccountResult2$inboundSchema]),
+      ).optional(),
+      code: z.nullable(z.string()).optional(),
+      company_id: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      type: z.nullable(z.lazy(() => AccountingAccountResultType$inboundSchema))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "company_id": "companyId",
+        "remote_id": "remoteId",
+      });
+    })
+  );
 
 export function dataFromJSON(
   jsonString: string,
@@ -239,10 +249,12 @@ export const AccountingAccountResult$inboundSchema: z.ZodType<
   AccountingAccountResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => Data$inboundSchema)).optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => Data$inboundSchema)).optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function accountingAccountResultFromJSON(
   jsonString: string,

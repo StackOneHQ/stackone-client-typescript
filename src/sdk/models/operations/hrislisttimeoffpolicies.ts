@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -122,7 +122,7 @@ export type HrisListTimeOffPoliciesResponse = {
 /** @internal */
 export const QueryParamType$outboundSchema: z.ZodNativeEnum<
   typeof QueryParamType
-> = z.nativeEnum(QueryParamType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamType));
 
 /** @internal */
 export type HrisListTimeOffPoliciesQueryParamFilter$Outbound = {
@@ -135,14 +135,17 @@ export const HrisListTimeOffPoliciesQueryParamFilter$outboundSchema: z.ZodType<
   HrisListTimeOffPoliciesQueryParamFilter$Outbound,
   z.ZodTypeDef,
   HrisListTimeOffPoliciesQueryParamFilter
-> = z.object({
-  type: z.nullable(QueryParamType$outboundSchema).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.nullable(QueryParamType$outboundSchema).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function hrisListTimeOffPoliciesQueryParamFilterToJSON(
   hrisListTimeOffPoliciesQueryParamFilter:
@@ -174,27 +177,30 @@ export const HrisListTimeOffPoliciesRequest$outboundSchema: z.ZodType<
   HrisListTimeOffPoliciesRequest$Outbound,
   z.ZodTypeDef,
   HrisListTimeOffPoliciesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => HrisListTimeOffPoliciesQueryParamFilter$outboundSchema),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => HrisListTimeOffPoliciesQueryParamFilter$outboundSchema),
+    ).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListTimeOffPoliciesRequestToJSON(
   hrisListTimeOffPoliciesRequest: HrisListTimeOffPoliciesRequest,
@@ -211,22 +217,24 @@ export const HrisListTimeOffPoliciesResponse$inboundSchema: z.ZodType<
   HrisListTimeOffPoliciesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  TimeOffPoliciesPaginated: shared.TimeOffPoliciesPaginated$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "TimeOffPoliciesPaginated": "timeOffPoliciesPaginated",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    TimeOffPoliciesPaginated: shared.TimeOffPoliciesPaginated$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "TimeOffPoliciesPaginated": "timeOffPoliciesPaginated",
+    });
+  })
+);
 
 export function hrisListTimeOffPoliciesResponseFromJSON(
   jsonString: string,

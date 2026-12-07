@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -52,11 +52,13 @@ export type MessagingConversation = {
 /** @internal */
 export const MessagingConversation2$inboundSchema: z.ZodNativeEnum<
   typeof MessagingConversation2
-> = z.nativeEnum(MessagingConversation2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MessagingConversation2));
 
 /** @internal */
 export const Private$inboundSchema: z.ZodType<Private, z.ZodTypeDef, unknown> =
-  z.union([z.boolean(), MessagingConversation2$inboundSchema]);
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([z.boolean(), MessagingConversation2$inboundSchema])
+  );
 
 export function privateFromJSON(
   jsonString: string,
@@ -73,27 +75,29 @@ export const MessagingConversation$inboundSchema: z.ZodType<
   MessagingConversation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  last_message_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  participants: z.nullable(z.array(z.string())).optional(),
-  private: z.nullable(
-    z.union([z.boolean(), MessagingConversation2$inboundSchema]),
-  ).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "last_message_at": "lastMessageAt",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    last_message_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    participants: z.nullable(z.array(z.string())).optional(),
+    private: z.nullable(
+      z.union([z.boolean(), MessagingConversation2$inboundSchema]),
+    ).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "last_message_at": "lastMessageAt",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function messagingConversationFromJSON(
   jsonString: string,

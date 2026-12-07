@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -187,7 +187,7 @@ export const JobPostingCompensation4$inboundSchema: z.ZodType<
   JobPostingCompensation4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function jobPostingCompensation4FromJSON(
   jsonString: string,
@@ -204,13 +204,15 @@ export const JobPostingCompensationSourceValue$inboundSchema: z.ZodType<
   JobPostingCompensationSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => JobPostingCompensation4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => JobPostingCompensation4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function jobPostingCompensationSourceValueFromJSON(
   jsonString: string,
@@ -227,29 +229,33 @@ export const JobPostingCompensationValue$inboundSchema: z.ZodType<
   JobPostingCompensationValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(JobPostingCompensationValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(JobPostingCompensationValue)
+);
 
 /** @internal */
 export const JobPostingCompensationPayFrequency$inboundSchema: z.ZodType<
   JobPostingCompensationPayFrequency,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => JobPostingCompensation4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(JobPostingCompensationValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => JobPostingCompensation4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(JobPostingCompensationValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function jobPostingCompensationPayFrequencyFromJSON(
   jsonString: string,
@@ -267,7 +273,7 @@ export const JobPostingCompensationSchemas4$inboundSchema: z.ZodType<
   JobPostingCompensationSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function jobPostingCompensationSchemas4FromJSON(
   jsonString: string,
@@ -284,13 +290,15 @@ export const JobPostingCompensationSchemasSourceValue$inboundSchema: z.ZodType<
   JobPostingCompensationSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => JobPostingCompensationSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => JobPostingCompensationSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function jobPostingCompensationSchemasSourceValueFromJSON(
   jsonString: string,
@@ -313,30 +321,34 @@ export const JobPostingCompensationSchemasValue$inboundSchema: z.ZodType<
   JobPostingCompensationSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(JobPostingCompensationSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(JobPostingCompensationSchemasValue)
+);
 
 /** @internal */
 export const JobPostingCompensationPayPeriod$inboundSchema: z.ZodType<
   JobPostingCompensationPayPeriod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => JobPostingCompensationSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(JobPostingCompensationSchemasValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => JobPostingCompensationSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(JobPostingCompensationSchemasValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function jobPostingCompensationPayPeriodFromJSON(
   jsonString: string,
@@ -353,7 +365,7 @@ export const JobPostingCompensationSchemasType4$inboundSchema: z.ZodType<
   JobPostingCompensationSchemasType4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function jobPostingCompensationSchemasType4FromJSON(
   jsonString: string,
@@ -372,13 +384,15 @@ export const JobPostingCompensationSchemasTypeSourceValue$inboundSchema:
     JobPostingCompensationSchemasTypeSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => JobPostingCompensationSchemasType4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => JobPostingCompensationSchemasType4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function jobPostingCompensationSchemasTypeSourceValueFromJSON(
   jsonString: string,
@@ -401,30 +415,34 @@ export const JobPostingCompensationSchemasTypeValue$inboundSchema: z.ZodType<
   JobPostingCompensationSchemasTypeValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(JobPostingCompensationSchemasTypeValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(JobPostingCompensationSchemasTypeValue)
+);
 
 /** @internal */
 export const JobPostingCompensationType$inboundSchema: z.ZodType<
   JobPostingCompensationType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => JobPostingCompensationSchemasType4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(JobPostingCompensationSchemasTypeValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => JobPostingCompensationSchemasType4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(JobPostingCompensationSchemasTypeValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function jobPostingCompensationTypeFromJSON(
   jsonString: string,
@@ -441,28 +459,30 @@ export const JobPostingCompensation$inboundSchema: z.ZodType<
   JobPostingCompensation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  currency: z.nullable(z.string()).optional(),
-  max_value_range: z.nullable(z.string()).optional(),
-  min_value_range: z.nullable(z.string()).optional(),
-  pay_frequency: z.nullable(
-    z.lazy(() => JobPostingCompensationPayFrequency$inboundSchema),
-  ).optional(),
-  pay_period: z.nullable(
-    z.lazy(() => JobPostingCompensationPayPeriod$inboundSchema),
-  ).optional(),
-  title: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => JobPostingCompensationType$inboundSchema))
-    .optional(),
-  value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "max_value_range": "maxValueRange",
-    "min_value_range": "minValueRange",
-    "pay_frequency": "payFrequency",
-    "pay_period": "payPeriod",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    currency: z.nullable(z.string()).optional(),
+    max_value_range: z.nullable(z.string()).optional(),
+    min_value_range: z.nullable(z.string()).optional(),
+    pay_frequency: z.nullable(
+      z.lazy(() => JobPostingCompensationPayFrequency$inboundSchema),
+    ).optional(),
+    pay_period: z.nullable(
+      z.lazy(() => JobPostingCompensationPayPeriod$inboundSchema),
+    ).optional(),
+    title: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => JobPostingCompensationType$inboundSchema))
+      .optional(),
+    value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "max_value_range": "maxValueRange",
+      "min_value_range": "minValueRange",
+      "pay_frequency": "payFrequency",
+      "pay_period": "payPeriod",
+    });
+  })
+);
 
 export function jobPostingCompensationFromJSON(
   jsonString: string,

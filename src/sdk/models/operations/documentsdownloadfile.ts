@@ -5,7 +5,7 @@
 import * as z from "zod/v3";
 import * as b64$ from "../../../lib/base64.js";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -60,19 +60,21 @@ export const DocumentsDownloadFileRequest$outboundSchema: z.ZodType<
   DocumentsDownloadFileRequest$Outbound,
   z.ZodTypeDef,
   DocumentsDownloadFileRequest
-> = z.object({
-  exportFormat: z.nullable(z.string()).optional(),
-  format: z.nullable(z.string()).optional(),
-  id: z.string(),
-  xAccountId: z.string(),
-  xStackoneApiSessionToken: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    exportFormat: "export_format",
-    xAccountId: "x-account-id",
-    xStackoneApiSessionToken: "x-stackone-api-session-token",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    exportFormat: z.nullable(z.string()).optional(),
+    format: z.nullable(z.string()).optional(),
+    id: z.string(),
+    xAccountId: z.string(),
+    xStackoneApiSessionToken: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      exportFormat: "export_format",
+      xAccountId: "x-account-id",
+      xStackoneApiSessionToken: "x-stackone-api-session-token",
+    });
+  })
+);
 
 export function documentsDownloadFileRequestToJSON(
   documentsDownloadFileRequest: DocumentsDownloadFileRequest,
@@ -89,21 +91,23 @@ export const DocumentsDownloadFileResponse$inboundSchema: z.ZodType<
   DocumentsDownloadFileResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Body: b64$.zodInbound.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "Body": "body",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Body: b64$.zodInbound.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "Body": "body",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function documentsDownloadFileResponseFromJSON(
   jsonString: string,

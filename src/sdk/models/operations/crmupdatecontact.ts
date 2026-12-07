@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -55,18 +55,21 @@ export const CrmUpdateContactRequest$outboundSchema: z.ZodType<
   CrmUpdateContactRequest$Outbound,
   z.ZodTypeDef,
   CrmUpdateContactRequest
-> = z.object({
-  crmCreateContactRequestDto: shared.CrmCreateContactRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  id: z.string(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    crmCreateContactRequestDto: "CrmCreateContactRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    crmCreateContactRequestDto:
+      shared.CrmCreateContactRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    id: z.string(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      crmCreateContactRequestDto: "CrmCreateContactRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function crmUpdateContactRequestToJSON(
   crmUpdateContactRequest: CrmUpdateContactRequest,
@@ -81,21 +84,23 @@ export const CrmUpdateContactResponse$inboundSchema: z.ZodType<
   CrmUpdateContactResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContactResult: shared.ContactResult$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContactResult": "contactResult",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContactResult: shared.ContactResult$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContactResult": "contactResult",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function crmUpdateContactResponseFromJSON(
   jsonString: string,

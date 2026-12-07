@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -101,7 +101,7 @@ export const HRISCostCenter4$inboundSchema: z.ZodType<
   HRISCostCenter4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCostCenter4FromJSON(
   jsonString: string,
@@ -118,13 +118,15 @@ export const HRISCostCenterSourceValue$inboundSchema: z.ZodType<
   HRISCostCenterSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HRISCostCenter4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HRISCostCenter4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisCostCenterSourceValueFromJSON(
   jsonString: string,
@@ -141,29 +143,33 @@ export const HRISCostCenterValue$inboundSchema: z.ZodType<
   HRISCostCenterValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HRISCostCenterValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HRISCostCenterValue)
+);
 
 /** @internal */
 export const HRISCostCenterType$inboundSchema: z.ZodType<
   HRISCostCenterType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HRISCostCenter4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HRISCostCenterValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HRISCostCenter4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HRISCostCenterValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisCostCenterTypeFromJSON(
   jsonString: string,
@@ -180,32 +186,34 @@ export const HRISCostCenter$inboundSchema: z.ZodType<
   HRISCostCenter,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_id: z.nullable(z.string()).optional(),
-  distribution_percentage: z.nullable(z.number()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  owner_ids: z.nullable(z.array(z.string())).optional(),
-  parent_ids: z.nullable(z.array(z.string())).optional(),
-  remote_company_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_owner_ids: z.nullable(z.array(z.string())).optional(),
-  remote_parent_ids: z.nullable(z.array(z.string())).optional(),
-  type: z.nullable(z.lazy(() => HRISCostCenterType$inboundSchema)).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_id": "companyId",
-    "distribution_percentage": "distributionPercentage",
-    "owner_ids": "ownerIds",
-    "parent_ids": "parentIds",
-    "remote_company_id": "remoteCompanyId",
-    "remote_id": "remoteId",
-    "remote_owner_ids": "remoteOwnerIds",
-    "remote_parent_ids": "remoteParentIds",
-    "unified_custom_fields": "unifiedCustomFields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_id: z.nullable(z.string()).optional(),
+    distribution_percentage: z.nullable(z.number()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    owner_ids: z.nullable(z.array(z.string())).optional(),
+    parent_ids: z.nullable(z.array(z.string())).optional(),
+    remote_company_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_owner_ids: z.nullable(z.array(z.string())).optional(),
+    remote_parent_ids: z.nullable(z.array(z.string())).optional(),
+    type: z.nullable(z.lazy(() => HRISCostCenterType$inboundSchema)).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_id": "companyId",
+      "distribution_percentage": "distributionPercentage",
+      "owner_ids": "ownerIds",
+      "parent_ids": "parentIds",
+      "remote_company_id": "remoteCompanyId",
+      "remote_id": "remoteId",
+      "remote_owner_ids": "remoteOwnerIds",
+      "remote_parent_ids": "remoteParentIds",
+      "unified_custom_fields": "unifiedCustomFields",
+    });
+  })
+);
 
 export function hrisCostCenterFromJSON(
   jsonString: string,

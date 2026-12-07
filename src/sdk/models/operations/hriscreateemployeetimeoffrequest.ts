@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -55,19 +55,21 @@ export const HrisCreateEmployeeTimeOffRequestRequest$outboundSchema: z.ZodType<
   HrisCreateEmployeeTimeOffRequestRequest$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeTimeOffRequestRequest
-> = z.object({
-  hrisCreateTimeOffRequestDto:
-    shared.HrisCreateTimeOffRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  id: z.string(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    hrisCreateTimeOffRequestDto: "HrisCreateTimeOffRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hrisCreateTimeOffRequestDto:
+      shared.HrisCreateTimeOffRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    id: z.string(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      hrisCreateTimeOffRequestDto: "HrisCreateTimeOffRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisCreateEmployeeTimeOffRequestRequestToJSON(
   hrisCreateEmployeeTimeOffRequestRequest:
@@ -85,21 +87,23 @@ export const HrisCreateEmployeeTimeOffRequestResponse$inboundSchema: z.ZodType<
   HrisCreateEmployeeTimeOffRequestResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  CreateResult: shared.CreateResult$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "CreateResult": "createResult",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    CreateResult: shared.CreateResult$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "CreateResult": "createResult",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisCreateEmployeeTimeOffRequestResponseFromJSON(
   jsonString: string,

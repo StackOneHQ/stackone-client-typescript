@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -120,14 +120,16 @@ export type MessagingMessage = {
 /** @internal */
 export const MessagingMessage2$inboundSchema: z.ZodNativeEnum<
   typeof MessagingMessage2
-> = z.nativeEnum(MessagingMessage2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MessagingMessage2));
 
 /** @internal */
 export const MessagingMessageActive$inboundSchema: z.ZodType<
   MessagingMessageActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), MessagingMessage2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), MessagingMessage2$inboundSchema])
+);
 
 export function messagingMessageActiveFromJSON(
   jsonString: string,
@@ -140,33 +142,36 @@ export function messagingMessageActiveFromJSON(
 }
 
 /** @internal */
-export const Author$inboundSchema: z.ZodType<Author, z.ZodTypeDef, unknown> = z
-  .object({
-    active: z.nullable(z.union([z.boolean(), MessagingMessage2$inboundSchema]))
-      .optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    email: z.nullable(z.string()).optional(),
-    external_reference: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    phone_number: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "created_at": "createdAt",
-      "external_reference": "externalReference",
-      "phone_number": "phoneNumber",
-      "remote_id": "remoteId",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+export const Author$inboundSchema: z.ZodType<Author, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: z.nullable(
+        z.union([z.boolean(), MessagingMessage2$inboundSchema]),
+      ).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      email: z.nullable(z.string()).optional(),
+      external_reference: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      phone_number: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "created_at": "createdAt",
+        "external_reference": "externalReference",
+        "phone_number": "phoneNumber",
+        "remote_id": "remoteId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function authorFromJSON(
   jsonString: string,
@@ -183,10 +188,12 @@ export const MessagingMessageContent$inboundSchema: z.ZodType<
   MessagingMessageContent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  html: z.nullable(z.string()).optional(),
-  plain: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    html: z.nullable(z.string()).optional(),
+    plain: z.nullable(z.string()).optional(),
+  })
+);
 
 export function messagingMessageContentFromJSON(
   jsonString: string,
@@ -203,29 +210,31 @@ export const MessagingMessage$inboundSchema: z.ZodType<
   MessagingMessage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  attachments: z.nullable(z.array(MessagingAttachment$inboundSchema))
-    .optional(),
-  author: z.nullable(z.lazy(() => Author$inboundSchema)).optional(),
-  content: z.nullable(z.lazy(() => MessagingMessageContent$inboundSchema))
-    .optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  parent_message_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "parent_message_id": "parentMessageId",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attachments: z.nullable(z.array(MessagingAttachment$inboundSchema))
+      .optional(),
+    author: z.nullable(z.lazy(() => Author$inboundSchema)).optional(),
+    content: z.nullable(z.lazy(() => MessagingMessageContent$inboundSchema))
+      .optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    parent_message_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "parent_message_id": "parentMessageId",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function messagingMessageFromJSON(
   jsonString: string,

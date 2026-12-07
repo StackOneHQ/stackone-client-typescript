@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,10 +23,12 @@ export const CandidateEmail$inboundSchema: z.ZodType<
   CandidateEmail,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: z.nullable(z.string()).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.nullable(z.string()).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 /** @internal */
 export type CandidateEmail$Outbound = {
   type?: string | null | undefined;
@@ -38,10 +40,12 @@ export const CandidateEmail$outboundSchema: z.ZodType<
   CandidateEmail$Outbound,
   z.ZodTypeDef,
   CandidateEmail
-> = z.object({
-  type: z.nullable(z.string()).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.nullable(z.string()).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 
 export function candidateEmailToJSON(candidateEmail: CandidateEmail): string {
   return JSON.stringify(CandidateEmail$outboundSchema.parse(candidateEmail));

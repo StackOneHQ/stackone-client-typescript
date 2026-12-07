@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -120,7 +121,7 @@ export const LmsCreateCompletionRequestDto4$outboundSchema: z.ZodType<
   LmsCreateCompletionRequestDto4$Outbound,
   z.ZodTypeDef,
   LmsCreateCompletionRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function lmsCreateCompletionRequestDto4ToJSON(
   lmsCreateCompletionRequestDto4: LmsCreateCompletionRequestDto4,
@@ -145,13 +146,15 @@ export const LmsCreateCompletionRequestDtoSourceValue$outboundSchema: z.ZodType<
   LmsCreateCompletionRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   LmsCreateCompletionRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => LmsCreateCompletionRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => LmsCreateCompletionRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function lmsCreateCompletionRequestDtoSourceValueToJSON(
   lmsCreateCompletionRequestDtoSourceValue:
@@ -169,7 +172,9 @@ export const LmsCreateCompletionRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   LmsCreateCompletionRequestDtoValueOpen
-> = openEnums.outboundSchema(LmsCreateCompletionRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LmsCreateCompletionRequestDtoValue)
+);
 
 /** @internal */
 export type LmsCreateCompletionRequestDtoResult$Outbound = {
@@ -189,23 +194,25 @@ export const LmsCreateCompletionRequestDtoResult$outboundSchema: z.ZodType<
   LmsCreateCompletionRequestDtoResult$Outbound,
   z.ZodTypeDef,
   LmsCreateCompletionRequestDtoResult
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => LmsCreateCompletionRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(LmsCreateCompletionRequestDtoValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => LmsCreateCompletionRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(LmsCreateCompletionRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function lmsCreateCompletionRequestDtoResultToJSON(
   lmsCreateCompletionRequestDtoResult: LmsCreateCompletionRequestDtoResult,
@@ -228,14 +235,16 @@ export const LmsCreateCompletionRequestDtoScore$outboundSchema: z.ZodType<
   LmsCreateCompletionRequestDtoScore$Outbound,
   z.ZodTypeDef,
   LmsCreateCompletionRequestDtoScore
-> = z.object({
-  percentage: z.nullable(z.number()).optional(),
-  rawValue: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    rawValue: "raw_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    percentage: z.nullable(z.number()).optional(),
+    rawValue: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      rawValue: "raw_value",
+    });
+  })
+);
 
 export function lmsCreateCompletionRequestDtoScoreToJSON(
   lmsCreateCompletionRequestDtoScore: LmsCreateCompletionRequestDtoScore,
@@ -265,30 +274,33 @@ export const LmsCreateCompletionRequestDto$outboundSchema: z.ZodType<
   LmsCreateCompletionRequestDto$Outbound,
   z.ZodTypeDef,
   LmsCreateCompletionRequestDto
-> = z.object({
-  completedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  contentExternalReference: z.nullable(z.string()).optional(),
-  contentId: z.nullable(z.string()).optional(),
-  learningObjectExternalReference: z.string(),
-  learningObjectId: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  result: z.nullable(
-    z.lazy(() => LmsCreateCompletionRequestDtoResult$outboundSchema),
-  ).optional(),
-  score: z.nullable(
-    z.lazy(() => LmsCreateCompletionRequestDtoScore$outboundSchema),
-  ).optional(),
-  timeSpent: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    completedAt: "completed_at",
-    contentExternalReference: "content_external_reference",
-    contentId: "content_id",
-    learningObjectExternalReference: "learning_object_external_reference",
-    learningObjectId: "learning_object_id",
-    timeSpent: "time_spent",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    completedAt: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    contentExternalReference: z.nullable(z.string()).optional(),
+    contentId: z.nullable(z.string()).optional(),
+    learningObjectExternalReference: z.string(),
+    learningObjectId: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    result: z.nullable(
+      z.lazy(() => LmsCreateCompletionRequestDtoResult$outboundSchema),
+    ).optional(),
+    score: z.nullable(
+      z.lazy(() => LmsCreateCompletionRequestDtoScore$outboundSchema),
+    ).optional(),
+    timeSpent: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      completedAt: "completed_at",
+      contentExternalReference: "content_external_reference",
+      contentId: "content_id",
+      learningObjectExternalReference: "learning_object_external_reference",
+      learningObjectId: "learning_object_id",
+      timeSpent: "time_spent",
+    });
+  })
+);
 
 export function lmsCreateCompletionRequestDtoToJSON(
   lmsCreateCompletionRequestDto: LmsCreateCompletionRequestDto,

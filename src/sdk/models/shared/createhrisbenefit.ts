@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -91,7 +92,7 @@ export const CreateHRISBenefit4$outboundSchema: z.ZodType<
   CreateHRISBenefit4$Outbound,
   z.ZodTypeDef,
   CreateHRISBenefit4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createHRISBenefit4ToJSON(
   createHRISBenefit4: CreateHRISBenefit4,
@@ -114,13 +115,15 @@ export const CreateHRISBenefitSourceValue$outboundSchema: z.ZodType<
   CreateHRISBenefitSourceValue$Outbound,
   z.ZodTypeDef,
   CreateHRISBenefitSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CreateHRISBenefit4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CreateHRISBenefit4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function createHRISBenefitSourceValueToJSON(
   createHRISBenefitSourceValue: CreateHRISBenefitSourceValue,
@@ -137,7 +140,9 @@ export const CreateHRISBenefitValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateHRISBenefitValueOpen
-> = openEnums.outboundSchema(CreateHRISBenefitValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateHRISBenefitValue)
+);
 
 /** @internal */
 export type BenefitType$Outbound = {
@@ -157,22 +162,24 @@ export const BenefitType$outboundSchema: z.ZodType<
   BenefitType$Outbound,
   z.ZodTypeDef,
   BenefitType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateHRISBenefit4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateHRISBenefitValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateHRISBenefit4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateHRISBenefitValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function benefitTypeToJSON(benefitType: BenefitType): string {
   return JSON.stringify(BenefitType$outboundSchema.parse(benefitType));
@@ -194,21 +201,24 @@ export const CreateHRISBenefit$outboundSchema: z.ZodType<
   CreateHRISBenefit$Outbound,
   z.ZodTypeDef,
   CreateHRISBenefit
-> = z.object({
-  benefitType: z.nullable(z.lazy(() => BenefitType$outboundSchema)).optional(),
-  createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  provider: z.nullable(z.string()).optional(),
-  updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    benefitType: "benefit_type",
-    createdAt: "created_at",
-    updatedAt: "updated_at",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    benefitType: z.nullable(z.lazy(() => BenefitType$outboundSchema))
+      .optional(),
+    createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    provider: z.nullable(z.string()).optional(),
+    updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      benefitType: "benefit_type",
+      createdAt: "created_at",
+      updatedAt: "updated_at",
+    });
+  })
+);
 
 export function createHRISBenefitToJSON(
   createHRISBenefit: CreateHRISBenefit,

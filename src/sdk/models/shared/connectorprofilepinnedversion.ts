@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -36,20 +36,26 @@ export const ConnectorProfilePinnedVersion$inboundSchema: z.ZodType<
   ConnectorProfilePinnedVersion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  connector_profile_id: z.string(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  owner: z.nullable(z.string()).optional(),
-  pinned_version: z.string(),
-  updated_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-}).transform((v) => {
-  return remap$(v, {
-    "connector_profile_id": "connectorProfileId",
-    "created_at": "createdAt",
-    "pinned_version": "pinnedVersion",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connector_profile_id: z.string(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    owner: z.nullable(z.string()).optional(),
+    pinned_version: z.string(),
+    updated_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "connector_profile_id": "connectorProfileId",
+      "created_at": "createdAt",
+      "pinned_version": "pinnedVersion",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function connectorProfilePinnedVersionFromJSON(
   jsonString: string,

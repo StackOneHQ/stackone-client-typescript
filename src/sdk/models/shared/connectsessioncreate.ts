@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -28,6 +29,14 @@ export enum ConnectSessionCreateCategories {
  * The metadata for the connection
  */
 export type ConnectSessionCreateMetadata = {};
+
+/**
+ * What the session token is for. `link`: the session can only link or relink an account in the Hub, and the actions, MCP and unified APIs refuse it as a token with 403. `act`: the session can also be used as a token on the actions, MCP and unified APIs, including in an MCP URL (`/mcp?token=`). When omitted, a session bound to one account with `account_id` can be used as a token on that account; a session without `account_id` may be link-only. Send `act` for any session you use as a token.
+ */
+export enum Purpose {
+  Link = "link",
+  Act = "act",
+}
 
 /**
  * The connect session account type
@@ -105,6 +114,10 @@ export type ConnectSessionCreate = {
    */
   providerVersion?: string | null | undefined;
   /**
+   * What the session token is for. `link`: the session can only link or relink an account in the Hub, and the actions, MCP and unified APIs refuse it as a token with 403. `act`: the session can also be used as a token on the actions, MCP and unified APIs, including in an MCP URL (`/mcp?token=`). When omitted, a session bound to one account with `account_id` can be used as a token on that account; a session without `account_id` may be link-only. Send `act` for any session you use as a token.
+   */
+  purpose?: Purpose | null | undefined;
+  /**
    * The connect session account type
    */
   type?: ConnectSessionCreateTypeOpen | null | undefined;
@@ -113,7 +126,9 @@ export type ConnectSessionCreate = {
 /** @internal */
 export const ConnectSessionCreateCategories$outboundSchema: z.ZodNativeEnum<
   typeof ConnectSessionCreateCategories
-> = z.nativeEnum(ConnectSessionCreateCategories);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ConnectSessionCreateCategories)
+);
 
 /** @internal */
 export type ConnectSessionCreateMetadata$Outbound = {};
@@ -123,7 +138,7 @@ export const ConnectSessionCreateMetadata$outboundSchema: z.ZodType<
   ConnectSessionCreateMetadata$Outbound,
   z.ZodTypeDef,
   ConnectSessionCreateMetadata
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function connectSessionCreateMetadataToJSON(
   connectSessionCreateMetadata: ConnectSessionCreateMetadata,
@@ -136,11 +151,17 @@ export function connectSessionCreateMetadataToJSON(
 }
 
 /** @internal */
+export const Purpose$outboundSchema: z.ZodNativeEnum<typeof Purpose> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Purpose));
+
+/** @internal */
 export const ConnectSessionCreateType$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   ConnectSessionCreateTypeOpen
-> = openEnums.outboundSchema(ConnectSessionCreateType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(ConnectSessionCreateType)
+);
 
 /** @internal */
 export type ConnectSessionCreate$Outbound = {
@@ -158,6 +179,7 @@ export type ConnectSessionCreate$Outbound = {
   origin_username?: string | null | undefined;
   provider?: string | null | undefined;
   provider_version?: string | null | undefined;
+  purpose?: string | null | undefined;
   type: string | null;
 };
 
@@ -166,42 +188,46 @@ export const ConnectSessionCreate$outboundSchema: z.ZodType<
   ConnectSessionCreate$Outbound,
   z.ZodTypeDef,
   ConnectSessionCreate
-> = z.object({
-  accountId: z.nullable(z.string()).optional(),
-  categories: z.nullable(z.array(ConnectSessionCreateCategories$outboundSchema))
-    .optional(),
-  connectorProfileId: z.nullable(z.string()).optional(),
-  connectorProfileIds: z.nullable(z.array(z.string())).optional(),
-  expiresIn: z.nullable(z.number().default(1800)),
-  integrationId: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  metadata: z.nullable(
-    z.lazy(() => ConnectSessionCreateMetadata$outboundSchema),
-  ).optional(),
-  multiple: z.nullable(z.boolean().default(false)),
-  originOwnerId: z.string(),
-  originOwnerName: z.string(),
-  originUsername: z.nullable(z.string()).optional(),
-  provider: z.nullable(z.string()).optional(),
-  providerVersion: z.nullable(z.string()).optional(),
-  type: z.nullable(
-    ConnectSessionCreateType$outboundSchema.default(
-      ConnectSessionCreateType.Production,
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.nullable(z.string()).optional(),
+    categories: z.nullable(
+      z.array(ConnectSessionCreateCategories$outboundSchema),
+    ).optional(),
+    connectorProfileId: z.nullable(z.string()).optional(),
+    connectorProfileIds: z.nullable(z.array(z.string())).optional(),
+    expiresIn: z.nullable(z.number().default(1800)),
+    integrationId: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    metadata: z.nullable(
+      z.lazy(() => ConnectSessionCreateMetadata$outboundSchema),
+    ).optional(),
+    multiple: z.nullable(z.boolean().default(false)),
+    originOwnerId: z.string(),
+    originOwnerName: z.string(),
+    originUsername: z.nullable(z.string()).optional(),
+    provider: z.nullable(z.string()).optional(),
+    providerVersion: z.nullable(z.string()).optional(),
+    purpose: z.nullable(Purpose$outboundSchema).optional(),
+    type: z.nullable(
+      ConnectSessionCreateType$outboundSchema.default(
+        ConnectSessionCreateType.Production,
+      ),
     ),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    accountId: "account_id",
-    connectorProfileId: "connector_profile_id",
-    connectorProfileIds: "connector_profile_ids",
-    expiresIn: "expires_in",
-    integrationId: "integration_id",
-    originOwnerId: "origin_owner_id",
-    originOwnerName: "origin_owner_name",
-    originUsername: "origin_username",
-    providerVersion: "provider_version",
-  });
-});
+  }).transform((v) => {
+    return remap$(v, {
+      accountId: "account_id",
+      connectorProfileId: "connector_profile_id",
+      connectorProfileIds: "connector_profile_ids",
+      expiresIn: "expires_in",
+      integrationId: "integration_id",
+      originOwnerId: "origin_owner_id",
+      originOwnerName: "origin_owner_name",
+      originUsername: "origin_username",
+      providerVersion: "provider_version",
+    });
+  })
+);
 
 export function connectSessionCreateToJSON(
   connectSessionCreate: ConnectSessionCreate,

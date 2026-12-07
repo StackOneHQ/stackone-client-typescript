@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   ScreeningOrderCandidate,
   ScreeningOrderCandidate$Outbound,
@@ -42,17 +43,19 @@ export const ScreeningCreateOrderRequestDto$outboundSchema: z.ZodType<
   ScreeningCreateOrderRequestDto$Outbound,
   z.ZodTypeDef,
   ScreeningCreateOrderRequestDto
-> = z.object({
-  candidate: ScreeningOrderCandidate$outboundSchema,
-  packageId: z.string(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    packageId: "package_id",
-    unifiedCustomFields: "unified_custom_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    candidate: ScreeningOrderCandidate$outboundSchema,
+    packageId: z.string(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      packageId: "package_id",
+      unifiedCustomFields: "unified_custom_fields",
+    });
+  })
+);
 
 export function screeningCreateOrderRequestDtoToJSON(
   screeningCreateOrderRequestDto: ScreeningCreateOrderRequestDto,

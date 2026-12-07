@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { RawResponse, RawResponse$inboundSchema } from "./rawresponse.js";
@@ -76,14 +76,16 @@ export type MessagingUserResult = {
 /** @internal */
 export const MessagingUserResult2$inboundSchema: z.ZodNativeEnum<
   typeof MessagingUserResult2
-> = z.nativeEnum(MessagingUserResult2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MessagingUserResult2));
 
 /** @internal */
 export const MessagingUserResultActive$inboundSchema: z.ZodType<
   MessagingUserResultActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), MessagingUserResult2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), MessagingUserResult2$inboundSchema])
+);
 
 export function messagingUserResultActiveFromJSON(
   jsonString: string,
@@ -98,14 +100,18 @@ export function messagingUserResultActiveFromJSON(
 /** @internal */
 export const MessagingUserResultSchemas2$inboundSchema: z.ZodNativeEnum<
   typeof MessagingUserResultSchemas2
-> = z.nativeEnum(MessagingUserResultSchemas2);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(MessagingUserResultSchemas2)
+);
 
 /** @internal */
 export const MessagingUserResultBot$inboundSchema: z.ZodType<
   MessagingUserResultBot,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), MessagingUserResultSchemas2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), MessagingUserResultSchemas2$inboundSchema])
+);
 
 export function messagingUserResultBotFromJSON(
   jsonString: string,
@@ -122,26 +128,29 @@ export const MessagingUserResultData$inboundSchema: z.ZodType<
   MessagingUserResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), MessagingUserResult2$inboundSchema]))
-    .optional(),
-  bot: z.nullable(
-    z.union([z.boolean(), MessagingUserResultSchemas2$inboundSchema]),
-  ).optional(),
-  email: z.nullable(z.string()).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  username: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(
+      z.union([z.boolean(), MessagingUserResult2$inboundSchema]),
+    ).optional(),
+    bot: z.nullable(
+      z.union([z.boolean(), MessagingUserResultSchemas2$inboundSchema]),
+    ).optional(),
+    email: z.nullable(z.string()).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    username: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function messagingUserResultDataFromJSON(
   jsonString: string,
@@ -158,11 +167,13 @@ export const MessagingUserResult$inboundSchema: z.ZodType<
   MessagingUserResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => MessagingUserResultData$inboundSchema))
-    .optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => MessagingUserResultData$inboundSchema))
+      .optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function messagingUserResultFromJSON(
   jsonString: string,

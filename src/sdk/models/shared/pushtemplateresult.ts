@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { PushTemplate, PushTemplate$inboundSchema } from "./pushtemplate.js";
@@ -19,10 +19,12 @@ export const PushTemplateResult$inboundSchema: z.ZodType<
   PushTemplateResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: PushTemplate$inboundSchema,
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: PushTemplate$inboundSchema,
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function pushTemplateResultFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -61,7 +61,7 @@ export const CustomFields4$inboundSchema: z.ZodType<
   CustomFields4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type CustomFields4$Outbound = {};
 
@@ -70,7 +70,7 @@ export const CustomFields4$outboundSchema: z.ZodType<
   CustomFields4$Outbound,
   z.ZodTypeDef,
   CustomFields4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function customFields4ToJSON(customFields4: CustomFields4): string {
   return JSON.stringify(CustomFields4$outboundSchema.parse(customFields4));
@@ -90,14 +90,16 @@ export const CustomFieldsValue$inboundSchema: z.ZodType<
   CustomFieldsValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CustomFields4$inboundSchema),
-  z.array(z.any()),
-  z.string().datetime({ offset: true }).transform(v => new Date(v)),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CustomFields4$inboundSchema),
+    z.array(z.any()),
+    z.string().datetime({ offset: true }).transform(v => new Date(v)),
+  ])
+);
 /** @internal */
 export type CustomFieldsValue$Outbound =
   | string
@@ -112,14 +114,16 @@ export const CustomFieldsValue$outboundSchema: z.ZodType<
   CustomFieldsValue$Outbound,
   z.ZodTypeDef,
   CustomFieldsValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CustomFields4$outboundSchema),
-  z.array(z.any()),
-  z.date().transform(v => v.toISOString()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CustomFields4$outboundSchema),
+    z.array(z.any()),
+    z.date().transform(v => v.toISOString()),
+  ])
+);
 
 export function customFieldsValueToJSON(
   customFieldsValue: CustomFieldsValue,
@@ -143,29 +147,29 @@ export const CustomFields$inboundSchema: z.ZodType<
   CustomFields,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_value_id: z.nullable(z.string()).optional(),
-  value: z.nullable(
-    z.union([
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_value_id: z.nullable(z.string()).optional(),
+    value: z.nullable(z.union([
       z.string(),
       z.number(),
       z.boolean(),
       z.lazy(() => CustomFields4$inboundSchema),
       z.array(z.any()),
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ]),
-  ).optional(),
-  value_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-    "remote_value_id": "remoteValueId",
-    "value_id": "valueId",
-  });
-});
+    ])).optional(),
+    value_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+      "remote_value_id": "remoteValueId",
+      "value_id": "valueId",
+    });
+  })
+);
 /** @internal */
 export type CustomFields$Outbound = {
   id?: string | null | undefined;
@@ -189,29 +193,29 @@ export const CustomFields$outboundSchema: z.ZodType<
   CustomFields$Outbound,
   z.ZodTypeDef,
   CustomFields
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  remoteValueId: z.nullable(z.string()).optional(),
-  value: z.nullable(
-    z.union([
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    remoteValueId: z.nullable(z.string()).optional(),
+    value: z.nullable(z.union([
       z.string(),
       z.number(),
       z.boolean(),
       z.lazy(() => CustomFields4$outboundSchema),
       z.array(z.any()),
       z.date().transform(v => v.toISOString()),
-    ]),
-  ).optional(),
-  valueId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-    remoteValueId: "remote_value_id",
-    valueId: "value_id",
-  });
-});
+    ])).optional(),
+    valueId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+      remoteValueId: "remote_value_id",
+      valueId: "value_id",
+    });
+  })
+);
 
 export function customFieldsToJSON(customFields: CustomFields): string {
   return JSON.stringify(CustomFields$outboundSchema.parse(customFields));

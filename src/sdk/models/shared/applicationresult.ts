@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Application, Application$inboundSchema } from "./application.js";
@@ -19,10 +19,12 @@ export const ApplicationResult$inboundSchema: z.ZodType<
   ApplicationResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: Application$inboundSchema,
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: Application$inboundSchema,
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function applicationResultFromJSON(
   jsonString: string,

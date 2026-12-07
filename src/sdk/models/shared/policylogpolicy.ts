@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -58,21 +58,23 @@ export const Effect$inboundSchema: z.ZodType<
   EffectOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Effect);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Effect));
 
 /** @internal */
 export const PolicyLogPolicy$inboundSchema: z.ZodType<
   PolicyLogPolicy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  effect: z.nullable(Effect$inboundSchema).optional(),
-  id: z.string(),
-  level: z.string(),
-  mode: z.string(),
-  name: z.nullable(z.string()).optional(),
-  version: z.nullable(z.number()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    effect: z.nullable(Effect$inboundSchema).optional(),
+    id: z.string(),
+    level: z.string(),
+    mode: z.string(),
+    name: z.nullable(z.string()).optional(),
+    version: z.nullable(z.number()).optional(),
+  })
+);
 
 export function policyLogPolicyFromJSON(
   jsonString: string,

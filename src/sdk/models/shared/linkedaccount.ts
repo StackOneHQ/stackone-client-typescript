@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -66,7 +66,7 @@ export const Credentials$inboundSchema: z.ZodType<
   Credentials,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function credentialsFromJSON(
   jsonString: string,
@@ -83,49 +83,59 @@ export const LinkedAccountStatus$inboundSchema: z.ZodType<
   LinkedAccountStatusOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(LinkedAccountStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(LinkedAccountStatus)
+);
 
 /** @internal */
 export const LinkedAccountType$inboundSchema: z.ZodType<
   LinkedAccountTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(LinkedAccountType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(LinkedAccountType)
+);
 
 /** @internal */
 export const LinkedAccount$inboundSchema: z.ZodType<
   LinkedAccount,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  categories: z.nullable(z.array(z.string())).optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  credentials: z.nullable(z.lazy(() => Credentials$inboundSchema)).optional(),
-  id: z.string(),
-  label: z.nullable(z.string()).optional(),
-  origin_owner_id: z.string(),
-  origin_owner_name: z.string(),
-  origin_username: z.nullable(z.string()).optional(),
-  provider: z.string(),
-  provider_name: z.nullable(z.string()).optional(),
-  setup_information: z.nullable(z.record(z.any())).optional(),
-  shared: z.nullable(z.boolean()).optional(),
-  status: LinkedAccountStatus$inboundSchema,
-  status_reasons: z.nullable(z.array(StatusReason$inboundSchema)).optional(),
-  type: z.nullable(LinkedAccountType$inboundSchema).optional(),
-  updated_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "origin_owner_id": "originOwnerId",
-    "origin_owner_name": "originOwnerName",
-    "origin_username": "originUsername",
-    "provider_name": "providerName",
-    "setup_information": "setupInformation",
-    "status_reasons": "statusReasons",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    categories: z.nullable(z.array(z.string())).optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    credentials: z.nullable(z.lazy(() => Credentials$inboundSchema)).optional(),
+    id: z.string(),
+    label: z.nullable(z.string()).optional(),
+    origin_owner_id: z.string(),
+    origin_owner_name: z.string(),
+    origin_username: z.nullable(z.string()).optional(),
+    provider: z.string(),
+    provider_name: z.nullable(z.string()).optional(),
+    setup_information: z.nullable(z.record(z.any())).optional(),
+    shared: z.nullable(z.boolean()).optional(),
+    status: LinkedAccountStatus$inboundSchema,
+    status_reasons: z.nullable(z.array(StatusReason$inboundSchema)).optional(),
+    type: z.nullable(LinkedAccountType$inboundSchema).optional(),
+    updated_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "origin_owner_id": "originOwnerId",
+      "origin_owner_name": "originOwnerName",
+      "origin_username": "originUsername",
+      "provider_name": "providerName",
+      "setup_information": "setupInformation",
+      "status_reasons": "statusReasons",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function linkedAccountFromJSON(
   jsonString: string,

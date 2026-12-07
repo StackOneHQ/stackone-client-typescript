@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -38,7 +38,7 @@ export type ProviderError = {
 
 /** @internal */
 export const Headers$inboundSchema: z.ZodType<Headers, z.ZodTypeDef, unknown> =
-  z.object({});
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function headersFromJSON(
   jsonString: string,
@@ -51,8 +51,8 @@ export function headersFromJSON(
 }
 
 /** @internal */
-export const Raw$inboundSchema: z.ZodType<Raw, z.ZodTypeDef, unknown> = z
-  .object({});
+export const Raw$inboundSchema: z.ZodType<Raw, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function rawFromJSON(
   jsonString: string,
@@ -69,12 +69,14 @@ export const ProviderError$inboundSchema: z.ZodType<
   ProviderError,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  headers: z.nullable(z.lazy(() => Headers$inboundSchema)).optional(),
-  raw: z.nullable(z.lazy(() => Raw$inboundSchema)).optional(),
-  status: z.nullable(z.number()).optional(),
-  url: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    headers: z.nullable(z.lazy(() => Headers$inboundSchema)).optional(),
+    raw: z.nullable(z.lazy(() => Raw$inboundSchema)).optional(),
+    status: z.nullable(z.number()).optional(),
+    url: z.nullable(z.string()).optional(),
+  })
+);
 
 export function providerErrorFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -55,37 +55,39 @@ export type Account = {
 
 /** @internal */
 export const Account$inboundSchema: z.ZodType<Account, z.ZodTypeDef, unknown> =
-  z.object({
-    addresses: z.nullable(z.array(AccountAddress$inboundSchema)).optional(),
-    annual_revenue: z.nullable(z.string()).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    description: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    industries: z.nullable(z.array(z.string())).optional(),
-    name: z.nullable(z.string()).optional(),
-    owner_id: z.nullable(z.string()).optional(),
-    phone_numbers: z.nullable(z.array(z.string())).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    remote_owner_id: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    website: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "annual_revenue": "annualRevenue",
-      "created_at": "createdAt",
-      "owner_id": "ownerId",
-      "phone_numbers": "phoneNumbers",
-      "remote_id": "remoteId",
-      "remote_owner_id": "remoteOwnerId",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      addresses: z.nullable(z.array(AccountAddress$inboundSchema)).optional(),
+      annual_revenue: z.nullable(z.string()).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      description: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      industries: z.nullable(z.array(z.string())).optional(),
+      name: z.nullable(z.string()).optional(),
+      owner_id: z.nullable(z.string()).optional(),
+      phone_numbers: z.nullable(z.array(z.string())).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      remote_owner_id: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      website: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "annual_revenue": "annualRevenue",
+        "created_at": "createdAt",
+        "owner_id": "ownerId",
+        "phone_numbers": "phoneNumbers",
+        "remote_id": "remoteId",
+        "remote_owner_id": "remoteOwnerId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function accountFromJSON(
   jsonString: string,

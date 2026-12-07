@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type UpdatePackage = {
   /**
@@ -31,11 +32,13 @@ export const UpdatePackage$outboundSchema: z.ZodType<
   UpdatePackage$Outbound,
   z.ZodTypeDef,
   UpdatePackage
-> = z.object({
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+  })
+);
 
 export function updatePackageToJSON(updatePackage: UpdatePackage): string {
   return JSON.stringify(UpdatePackage$outboundSchema.parse(updatePackage));

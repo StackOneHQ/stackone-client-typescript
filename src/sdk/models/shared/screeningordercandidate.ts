@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type ScreeningOrderCandidate = {
   /**
@@ -32,16 +33,18 @@ export const ScreeningOrderCandidate$outboundSchema: z.ZodType<
   ScreeningOrderCandidate$Outbound,
   z.ZodTypeDef,
   ScreeningOrderCandidate
-> = z.object({
-  email: z.nullable(z.string()).optional(),
-  firstName: z.nullable(z.string()).optional(),
-  lastName: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    lastName: "last_name",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.nullable(z.string()).optional(),
+    firstName: z.nullable(z.string()).optional(),
+    lastName: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      lastName: "last_name",
+    });
+  })
+);
 
 export function screeningOrderCandidateToJSON(
   screeningOrderCandidate: ScreeningOrderCandidate,

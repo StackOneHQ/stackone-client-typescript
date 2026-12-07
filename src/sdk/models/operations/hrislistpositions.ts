@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -111,13 +111,16 @@ export const HrisListPositionsQueryParamFilter$outboundSchema: z.ZodType<
   HrisListPositionsQueryParamFilter$Outbound,
   z.ZodTypeDef,
   HrisListPositionsQueryParamFilter
-> = z.object({
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function hrisListPositionsQueryParamFilterToJSON(
   hrisListPositionsQueryParamFilter: HrisListPositionsQueryParamFilter,
@@ -132,7 +135,9 @@ export function hrisListPositionsQueryParamFilterToJSON(
 /** @internal */
 export const HrisListPositionsQueryParamStatus$outboundSchema: z.ZodNativeEnum<
   typeof HrisListPositionsQueryParamStatus
-> = z.nativeEnum(HrisListPositionsQueryParamStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(HrisListPositionsQueryParamStatus)
+);
 
 /** @internal */
 export type HrisListPositionsRequest$Outbound = {
@@ -154,29 +159,32 @@ export const HrisListPositionsRequest$outboundSchema: z.ZodType<
   HrisListPositionsRequest$Outbound,
   z.ZodTypeDef,
   HrisListPositionsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => HrisListPositionsQueryParamFilter$outboundSchema),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  status: z.nullable(HrisListPositionsQueryParamStatus$outboundSchema)
-    .optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => HrisListPositionsQueryParamFilter$outboundSchema),
+    ).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    status: z.nullable(HrisListPositionsQueryParamStatus$outboundSchema)
+      .optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListPositionsRequestToJSON(
   hrisListPositionsRequest: HrisListPositionsRequest,
@@ -191,21 +199,23 @@ export const HrisListPositionsResponse$inboundSchema: z.ZodType<
   HrisListPositionsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  PositionsPaginated: shared.PositionsPaginated$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "PositionsPaginated": "positionsPaginated",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    PositionsPaginated: shared.PositionsPaginated$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "PositionsPaginated": "positionsPaginated",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisListPositionsResponseFromJSON(
   jsonString: string,

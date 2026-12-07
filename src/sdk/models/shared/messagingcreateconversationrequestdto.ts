@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export enum MessagingCreateConversationRequestDto2 {
   True = "true",
@@ -33,9 +34,10 @@ export type MessagingCreateConversationRequestDto = {
 
 /** @internal */
 export const MessagingCreateConversationRequestDto2$outboundSchema:
-  z.ZodNativeEnum<typeof MessagingCreateConversationRequestDto2> = z.nativeEnum(
-    MessagingCreateConversationRequestDto2,
-  );
+  z.ZodNativeEnum<typeof MessagingCreateConversationRequestDto2> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(MessagingCreateConversationRequestDto2)
+    );
 
 /** @internal */
 export type MessagingCreateConversationRequestDtoPrivate$Outbound =
@@ -48,10 +50,12 @@ export const MessagingCreateConversationRequestDtoPrivate$outboundSchema:
     MessagingCreateConversationRequestDtoPrivate$Outbound,
     z.ZodTypeDef,
     MessagingCreateConversationRequestDtoPrivate
-  > = z.union([
-    z.boolean(),
-    MessagingCreateConversationRequestDto2$outboundSchema,
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.boolean(),
+      MessagingCreateConversationRequestDto2$outboundSchema,
+    ])
+  );
 
 export function messagingCreateConversationRequestDtoPrivateToJSON(
   messagingCreateConversationRequestDtoPrivate:
@@ -76,16 +80,18 @@ export const MessagingCreateConversationRequestDto$outboundSchema: z.ZodType<
   MessagingCreateConversationRequestDto$Outbound,
   z.ZodTypeDef,
   MessagingCreateConversationRequestDto
-> = z.object({
-  name: z.nullable(z.string()).optional(),
-  participants: z.nullable(z.array(z.string())).optional(),
-  private: z.nullable(
-    z.union([
-      z.boolean(),
-      MessagingCreateConversationRequestDto2$outboundSchema,
-    ]),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.nullable(z.string()).optional(),
+    participants: z.nullable(z.array(z.string())).optional(),
+    private: z.nullable(
+      z.union([
+        z.boolean(),
+        MessagingCreateConversationRequestDto2$outboundSchema,
+      ]),
+    ).optional(),
+  })
+);
 
 export function messagingCreateConversationRequestDtoToJSON(
   messagingCreateConversationRequestDto: MessagingCreateConversationRequestDto,

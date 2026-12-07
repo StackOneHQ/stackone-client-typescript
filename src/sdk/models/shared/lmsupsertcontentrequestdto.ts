@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -201,7 +202,9 @@ export type LmsUpsertContentRequestDto = {
 /** @internal */
 export const LmsUpsertContentRequestDto2$outboundSchema: z.ZodNativeEnum<
   typeof LmsUpsertContentRequestDto2
-> = z.nativeEnum(LmsUpsertContentRequestDto2);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(LmsUpsertContentRequestDto2)
+);
 
 /** @internal */
 export type LmsUpsertContentRequestDtoActive$Outbound = boolean | string;
@@ -211,7 +214,9 @@ export const LmsUpsertContentRequestDtoActive$outboundSchema: z.ZodType<
   LmsUpsertContentRequestDtoActive$Outbound,
   z.ZodTypeDef,
   LmsUpsertContentRequestDtoActive
-> = z.union([z.boolean(), LmsUpsertContentRequestDto2$outboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), LmsUpsertContentRequestDto2$outboundSchema])
+);
 
 export function lmsUpsertContentRequestDtoActiveToJSON(
   lmsUpsertContentRequestDtoActive: LmsUpsertContentRequestDtoActive,
@@ -231,7 +236,7 @@ export const LmsUpsertContentRequestDto4$outboundSchema: z.ZodType<
   LmsUpsertContentRequestDto4$Outbound,
   z.ZodTypeDef,
   LmsUpsertContentRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function lmsUpsertContentRequestDto4ToJSON(
   lmsUpsertContentRequestDto4: LmsUpsertContentRequestDto4,
@@ -256,13 +261,15 @@ export const LmsUpsertContentRequestDtoSourceValue$outboundSchema: z.ZodType<
   LmsUpsertContentRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   LmsUpsertContentRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => LmsUpsertContentRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => LmsUpsertContentRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function lmsUpsertContentRequestDtoSourceValueToJSON(
   lmsUpsertContentRequestDtoSourceValue: LmsUpsertContentRequestDtoSourceValue,
@@ -279,7 +286,9 @@ export const LmsUpsertContentRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   LmsUpsertContentRequestDtoValueOpen
-> = openEnums.outboundSchema(LmsUpsertContentRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LmsUpsertContentRequestDtoValue)
+);
 
 /** @internal */
 export type LmsUpsertContentRequestDtoContentType$Outbound = {
@@ -299,22 +308,25 @@ export const LmsUpsertContentRequestDtoContentType$outboundSchema: z.ZodType<
   LmsUpsertContentRequestDtoContentType$Outbound,
   z.ZodTypeDef,
   LmsUpsertContentRequestDtoContentType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => LmsUpsertContentRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(LmsUpsertContentRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => LmsUpsertContentRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(LmsUpsertContentRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function lmsUpsertContentRequestDtoContentTypeToJSON(
   lmsUpsertContentRequestDtoContentType: LmsUpsertContentRequestDtoContentType,
@@ -360,49 +372,52 @@ export const LmsUpsertContentRequestDto$outboundSchema: z.ZodType<
   LmsUpsertContentRequestDto$Outbound,
   z.ZodTypeDef,
   LmsUpsertContentRequestDto
-> = z.object({
-  active: z.nullable(
-    z.union([z.boolean(), LmsUpsertContentRequestDto2$outboundSchema]),
-  ).optional(),
-  additionalData: z.nullable(z.array(AdditionalData$outboundSchema)).optional(),
-  authors: z.nullable(z.array(AuthorModel$outboundSchema)).optional(),
-  categories: z.nullable(z.array(CreateCategoriesApiModel$outboundSchema))
-    .optional(),
-  contentType: z.nullable(
-    z.lazy(() => LmsUpsertContentRequestDtoContentType$outboundSchema),
-  ).optional(),
-  contentUrl: z.nullable(z.string()).optional(),
-  coverUrl: z.nullable(z.string()).optional(),
-  createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  description: z.nullable(z.string()).optional(),
-  duration: z.nullable(z.string()).optional(),
-  externalReference: z.string(),
-  languages: z.nullable(z.array(LanguageEnum$outboundSchema)).optional(),
-  localizations: z.nullable(z.array(LocalizationModel$outboundSchema))
-    .optional(),
-  mobileLaunchContentUrl: z.nullable(z.string()).optional(),
-  order: z.nullable(z.number()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  shortDescription: z.nullable(z.string()).optional(),
-  skills: z.nullable(z.array(CreateSkillsApiModel$outboundSchema)).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  title: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-  updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    additionalData: "additional_data",
-    contentType: "content_type",
-    contentUrl: "content_url",
-    coverUrl: "cover_url",
-    createdAt: "created_at",
-    externalReference: "external_reference",
-    mobileLaunchContentUrl: "mobile_launch_content_url",
-    shortDescription: "short_description",
-    unifiedCustomFields: "unified_custom_fields",
-    updatedAt: "updated_at",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(
+      z.union([z.boolean(), LmsUpsertContentRequestDto2$outboundSchema]),
+    ).optional(),
+    additionalData: z.nullable(z.array(AdditionalData$outboundSchema))
+      .optional(),
+    authors: z.nullable(z.array(AuthorModel$outboundSchema)).optional(),
+    categories: z.nullable(z.array(CreateCategoriesApiModel$outboundSchema))
+      .optional(),
+    contentType: z.nullable(
+      z.lazy(() => LmsUpsertContentRequestDtoContentType$outboundSchema),
+    ).optional(),
+    contentUrl: z.nullable(z.string()).optional(),
+    coverUrl: z.nullable(z.string()).optional(),
+    createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    description: z.nullable(z.string()).optional(),
+    duration: z.nullable(z.string()).optional(),
+    externalReference: z.string(),
+    languages: z.nullable(z.array(LanguageEnum$outboundSchema)).optional(),
+    localizations: z.nullable(z.array(LocalizationModel$outboundSchema))
+      .optional(),
+    mobileLaunchContentUrl: z.nullable(z.string()).optional(),
+    order: z.nullable(z.number()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    shortDescription: z.nullable(z.string()).optional(),
+    skills: z.nullable(z.array(CreateSkillsApiModel$outboundSchema)).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    title: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+    updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      additionalData: "additional_data",
+      contentType: "content_type",
+      contentUrl: "content_url",
+      coverUrl: "cover_url",
+      createdAt: "created_at",
+      externalReference: "external_reference",
+      mobileLaunchContentUrl: "mobile_launch_content_url",
+      shortDescription: "short_description",
+      unifiedCustomFields: "unified_custom_fields",
+      updatedAt: "updated_at",
+    });
+  })
+);
 
 export function lmsUpsertContentRequestDtoToJSON(
   lmsUpsertContentRequestDto: LmsUpsertContentRequestDto,

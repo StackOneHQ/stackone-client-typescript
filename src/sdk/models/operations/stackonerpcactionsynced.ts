@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -63,16 +63,19 @@ export const StackoneRpcActionSyncedRequest$outboundSchema: z.ZodType<
   StackoneRpcActionSyncedRequest$Outbound,
   z.ZodTypeDef,
   StackoneRpcActionSyncedRequest
-> = z.object({
-  actionsRpcSyncedRequestDto: shared.ActionsRpcSyncedRequestDto$outboundSchema,
-  pageSize: z.nullable(z.number()).optional(),
-  skip: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    actionsRpcSyncedRequestDto: "ActionsRpcSyncedRequestDto",
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actionsRpcSyncedRequestDto:
+      shared.ActionsRpcSyncedRequestDto$outboundSchema,
+    pageSize: z.nullable(z.number()).optional(),
+    skip: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      actionsRpcSyncedRequestDto: "ActionsRpcSyncedRequestDto",
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function stackoneRpcActionSyncedRequestToJSON(
   stackoneRpcActionSyncedRequest: StackoneRpcActionSyncedRequest,
@@ -89,10 +92,12 @@ export const StackoneRpcActionSyncedResponseBody$inboundSchema: z.ZodType<
   StackoneRpcActionSyncedResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  shared.ActionsSyncedRefusal$inboundSchema,
-  shared.ActionsSyncedResponse$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    shared.ActionsSyncedRefusal$inboundSchema,
+    shared.ActionsSyncedResponse$inboundSchema,
+  ])
+);
 
 export function stackoneRpcActionSyncedResponseBodyFromJSON(
   jsonString: string,
@@ -110,23 +115,25 @@ export const StackoneRpcActionSyncedResponse$inboundSchema: z.ZodType<
   StackoneRpcActionSyncedResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  oneOf: z.union([
-    shared.ActionsSyncedRefusal$inboundSchema,
-    shared.ActionsSyncedResponse$inboundSchema,
-  ]).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    oneOf: z.union([
+      shared.ActionsSyncedRefusal$inboundSchema,
+      shared.ActionsSyncedResponse$inboundSchema,
+    ]).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneRpcActionSyncedResponseFromJSON(
   jsonString: string,

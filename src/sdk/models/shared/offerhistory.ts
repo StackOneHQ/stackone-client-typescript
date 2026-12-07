@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -30,25 +30,27 @@ export const OfferHistory$inboundSchema: z.ZodType<
   OfferHistory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  currency: z.nullable(z.string()).optional(),
-  salary: z.nullable(z.number()).optional(),
-  start_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "start_date": "startDate",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    currency: z.nullable(z.string()).optional(),
+    salary: z.nullable(z.number()).optional(),
+    start_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "start_date": "startDate",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 /** @internal */
 export type OfferHistory$Outbound = {
   created_at?: string | null | undefined;
@@ -63,19 +65,21 @@ export const OfferHistory$outboundSchema: z.ZodType<
   OfferHistory$Outbound,
   z.ZodTypeDef,
   OfferHistory
-> = z.object({
-  createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  currency: z.nullable(z.string()).optional(),
-  salary: z.nullable(z.number()).optional(),
-  startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    createdAt: "created_at",
-    startDate: "start_date",
-    updatedAt: "updated_at",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    currency: z.nullable(z.string()).optional(),
+    salary: z.nullable(z.number()).optional(),
+    startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      createdAt: "created_at",
+      startDate: "start_date",
+      updatedAt: "updated_at",
+    });
+  })
+);
 
 export function offerHistoryToJSON(offerHistory: OfferHistory): string {
   return JSON.stringify(OfferHistory$outboundSchema.parse(offerHistory));

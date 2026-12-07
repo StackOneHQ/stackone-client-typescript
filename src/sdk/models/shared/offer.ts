@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -91,8 +91,8 @@ export type Offer = {
 };
 
 /** @internal */
-export const Offer4$inboundSchema: z.ZodType<Offer4, z.ZodTypeDef, unknown> = z
-  .object({});
+export const Offer4$inboundSchema: z.ZodType<Offer4, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function offer4FromJSON(
   jsonString: string,
@@ -109,13 +109,15 @@ export const OfferSourceValue$inboundSchema: z.ZodType<
   OfferSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Offer4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Offer4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function offerSourceValueFromJSON(
   jsonString: string,
@@ -132,29 +134,31 @@ export const OfferValue$inboundSchema: z.ZodType<
   OfferValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(OfferValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(OfferValue));
 
 /** @internal */
 export const OfferOfferStatus$inboundSchema: z.ZodType<
   OfferOfferStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Offer4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(OfferValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Offer4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(OfferValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function offerOfferStatusFromJSON(
   jsonString: string,
@@ -167,40 +171,42 @@ export function offerOfferStatusFromJSON(
 }
 
 /** @internal */
-export const Offer$inboundSchema: z.ZodType<Offer, z.ZodTypeDef, unknown> = z
-  .object({
-    application_id: z.nullable(z.string()).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    currency: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    offer_history: z.nullable(z.array(OfferHistory$inboundSchema)).optional(),
-    offer_status: z.nullable(z.lazy(() => OfferOfferStatus$inboundSchema))
-      .optional(),
-    remote_application_id: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    salary: z.nullable(z.number()).optional(),
-    start_date: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "application_id": "applicationId",
-      "created_at": "createdAt",
-      "offer_history": "offerHistory",
-      "offer_status": "offerStatus",
-      "remote_application_id": "remoteApplicationId",
-      "remote_id": "remoteId",
-      "start_date": "startDate",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+export const Offer$inboundSchema: z.ZodType<Offer, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      application_id: z.nullable(z.string()).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      currency: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      offer_history: z.nullable(z.array(OfferHistory$inboundSchema)).optional(),
+      offer_status: z.nullable(z.lazy(() => OfferOfferStatus$inboundSchema))
+        .optional(),
+      remote_application_id: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      salary: z.nullable(z.number()).optional(),
+      start_date: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "application_id": "applicationId",
+        "created_at": "createdAt",
+        "offer_history": "offerHistory",
+        "offer_status": "offerStatus",
+        "remote_application_id": "remoteApplicationId",
+        "remote_id": "remoteId",
+        "start_date": "startDate",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function offerFromJSON(
   jsonString: string,

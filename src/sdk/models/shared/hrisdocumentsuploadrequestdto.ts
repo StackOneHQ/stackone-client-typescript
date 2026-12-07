@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -1389,7 +1390,9 @@ export const HrisDocumentsUploadRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   HrisDocumentsUploadRequestDtoValueOpen
-> = openEnums.outboundSchema(HrisDocumentsUploadRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(HrisDocumentsUploadRequestDtoValue)
+);
 
 /** @internal */
 export type HrisDocumentsUploadRequestDtoCategory$Outbound = {
@@ -1402,15 +1405,17 @@ export const HrisDocumentsUploadRequestDtoCategory$outboundSchema: z.ZodType<
   HrisDocumentsUploadRequestDtoCategory$Outbound,
   z.ZodTypeDef,
   HrisDocumentsUploadRequestDtoCategory
-> = z.object({
-  sourceValue: z.nullable(z.string()).optional(),
-  value: z.nullable(HrisDocumentsUploadRequestDtoValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(z.string()).optional(),
+    value: z.nullable(HrisDocumentsUploadRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisDocumentsUploadRequestDtoCategoryToJSON(
   hrisDocumentsUploadRequestDtoCategory: HrisDocumentsUploadRequestDtoCategory,
@@ -1430,7 +1435,7 @@ export const HrisDocumentsUploadRequestDto4$outboundSchema: z.ZodType<
   HrisDocumentsUploadRequestDto4$Outbound,
   z.ZodTypeDef,
   HrisDocumentsUploadRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisDocumentsUploadRequestDto4ToJSON(
   hrisDocumentsUploadRequestDto4: HrisDocumentsUploadRequestDto4,
@@ -1455,13 +1460,15 @@ export const HrisDocumentsUploadRequestDtoSourceValue$outboundSchema: z.ZodType<
   HrisDocumentsUploadRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   HrisDocumentsUploadRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HrisDocumentsUploadRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HrisDocumentsUploadRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisDocumentsUploadRequestDtoSourceValueToJSON(
   hrisDocumentsUploadRequestDtoSourceValue:
@@ -1480,7 +1487,9 @@ export const HrisDocumentsUploadRequestDtoSchemasValue$outboundSchema:
     string,
     z.ZodTypeDef,
     HrisDocumentsUploadRequestDtoSchemasValueOpen
-  > = openEnums.outboundSchema(HrisDocumentsUploadRequestDtoSchemasValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(HrisDocumentsUploadRequestDtoSchemasValue)
+  );
 
 /** @internal */
 export type HrisDocumentsUploadRequestDtoConfidential$Outbound = {
@@ -1501,23 +1510,26 @@ export const HrisDocumentsUploadRequestDtoConfidential$outboundSchema:
     HrisDocumentsUploadRequestDtoConfidential$Outbound,
     z.ZodTypeDef,
     HrisDocumentsUploadRequestDtoConfidential
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => HrisDocumentsUploadRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(HrisDocumentsUploadRequestDtoSchemasValue$outboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => HrisDocumentsUploadRequestDto4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisDocumentsUploadRequestDtoSchemasValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisDocumentsUploadRequestDtoConfidentialToJSON(
   hrisDocumentsUploadRequestDtoConfidential:
@@ -1538,7 +1550,7 @@ export const HrisDocumentsUploadRequestDtoSchemas4$outboundSchema: z.ZodType<
   HrisDocumentsUploadRequestDtoSchemas4$Outbound,
   z.ZodTypeDef,
   HrisDocumentsUploadRequestDtoSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisDocumentsUploadRequestDtoSchemas4ToJSON(
   hrisDocumentsUploadRequestDtoSchemas4: HrisDocumentsUploadRequestDtoSchemas4,
@@ -1564,13 +1576,15 @@ export const HrisDocumentsUploadRequestDtoSchemasSourceValue$outboundSchema:
     HrisDocumentsUploadRequestDtoSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     HrisDocumentsUploadRequestDtoSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisDocumentsUploadRequestDtoSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => HrisDocumentsUploadRequestDtoSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisDocumentsUploadRequestDtoSchemasSourceValueToJSON(
   hrisDocumentsUploadRequestDtoSchemasSourceValue:
@@ -1589,8 +1603,10 @@ export const HrisDocumentsUploadRequestDtoSchemasFileFormatValue$outboundSchema:
     string,
     z.ZodTypeDef,
     HrisDocumentsUploadRequestDtoSchemasFileFormatValueOpen
-  > = openEnums.outboundSchema(
-    HrisDocumentsUploadRequestDtoSchemasFileFormatValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisDocumentsUploadRequestDtoSchemasFileFormatValue,
+    )
   );
 
 /** @internal */
@@ -1611,24 +1627,26 @@ export const HrisDocumentsUploadRequestDtoFileFormat$outboundSchema: z.ZodType<
   HrisDocumentsUploadRequestDtoFileFormat$Outbound,
   z.ZodTypeDef,
   HrisDocumentsUploadRequestDtoFileFormat
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisDocumentsUploadRequestDtoSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisDocumentsUploadRequestDtoSchemasFileFormatValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisDocumentsUploadRequestDtoSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisDocumentsUploadRequestDtoSchemasFileFormatValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisDocumentsUploadRequestDtoFileFormatToJSON(
   hrisDocumentsUploadRequestDtoFileFormat:
@@ -1663,26 +1681,28 @@ export const HrisDocumentsUploadRequestDto$outboundSchema: z.ZodType<
   HrisDocumentsUploadRequestDto$Outbound,
   z.ZodTypeDef,
   HrisDocumentsUploadRequestDto
-> = z.object({
-  category: z.nullable(
-    z.lazy(() => HrisDocumentsUploadRequestDtoCategory$outboundSchema),
-  ).optional(),
-  categoryId: z.nullable(z.string()).optional(),
-  confidential: z.nullable(
-    z.lazy(() => HrisDocumentsUploadRequestDtoConfidential$outboundSchema),
-  ).optional(),
-  content: z.nullable(z.string()).optional(),
-  fileFormat: z.nullable(
-    z.lazy(() => HrisDocumentsUploadRequestDtoFileFormat$outboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  path: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    categoryId: "category_id",
-    fileFormat: "file_format",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(
+      z.lazy(() => HrisDocumentsUploadRequestDtoCategory$outboundSchema),
+    ).optional(),
+    categoryId: z.nullable(z.string()).optional(),
+    confidential: z.nullable(
+      z.lazy(() => HrisDocumentsUploadRequestDtoConfidential$outboundSchema),
+    ).optional(),
+    content: z.nullable(z.string()).optional(),
+    fileFormat: z.nullable(
+      z.lazy(() => HrisDocumentsUploadRequestDtoFileFormat$outboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    path: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      categoryId: "category_id",
+      fileFormat: "file_format",
+    });
+  })
+);
 
 export function hrisDocumentsUploadRequestDtoToJSON(
   hrisDocumentsUploadRequestDto: HrisDocumentsUploadRequestDto,

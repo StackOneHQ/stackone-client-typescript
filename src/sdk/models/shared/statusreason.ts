@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,11 +18,15 @@ export const StatusReason$inboundSchema: z.ZodType<
   StatusReason,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  code: z.nullable(z.string()).optional(),
-  description: z.nullable(z.string()).optional(),
-  timestamp: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.nullable(z.string()).optional(),
+    description: z.nullable(z.string()).optional(),
+    timestamp: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+  })
+);
 
 export function statusReasonFromJSON(
   jsonString: string,

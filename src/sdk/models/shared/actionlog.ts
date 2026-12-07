@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -31,7 +31,7 @@ export type Connector = {
    */
   name: string | null;
   /**
-   * The connector owner. Defaults to the global `stackone` owner.
+   * The connector owner. When the log has none, the owner of the connector it resolved to, else the global `stackone` owner.
    */
   owner: string;
   /**
@@ -39,6 +39,15 @@ export type Connector = {
    */
   version: string | null;
 };
+
+export enum Effects {
+  Read = "read",
+  Write = "write",
+  Delete = "delete",
+  Search = "search",
+  Execute = "execute",
+  UnmappedValue = "unmapped_value",
+}
 
 /**
  * The type of log
@@ -108,6 +117,10 @@ export type ActionLog = {
    * The duration in milliseconds
    */
   durationMs?: number | null | undefined;
+  /**
+   * What the action does to the external system, as declared by the connector version the call ran on. Returned only with `?expand=effects`, and `null` otherwise. Empty when the action declares none. `null` when the effects can't be determined: a legacy connector version, or a connector or action that's no longer available to the project.
+   */
+  effects?: Array<Effects> | null | undefined;
   /**
    * The request end time ISO8601 date string
    */
@@ -211,18 +224,20 @@ export const Connector$inboundSchema: z.ZodType<
   Connector,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  categories: z.array(z.string()),
-  key: z.string(),
-  logo_url: z.string(),
-  name: z.nullable(z.string()),
-  owner: z.string(),
-  version: z.nullable(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "logo_url": "logoUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    categories: z.array(z.string()),
+    key: z.string(),
+    logo_url: z.string(),
+    name: z.nullable(z.string()),
+    owner: z.string(),
+    version: z.nullable(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "logo_url": "logoUrl",
+    });
+  })
+);
 
 export function connectorFromJSON(
   jsonString: string,
@@ -235,99 +250,106 @@ export function connectorFromJSON(
 }
 
 /** @internal */
+export const Effects$inboundSchema: z.ZodNativeEnum<typeof Effects> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Effects));
+
+/** @internal */
 export const LogType$inboundSchema: z.ZodType<
   LogTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(LogType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(LogType));
 
 /** @internal */
 export const ActionLog$inboundSchema: z.ZodType<
   ActionLog,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_id: z.nullable(z.string()).optional(),
-  action_id: z.nullable(z.string()).optional(),
-  action_run_id: z.string(),
-  action_type: z.nullable(z.string()).optional(),
-  agent_id: z.nullable(z.string()).optional(),
-  auth_id: z.nullable(z.string()).optional(),
-  auth_type: z.nullable(z.string()).optional(),
-  category: z.nullable(z.string()).optional(),
-  connector: z.nullable(z.lazy(() => Connector$inboundSchema)).optional(),
-  connector_key: z.nullable(z.string()).optional(),
-  connector_owner: z.nullable(z.string()).optional(),
-  connector_profile_id: z.nullable(z.string()).optional(),
-  connector_version: z.nullable(z.string()).optional(),
-  duration_ms: z.nullable(z.number()).optional(),
-  end_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  event_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  http_method: z.nullable(z.string()).optional(),
-  ip_address: z.nullable(z.string()).optional(),
-  is_background: z.nullable(z.boolean()).optional(),
-  log_id: z.string(),
-  log_type: LogType$inboundSchema,
-  mode: z.nullable(z.string()).optional(),
-  origin_owner_id: z.nullable(z.string()).optional(),
-  origin_owner_name: z.nullable(z.string()).optional(),
-  project_id: z.nullable(z.string()).optional(),
-  risk_level: z.nullable(z.string()).optional(),
-  session_id: z.nullable(z.string()).optional(),
-  source_id: z.nullable(z.string()).optional(),
-  source_type: z.nullable(z.string()).optional(),
-  source_value: z.nullable(z.string()).optional(),
-  start_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  status_code: z.nullable(z.number()).optional(),
-  stream_type: z.nullable(z.string()).optional(),
-  success: z.nullable(z.boolean()).optional(),
-  tier2_score: z.nullable(z.number()).optional(),
-  transport_type: z.nullable(z.string()).optional(),
-  url: z.nullable(z.string()).optional(),
-  user_agent: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_id": "accountId",
-    "action_id": "actionId",
-    "action_run_id": "actionRunId",
-    "action_type": "actionType",
-    "agent_id": "agentId",
-    "auth_id": "authId",
-    "auth_type": "authType",
-    "connector_key": "connectorKey",
-    "connector_owner": "connectorOwner",
-    "connector_profile_id": "connectorProfileId",
-    "connector_version": "connectorVersion",
-    "duration_ms": "durationMs",
-    "end_time": "endTime",
-    "event_time": "eventTime",
-    "http_method": "httpMethod",
-    "ip_address": "ipAddress",
-    "is_background": "isBackground",
-    "log_id": "logId",
-    "log_type": "logType",
-    "origin_owner_id": "originOwnerId",
-    "origin_owner_name": "originOwnerName",
-    "project_id": "projectId",
-    "risk_level": "riskLevel",
-    "session_id": "sessionId",
-    "source_id": "sourceId",
-    "source_type": "sourceType",
-    "source_value": "sourceValue",
-    "start_time": "startTime",
-    "status_code": "statusCode",
-    "stream_type": "streamType",
-    "tier2_score": "tier2Score",
-    "transport_type": "transportType",
-    "user_agent": "userAgent",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_id: z.nullable(z.string()).optional(),
+    action_id: z.nullable(z.string()).optional(),
+    action_run_id: z.string(),
+    action_type: z.nullable(z.string()).optional(),
+    agent_id: z.nullable(z.string()).optional(),
+    auth_id: z.nullable(z.string()).optional(),
+    auth_type: z.nullable(z.string()).optional(),
+    category: z.nullable(z.string()).optional(),
+    connector: z.nullable(z.lazy(() => Connector$inboundSchema)).optional(),
+    connector_key: z.nullable(z.string()).optional(),
+    connector_owner: z.nullable(z.string()).optional(),
+    connector_profile_id: z.nullable(z.string()).optional(),
+    connector_version: z.nullable(z.string()).optional(),
+    duration_ms: z.nullable(z.number()).optional(),
+    effects: z.nullable(z.array(Effects$inboundSchema)).optional(),
+    end_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    event_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    http_method: z.nullable(z.string()).optional(),
+    ip_address: z.nullable(z.string()).optional(),
+    is_background: z.nullable(z.boolean()).optional(),
+    log_id: z.string(),
+    log_type: LogType$inboundSchema,
+    mode: z.nullable(z.string()).optional(),
+    origin_owner_id: z.nullable(z.string()).optional(),
+    origin_owner_name: z.nullable(z.string()).optional(),
+    project_id: z.nullable(z.string()).optional(),
+    risk_level: z.nullable(z.string()).optional(),
+    session_id: z.nullable(z.string()).optional(),
+    source_id: z.nullable(z.string()).optional(),
+    source_type: z.nullable(z.string()).optional(),
+    source_value: z.nullable(z.string()).optional(),
+    start_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    status_code: z.nullable(z.number()).optional(),
+    stream_type: z.nullable(z.string()).optional(),
+    success: z.nullable(z.boolean()).optional(),
+    tier2_score: z.nullable(z.number()).optional(),
+    transport_type: z.nullable(z.string()).optional(),
+    url: z.nullable(z.string()).optional(),
+    user_agent: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_id": "accountId",
+      "action_id": "actionId",
+      "action_run_id": "actionRunId",
+      "action_type": "actionType",
+      "agent_id": "agentId",
+      "auth_id": "authId",
+      "auth_type": "authType",
+      "connector_key": "connectorKey",
+      "connector_owner": "connectorOwner",
+      "connector_profile_id": "connectorProfileId",
+      "connector_version": "connectorVersion",
+      "duration_ms": "durationMs",
+      "end_time": "endTime",
+      "event_time": "eventTime",
+      "http_method": "httpMethod",
+      "ip_address": "ipAddress",
+      "is_background": "isBackground",
+      "log_id": "logId",
+      "log_type": "logType",
+      "origin_owner_id": "originOwnerId",
+      "origin_owner_name": "originOwnerName",
+      "project_id": "projectId",
+      "risk_level": "riskLevel",
+      "session_id": "sessionId",
+      "source_id": "sourceId",
+      "source_type": "sourceType",
+      "source_value": "sourceValue",
+      "start_time": "startTime",
+      "status_code": "statusCode",
+      "stream_type": "streamType",
+      "tier2_score": "tier2Score",
+      "transport_type": "transportType",
+      "user_agent": "userAgent",
+    });
+  })
+);
 
 export function actionLogFromJSON(
   jsonString: string,

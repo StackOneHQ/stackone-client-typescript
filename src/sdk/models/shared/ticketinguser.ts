@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -119,14 +119,16 @@ export type TicketingUser = {
 /** @internal */
 export const TicketingUser2$inboundSchema: z.ZodNativeEnum<
   typeof TicketingUser2
-> = z.nativeEnum(TicketingUser2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TicketingUser2));
 
 /** @internal */
 export const TicketingUserActive$inboundSchema: z.ZodType<
   TicketingUserActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), TicketingUser2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), TicketingUser2$inboundSchema])
+);
 
 export function ticketingUserActiveFromJSON(
   jsonString: string,
@@ -143,7 +145,7 @@ export const TicketingUser4$inboundSchema: z.ZodType<
   TicketingUser4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function ticketingUser4FromJSON(
   jsonString: string,
@@ -160,13 +162,15 @@ export const TicketingUserSourceValue$inboundSchema: z.ZodType<
   TicketingUserSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TicketingUser4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TicketingUser4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function ticketingUserSourceValueFromJSON(
   jsonString: string,
@@ -183,29 +187,33 @@ export const TicketingUserValue$inboundSchema: z.ZodType<
   TicketingUserValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TicketingUserValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TicketingUserValue)
+);
 
 /** @internal */
 export const TicketingUserType$inboundSchema: z.ZodType<
   TicketingUserType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TicketingUser4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TicketingUserValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TicketingUser4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TicketingUserValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function ticketingUserTypeFromJSON(
   jsonString: string,
@@ -222,37 +230,39 @@ export const TicketingUser$inboundSchema: z.ZodType<
   TicketingUser,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), TicketingUser2$inboundSchema]))
-    .optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  customer_account_reference: z.nullable(z.string()).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  primary_email: z.nullable(z.string()).optional(),
-  primary_phone: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => TicketingUserType$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  username: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "customer_account_reference": "customerAccountReference",
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "primary_email": "primaryEmail",
-    "primary_phone": "primaryPhone",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), TicketingUser2$inboundSchema]))
+      .optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    customer_account_reference: z.nullable(z.string()).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    primary_email: z.nullable(z.string()).optional(),
+    primary_phone: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => TicketingUserType$inboundSchema)).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    username: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "customer_account_reference": "customerAccountReference",
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "primary_email": "primaryEmail",
+      "primary_phone": "primaryPhone",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function ticketingUserFromJSON(
   jsonString: string,

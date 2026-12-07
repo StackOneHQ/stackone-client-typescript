@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -53,13 +53,15 @@ export const ProxyResponseApiModelData$inboundSchema: z.ZodType<
   ProxyResponseApiModelData,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.record(z.any()),
-  z.array(z.record(z.any())),
-  z.string(),
-  z.number(),
-  z.boolean(),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.array(z.record(z.any())),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
 
 export function proxyResponseApiModelDataFromJSON(
   jsonString: string,
@@ -76,25 +78,27 @@ export const ProxyResponseApiModel$inboundSchema: z.ZodType<
   ProxyResponseApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(
-    z.union([
-      z.record(z.any()),
-      z.array(z.record(z.any())),
-      z.string(),
-      z.number(),
-      z.boolean(),
-    ]),
-  ).optional(),
-  headers: z.nullable(z.record(z.any())).optional(),
-  provider_errors: z.nullable(z.array(ProviderErrorApiModel$inboundSchema))
-    .optional(),
-  status: z.number(),
-}).transform((v) => {
-  return remap$(v, {
-    "provider_errors": "providerErrors",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(
+      z.union([
+        z.record(z.any()),
+        z.array(z.record(z.any())),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ).optional(),
+    headers: z.nullable(z.record(z.any())).optional(),
+    provider_errors: z.nullable(z.array(ProviderErrorApiModel$inboundSchema))
+      .optional(),
+    status: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "provider_errors": "providerErrors",
+    });
+  })
+);
 
 export function proxyResponseApiModelFromJSON(
   jsonString: string,

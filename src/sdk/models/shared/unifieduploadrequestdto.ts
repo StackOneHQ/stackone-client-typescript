@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -1355,14 +1356,16 @@ export const UnifiedUploadRequestDtoCategory$outboundSchema: z.ZodType<
   UnifiedUploadRequestDtoCategory$Outbound,
   z.ZodTypeDef,
   UnifiedUploadRequestDtoCategory
-> = z.object({
-  sourceValue: z.nullable(z.string()).optional(),
-  value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(z.string()).optional(),
+    value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function unifiedUploadRequestDtoCategoryToJSON(
   unifiedUploadRequestDtoCategory: UnifiedUploadRequestDtoCategory,
@@ -1382,7 +1385,7 @@ export const UnifiedUploadRequestDto4$outboundSchema: z.ZodType<
   UnifiedUploadRequestDto4$Outbound,
   z.ZodTypeDef,
   UnifiedUploadRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function unifiedUploadRequestDto4ToJSON(
   unifiedUploadRequestDto4: UnifiedUploadRequestDto4,
@@ -1405,13 +1408,15 @@ export const UnifiedUploadRequestDtoSourceValue$outboundSchema: z.ZodType<
   UnifiedUploadRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   UnifiedUploadRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => UnifiedUploadRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => UnifiedUploadRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function unifiedUploadRequestDtoSourceValueToJSON(
   unifiedUploadRequestDtoSourceValue: UnifiedUploadRequestDtoSourceValue,
@@ -1428,7 +1433,9 @@ export const UnifiedUploadRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   UnifiedUploadRequestDtoValueOpen
-> = openEnums.outboundSchema(UnifiedUploadRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(UnifiedUploadRequestDtoValue)
+);
 
 /** @internal */
 export type UnifiedUploadRequestDtoConfidential$Outbound = {
@@ -1448,22 +1455,24 @@ export const UnifiedUploadRequestDtoConfidential$outboundSchema: z.ZodType<
   UnifiedUploadRequestDtoConfidential$Outbound,
   z.ZodTypeDef,
   UnifiedUploadRequestDtoConfidential
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => UnifiedUploadRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(UnifiedUploadRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => UnifiedUploadRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(UnifiedUploadRequestDtoValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function unifiedUploadRequestDtoConfidentialToJSON(
   unifiedUploadRequestDtoConfidential: UnifiedUploadRequestDtoConfidential,
@@ -1483,7 +1492,7 @@ export const UnifiedUploadRequestDtoSchemas4$outboundSchema: z.ZodType<
   UnifiedUploadRequestDtoSchemas4$Outbound,
   z.ZodTypeDef,
   UnifiedUploadRequestDtoSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function unifiedUploadRequestDtoSchemas4ToJSON(
   unifiedUploadRequestDtoSchemas4: UnifiedUploadRequestDtoSchemas4,
@@ -1509,13 +1518,15 @@ export const UnifiedUploadRequestDtoSchemasSourceValue$outboundSchema:
     UnifiedUploadRequestDtoSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     UnifiedUploadRequestDtoSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => UnifiedUploadRequestDtoSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => UnifiedUploadRequestDtoSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function unifiedUploadRequestDtoSchemasSourceValueToJSON(
   unifiedUploadRequestDtoSchemasSourceValue:
@@ -1533,7 +1544,9 @@ export const UnifiedUploadRequestDtoSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   UnifiedUploadRequestDtoSchemasValueOpen
-> = openEnums.outboundSchema(UnifiedUploadRequestDtoSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(UnifiedUploadRequestDtoSchemasValue)
+);
 
 /** @internal */
 export type UnifiedUploadRequestDtoFileFormat$Outbound = {
@@ -1553,23 +1566,25 @@ export const UnifiedUploadRequestDtoFileFormat$outboundSchema: z.ZodType<
   UnifiedUploadRequestDtoFileFormat$Outbound,
   z.ZodTypeDef,
   UnifiedUploadRequestDtoFileFormat
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => UnifiedUploadRequestDtoSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(UnifiedUploadRequestDtoSchemasValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => UnifiedUploadRequestDtoSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(UnifiedUploadRequestDtoSchemasValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function unifiedUploadRequestDtoFileFormatToJSON(
   unifiedUploadRequestDtoFileFormat: UnifiedUploadRequestDtoFileFormat,
@@ -1600,26 +1615,28 @@ export const UnifiedUploadRequestDto$outboundSchema: z.ZodType<
   UnifiedUploadRequestDto$Outbound,
   z.ZodTypeDef,
   UnifiedUploadRequestDto
-> = z.object({
-  category: z.nullable(
-    z.lazy(() => UnifiedUploadRequestDtoCategory$outboundSchema),
-  ).optional(),
-  categoryId: z.nullable(z.string()).optional(),
-  confidential: z.nullable(
-    z.lazy(() => UnifiedUploadRequestDtoConfidential$outboundSchema),
-  ).optional(),
-  content: z.nullable(z.string()).optional(),
-  fileFormat: z.nullable(
-    z.lazy(() => UnifiedUploadRequestDtoFileFormat$outboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  path: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    categoryId: "category_id",
-    fileFormat: "file_format",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(
+      z.lazy(() => UnifiedUploadRequestDtoCategory$outboundSchema),
+    ).optional(),
+    categoryId: z.nullable(z.string()).optional(),
+    confidential: z.nullable(
+      z.lazy(() => UnifiedUploadRequestDtoConfidential$outboundSchema),
+    ).optional(),
+    content: z.nullable(z.string()).optional(),
+    fileFormat: z.nullable(
+      z.lazy(() => UnifiedUploadRequestDtoFileFormat$outboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    path: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      categoryId: "category_id",
+      fileFormat: "file_format",
+    });
+  })
+);
 
 export function unifiedUploadRequestDtoToJSON(
   unifiedUploadRequestDto: UnifiedUploadRequestDto,

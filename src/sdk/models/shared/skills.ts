@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -606,8 +606,8 @@ export type Skills = {
 };
 
 /** @internal */
-export const Skills2$inboundSchema: z.ZodNativeEnum<typeof Skills2> = z
-  .nativeEnum(Skills2);
+export const Skills2$inboundSchema: z.ZodNativeEnum<typeof Skills2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Skills2));
 /** @internal */
 export const Skills2$outboundSchema: z.ZodNativeEnum<typeof Skills2> =
   Skills2$inboundSchema;
@@ -617,7 +617,9 @@ export const SkillsActive$inboundSchema: z.ZodType<
   SkillsActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Skills2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Skills2$inboundSchema])
+);
 /** @internal */
 export type SkillsActive$Outbound = boolean | string;
 
@@ -626,7 +628,9 @@ export const SkillsActive$outboundSchema: z.ZodType<
   SkillsActive$Outbound,
   z.ZodTypeDef,
   SkillsActive
-> = z.union([z.boolean(), Skills2$outboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Skills2$outboundSchema])
+);
 
 export function skillsActiveToJSON(skillsActive: SkillsActive): string {
   return JSON.stringify(SkillsActive$outboundSchema.parse(skillsActive));
@@ -643,7 +647,7 @@ export function skillsActiveFromJSON(
 
 /** @internal */
 export const Skills4$inboundSchema: z.ZodType<Skills4, z.ZodTypeDef, unknown> =
-  z.object({});
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type Skills4$Outbound = {};
 
@@ -652,7 +656,7 @@ export const Skills4$outboundSchema: z.ZodType<
   Skills4$Outbound,
   z.ZodTypeDef,
   Skills4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function skills4ToJSON(skills4: Skills4): string {
   return JSON.stringify(Skills4$outboundSchema.parse(skills4));
@@ -672,13 +676,15 @@ export const SkillsSourceValue$inboundSchema: z.ZodType<
   SkillsSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Skills4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Skills4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type SkillsSourceValue$Outbound =
   | string
@@ -692,13 +698,15 @@ export const SkillsSourceValue$outboundSchema: z.ZodType<
   SkillsSourceValue$Outbound,
   z.ZodTypeDef,
   SkillsSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Skills4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Skills4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function skillsSourceValueToJSON(
   skillsSourceValue: SkillsSourceValue,
@@ -722,35 +730,37 @@ export const SkillsValue$inboundSchema: z.ZodType<
   SkillsValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(SkillsValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SkillsValue));
 /** @internal */
 export const SkillsValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   SkillsValueOpen
-> = openEnums.outboundSchema(SkillsValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(SkillsValue));
 
 /** @internal */
 export const SkillsHierarchy$inboundSchema: z.ZodType<
   SkillsHierarchy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Skills4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(SkillsValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Skills4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(SkillsValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type SkillsHierarchy$Outbound = {
   source_value?:
@@ -769,22 +779,24 @@ export const SkillsHierarchy$outboundSchema: z.ZodType<
   SkillsHierarchy$Outbound,
   z.ZodTypeDef,
   SkillsHierarchy
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Skills4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(SkillsValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Skills4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(SkillsValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function skillsHierarchyToJSON(
   skillsHierarchy: SkillsHierarchy,
@@ -806,7 +818,7 @@ export const SkillsSchemas4$inboundSchema: z.ZodType<
   SkillsSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type SkillsSchemas4$Outbound = {};
 
@@ -815,7 +827,7 @@ export const SkillsSchemas4$outboundSchema: z.ZodType<
   SkillsSchemas4$Outbound,
   z.ZodTypeDef,
   SkillsSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function skillsSchemas4ToJSON(skillsSchemas4: SkillsSchemas4): string {
   return JSON.stringify(SkillsSchemas4$outboundSchema.parse(skillsSchemas4));
@@ -835,13 +847,15 @@ export const SkillsSchemasSourceValue$inboundSchema: z.ZodType<
   SkillsSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => SkillsSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => SkillsSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type SkillsSchemasSourceValue$Outbound =
   | string
@@ -855,13 +869,15 @@ export const SkillsSchemasSourceValue$outboundSchema: z.ZodType<
   SkillsSchemasSourceValue$Outbound,
   z.ZodTypeDef,
   SkillsSchemasSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => SkillsSchemas4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => SkillsSchemas4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function skillsSchemasSourceValueToJSON(
   skillsSchemasSourceValue: SkillsSchemasSourceValue,
@@ -885,35 +901,41 @@ export const SkillsSchemasValue$inboundSchema: z.ZodType<
   SkillsSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(SkillsSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SkillsSchemasValue)
+);
 /** @internal */
 export const SkillsSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   SkillsSchemasValueOpen
-> = openEnums.outboundSchema(SkillsSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(SkillsSchemasValue)
+);
 
 /** @internal */
 export const SkillsLanguage$inboundSchema: z.ZodType<
   SkillsLanguage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => SkillsSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(SkillsSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => SkillsSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(SkillsSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type SkillsLanguage$Outbound = {
   source_value?:
@@ -932,22 +954,24 @@ export const SkillsLanguage$outboundSchema: z.ZodType<
   SkillsLanguage$Outbound,
   z.ZodTypeDef,
   SkillsLanguage
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => SkillsSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(SkillsSchemasValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => SkillsSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(SkillsSchemasValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function skillsLanguageToJSON(skillsLanguage: SkillsLanguage): string {
   return JSON.stringify(SkillsLanguage$outboundSchema.parse(skillsLanguage));
@@ -967,7 +991,7 @@ export const SkillsSchemasLevel4$inboundSchema: z.ZodType<
   SkillsSchemasLevel4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type SkillsSchemasLevel4$Outbound = {};
 
@@ -976,7 +1000,7 @@ export const SkillsSchemasLevel4$outboundSchema: z.ZodType<
   SkillsSchemasLevel4$Outbound,
   z.ZodTypeDef,
   SkillsSchemasLevel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function skillsSchemasLevel4ToJSON(
   skillsSchemasLevel4: SkillsSchemasLevel4,
@@ -1000,13 +1024,15 @@ export const SkillsSchemasLevelSourceValue$inboundSchema: z.ZodType<
   SkillsSchemasLevelSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => SkillsSchemasLevel4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => SkillsSchemasLevel4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type SkillsSchemasLevelSourceValue$Outbound =
   | string
@@ -1020,13 +1046,15 @@ export const SkillsSchemasLevelSourceValue$outboundSchema: z.ZodType<
   SkillsSchemasLevelSourceValue$Outbound,
   z.ZodTypeDef,
   SkillsSchemasLevelSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => SkillsSchemasLevel4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => SkillsSchemasLevel4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function skillsSchemasLevelSourceValueToJSON(
   skillsSchemasLevelSourceValue: SkillsSchemasLevelSourceValue,
@@ -1052,35 +1080,41 @@ export const SkillsSchemasLevelValue$inboundSchema: z.ZodType<
   SkillsSchemasLevelValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(SkillsSchemasLevelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SkillsSchemasLevelValue)
+);
 /** @internal */
 export const SkillsSchemasLevelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   SkillsSchemasLevelValueOpen
-> = openEnums.outboundSchema(SkillsSchemasLevelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(SkillsSchemasLevelValue)
+);
 
 /** @internal */
 export const SkillsLevel$inboundSchema: z.ZodType<
   SkillsLevel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => SkillsSchemasLevel4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(SkillsSchemasLevelValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => SkillsSchemasLevel4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(SkillsSchemasLevelValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type SkillsLevel$Outbound = {
   source_value?:
@@ -1099,22 +1133,24 @@ export const SkillsLevel$outboundSchema: z.ZodType<
   SkillsLevel$Outbound,
   z.ZodTypeDef,
   SkillsLevel
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => SkillsSchemasLevel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(SkillsSchemasLevelValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => SkillsSchemasLevel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(SkillsSchemasLevelValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function skillsLevelToJSON(skillsLevel: SkillsLevel): string {
   return JSON.stringify(SkillsLevel$outboundSchema.parse(skillsLevel));
@@ -1130,22 +1166,25 @@ export function skillsLevelFromJSON(
 }
 
 /** @internal */
-export const Skills$inboundSchema: z.ZodType<Skills, z.ZodTypeDef, unknown> = z
-  .object({
-    active: z.nullable(z.union([z.boolean(), Skills2$inboundSchema]))
-      .optional(),
-    hierarchy: z.nullable(z.lazy(() => SkillsHierarchy$inboundSchema))
-      .optional(),
-    id: z.nullable(z.string()).optional(),
-    language: z.nullable(z.lazy(() => SkillsLanguage$inboundSchema)).optional(),
-    level: z.nullable(z.lazy(() => SkillsLevel$inboundSchema)).optional(),
-    name: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "remote_id": "remoteId",
-    });
-  });
+export const Skills$inboundSchema: z.ZodType<Skills, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: z.nullable(z.union([z.boolean(), Skills2$inboundSchema]))
+        .optional(),
+      hierarchy: z.nullable(z.lazy(() => SkillsHierarchy$inboundSchema))
+        .optional(),
+      id: z.nullable(z.string()).optional(),
+      language: z.nullable(z.lazy(() => SkillsLanguage$inboundSchema))
+        .optional(),
+      level: z.nullable(z.lazy(() => SkillsLevel$inboundSchema)).optional(),
+      name: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "remote_id": "remoteId",
+      });
+    })
+  );
 /** @internal */
 export type Skills$Outbound = {
   active?: boolean | string | null | undefined;
@@ -1162,20 +1201,24 @@ export const Skills$outboundSchema: z.ZodType<
   Skills$Outbound,
   z.ZodTypeDef,
   Skills
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), Skills2$outboundSchema])).optional(),
-  hierarchy: z.nullable(z.lazy(() => SkillsHierarchy$outboundSchema))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  language: z.nullable(z.lazy(() => SkillsLanguage$outboundSchema)).optional(),
-  level: z.nullable(z.lazy(() => SkillsLevel$outboundSchema)).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), Skills2$outboundSchema]))
+      .optional(),
+    hierarchy: z.nullable(z.lazy(() => SkillsHierarchy$outboundSchema))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    language: z.nullable(z.lazy(() => SkillsLanguage$outboundSchema))
+      .optional(),
+    level: z.nullable(z.lazy(() => SkillsLevel$outboundSchema)).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function skillsToJSON(skills: Skills): string {
   return JSON.stringify(Skills$outboundSchema.parse(skills));

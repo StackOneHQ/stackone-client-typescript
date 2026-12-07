@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,7 +35,7 @@ export const CustomFieldOption4$inboundSchema: z.ZodType<
   CustomFieldOption4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function customFieldOption4FromJSON(
   jsonString: string,
@@ -52,13 +52,15 @@ export const CustomFieldOptionValue$inboundSchema: z.ZodType<
   CustomFieldOptionValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CustomFieldOption4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CustomFieldOption4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function customFieldOptionValueFromJSON(
   jsonString: string,
@@ -75,16 +77,18 @@ export const CustomFieldOption$inboundSchema: z.ZodType<
   CustomFieldOption,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  value: z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CustomFieldOption4$inboundSchema),
-    z.array(z.any()),
-  ]),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    value: z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CustomFieldOption4$inboundSchema),
+      z.array(z.any()),
+    ]),
+  })
+);
 
 export function customFieldOptionFromJSON(
   jsonString: string,

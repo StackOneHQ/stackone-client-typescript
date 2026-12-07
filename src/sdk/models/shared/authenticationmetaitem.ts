@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -82,6 +82,10 @@ export type AuthenticationMetaItem = {
    */
   label?: string | null | undefined;
   /**
+   * The release stage of this authentication method (e.g., ga, beta, preview)
+   */
+  releaseStage?: string | null | undefined;
+  /**
    * The required scopes for this authentication method
    */
   requiredScopes?: Array<string> | null | undefined;
@@ -96,11 +100,13 @@ export type AuthenticationMetaItem = {
 };
 
 /** @internal */
-export const Config$inboundSchema: z.ZodType<Config, z.ZodTypeDef, unknown> = z
-  .object({
-    sections: z.array(GuideSectionMeta$inboundSchema),
-    warning: z.nullable(z.string()).optional(),
-  });
+export const Config$inboundSchema: z.ZodType<Config, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sections: z.array(GuideSectionMeta$inboundSchema),
+      warning: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function configFromJSON(
   jsonString: string,
@@ -113,11 +119,13 @@ export function configFromJSON(
 }
 
 /** @internal */
-export const Setup$inboundSchema: z.ZodType<Setup, z.ZodTypeDef, unknown> = z
-  .object({
-    sections: z.array(GuideSectionMeta$inboundSchema),
-    warning: z.nullable(z.string()).optional(),
-  });
+export const Setup$inboundSchema: z.ZodType<Setup, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sections: z.array(GuideSectionMeta$inboundSchema),
+      warning: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function setupFromJSON(
   jsonString: string,
@@ -130,11 +138,13 @@ export function setupFromJSON(
 }
 
 /** @internal */
-export const Guides$inboundSchema: z.ZodType<Guides, z.ZodTypeDef, unknown> = z
-  .object({
-    config: z.nullable(z.lazy(() => Config$inboundSchema)).optional(),
-    setup: z.nullable(z.lazy(() => Setup$inboundSchema)).optional(),
-  });
+export const Guides$inboundSchema: z.ZodType<Guides, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      config: z.nullable(z.lazy(() => Config$inboundSchema)).optional(),
+      setup: z.nullable(z.lazy(() => Setup$inboundSchema)).optional(),
+    })
+  );
 
 export function guidesFromJSON(
   jsonString: string,
@@ -148,11 +158,13 @@ export function guidesFromJSON(
 
 /** @internal */
 export const Support$inboundSchema: z.ZodType<Support, z.ZodTypeDef, unknown> =
-  z.object({
-    description: z.nullable(z.string()).optional(),
-    guides: z.nullable(z.lazy(() => Guides$inboundSchema)).optional(),
-    link: z.nullable(z.string()).optional(),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      description: z.nullable(z.string()).optional(),
+      guides: z.nullable(z.lazy(() => Guides$inboundSchema)).optional(),
+      link: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function supportFromJSON(
   jsonString: string,
@@ -169,17 +181,21 @@ export const AuthenticationMetaItem$inboundSchema: z.ZodType<
   AuthenticationMetaItem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  required_scopes: z.nullable(z.array(z.string())).optional(),
-  support: z.nullable(z.lazy(() => Support$inboundSchema)).optional(),
-  type: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "required_scopes": "requiredScopes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    release_stage: z.nullable(z.string()).optional(),
+    required_scopes: z.nullable(z.array(z.string())).optional(),
+    support: z.nullable(z.lazy(() => Support$inboundSchema)).optional(),
+    type: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "release_stage": "releaseStage",
+      "required_scopes": "requiredScopes",
+    });
+  })
+);
 
 export function authenticationMetaItemFromJSON(
   jsonString: string,

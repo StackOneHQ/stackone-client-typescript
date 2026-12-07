@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -43,9 +43,11 @@ export const StackoneGetAccountMetaInfoRequest$outboundSchema: z.ZodType<
   StackoneGetAccountMetaInfoRequest$Outbound,
   z.ZodTypeDef,
   StackoneGetAccountMetaInfoRequest
-> = z.object({
-  id: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+  })
+);
 
 export function stackoneGetAccountMetaInfoRequestToJSON(
   stackoneGetAccountMetaInfoRequest: StackoneGetAccountMetaInfoRequest,
@@ -62,21 +64,23 @@ export const StackoneGetAccountMetaInfoResponse$inboundSchema: z.ZodType<
   StackoneGetAccountMetaInfoResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  LinkedAccountMeta: shared.LinkedAccountMeta$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "LinkedAccountMeta": "linkedAccountMeta",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    LinkedAccountMeta: shared.LinkedAccountMeta$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "LinkedAccountMeta": "linkedAccountMeta",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneGetAccountMetaInfoResponseFromJSON(
   jsonString: string,

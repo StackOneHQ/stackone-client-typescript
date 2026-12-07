@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,15 +24,17 @@ export const IamPermissionScope$inboundSchema: z.ZodType<
   IamPermissionScope,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  resource_id: z.nullable(z.string()).optional(),
-  resource_type: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "resource_id": "resourceId",
-    "resource_type": "resourceType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    resource_id: z.nullable(z.string()).optional(),
+    resource_type: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "resource_id": "resourceId",
+      "resource_type": "resourceType",
+    });
+  })
+);
 
 export function iamPermissionScopeFromJSON(
   jsonString: string,

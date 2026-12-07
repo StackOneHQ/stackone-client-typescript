@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type UpsertConnectorProfilePinnedVersion = {
   /**
@@ -27,14 +28,16 @@ export const UpsertConnectorProfilePinnedVersion$outboundSchema: z.ZodType<
   UpsertConnectorProfilePinnedVersion$Outbound,
   z.ZodTypeDef,
   UpsertConnectorProfilePinnedVersion
-> = z.object({
-  owner: z.string().optional(),
-  pinnedVersion: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    pinnedVersion: "pinned_version",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    owner: z.string().optional(),
+    pinnedVersion: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      pinnedVersion: "pinned_version",
+    });
+  })
+);
 
 export function upsertConnectorProfilePinnedVersionToJSON(
   upsertConnectorProfilePinnedVersion: UpsertConnectorProfilePinnedVersion,

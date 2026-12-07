@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -97,14 +97,16 @@ export const MarketingListOmniChannelTemplatesQueryParamFilter$outboundSchema:
     MarketingListOmniChannelTemplatesQueryParamFilter$Outbound,
     z.ZodTypeDef,
     MarketingListOmniChannelTemplatesQueryParamFilter
-  > = z.object({
-    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      updatedAfter: "updated_after",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        updatedAfter: "updated_after",
+      });
+    })
+  );
 
 export function marketingListOmniChannelTemplatesQueryParamFilterToJSON(
   marketingListOmniChannelTemplatesQueryParamFilter:
@@ -139,29 +141,31 @@ export const MarketingListOmniChannelTemplatesRequest$outboundSchema: z.ZodType<
   MarketingListOmniChannelTemplatesRequest$Outbound,
   z.ZodTypeDef,
   MarketingListOmniChannelTemplatesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(z.lazy(() =>
       MarketingListOmniChannelTemplatesQueryParamFilter$outboundSchema
-    ),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+    )).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(
+      z.date().transform(v => v.toISOString()),
+    ).optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function marketingListOmniChannelTemplatesRequestToJSON(
   marketingListOmniChannelTemplatesRequest:
@@ -179,21 +183,23 @@ export const MarketingListOmniChannelTemplatesResponse$inboundSchema: z.ZodType<
   MarketingListOmniChannelTemplatesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  TemplatesPaginated: shared.TemplatesPaginated$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "TemplatesPaginated": "templatesPaginated",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    TemplatesPaginated: shared.TemplatesPaginated$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "TemplatesPaginated": "templatesPaginated",
+    });
+  })
+);
 
 export function marketingListOmniChannelTemplatesResponseFromJSON(
   jsonString: string,

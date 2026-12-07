@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -117,20 +117,23 @@ export const HrisListEmployeeTimeOffRequestsQueryParamFilter$outboundSchema:
     HrisListEmployeeTimeOffRequestsQueryParamFilter$Outbound,
     z.ZodTypeDef,
     HrisListEmployeeTimeOffRequestsQueryParamFilter
-  > = z.object({
-    endDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-    policyIds: z.nullable(z.array(z.string())).optional(),
-    startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      endDate: "end_date",
-      policyIds: "policy_ids",
-      startDate: "start_date",
-      updatedAfter: "updated_after",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      endDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+      policyIds: z.nullable(z.array(z.string())).optional(),
+      startDate: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+      updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        endDate: "end_date",
+        policyIds: "policy_ids",
+        startDate: "start_date",
+        updatedAfter: "updated_after",
+      });
+    })
+  );
 
 export function hrisListEmployeeTimeOffRequestsQueryParamFilterToJSON(
   hrisListEmployeeTimeOffRequestsQueryParamFilter:
@@ -167,31 +170,33 @@ export const HrisListEmployeeTimeOffRequestsRequest$outboundSchema: z.ZodType<
   HrisListEmployeeTimeOffRequestsRequest$Outbound,
   z.ZodTypeDef,
   HrisListEmployeeTimeOffRequestsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  expand: z.nullable(z.string()).optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    expand: z.nullable(z.string()).optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(z.lazy(() =>
       HrisListEmployeeTimeOffRequestsQueryParamFilter$outboundSchema
-    ),
-  ).optional(),
-  id: z.string(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+    )).optional(),
+    id: z.string(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(
+      z.date().transform(v => v.toISOString()),
+    ).optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListEmployeeTimeOffRequestsRequestToJSON(
   hrisListEmployeeTimeOffRequestsRequest:
@@ -209,21 +214,23 @@ export const HrisListEmployeeTimeOffRequestsResponse$inboundSchema: z.ZodType<
   HrisListEmployeeTimeOffRequestsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  TimeOffPaginated: shared.TimeOffPaginated$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "TimeOffPaginated": "timeOffPaginated",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    TimeOffPaginated: shared.TimeOffPaginated$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "TimeOffPaginated": "timeOffPaginated",
+    });
+  })
+);
 
 export function hrisListEmployeeTimeOffRequestsResponseFromJSON(
   jsonString: string,

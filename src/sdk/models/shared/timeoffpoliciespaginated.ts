@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { RawResponse, RawResponse$inboundSchema } from "./rawresponse.js";
@@ -23,11 +23,13 @@ export const TimeOffPoliciesPaginated$inboundSchema: z.ZodType<
   TimeOffPoliciesPaginated,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.array(TimeOffPolicies$inboundSchema),
-  next: z.nullable(z.string()).optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(TimeOffPolicies$inboundSchema),
+    next: z.nullable(z.string()).optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function timeOffPoliciesPaginatedFromJSON(
   jsonString: string,

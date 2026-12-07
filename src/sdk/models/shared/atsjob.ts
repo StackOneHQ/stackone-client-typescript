@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -167,11 +167,13 @@ export const AtsJobConfidential$inboundSchema: z.ZodType<
   AtsJobConfidentialOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AtsJobConfidential);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AtsJobConfidential)
+);
 
 /** @internal */
 export const AtsJob4$inboundSchema: z.ZodType<AtsJob4, z.ZodTypeDef, unknown> =
-  z.object({});
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsJob4FromJSON(
   jsonString: string,
@@ -188,13 +190,15 @@ export const AtsJobSourceValue$inboundSchema: z.ZodType<
   AtsJobSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsJob4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsJob4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsJobSourceValueFromJSON(
   jsonString: string,
@@ -211,29 +215,31 @@ export const AtsJobValue$inboundSchema: z.ZodType<
   AtsJobValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AtsJobValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AtsJobValue));
 
 /** @internal */
 export const AtsJobJobStatus$inboundSchema: z.ZodType<
   AtsJobJobStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsJob4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsJobValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsJob4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsJobValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function atsJobJobStatusFromJSON(
   jsonString: string,
@@ -246,48 +252,51 @@ export function atsJobJobStatusFromJSON(
 }
 
 /** @internal */
-export const AtsJob$inboundSchema: z.ZodType<AtsJob, z.ZodTypeDef, unknown> = z
-  .object({
-    code: z.nullable(z.string()).optional(),
-    confidential: z.nullable(AtsJobConfidential$inboundSchema).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
-    department_ids: z.nullable(z.array(z.string())).optional(),
-    description: z.nullable(z.string()).optional(),
-    hiring_team: z.nullable(z.array(AtsJobHiringTeam$inboundSchema)).optional(),
-    id: z.nullable(z.string()).optional(),
-    interview_stages: z.nullable(z.array(InterviewStage$inboundSchema))
-      .optional(),
-    job_status: z.nullable(z.lazy(() => AtsJobJobStatus$inboundSchema))
-      .optional(),
-    location_ids: z.nullable(z.array(z.string())).optional(),
-    remote_department_ids: z.nullable(z.array(z.string())).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    remote_location_ids: z.nullable(z.array(z.string())).optional(),
-    status: z.nullable(z.string()).optional(),
-    title: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "created_at": "createdAt",
-      "custom_fields": "customFields",
-      "department_ids": "departmentIds",
-      "hiring_team": "hiringTeam",
-      "interview_stages": "interviewStages",
-      "job_status": "jobStatus",
-      "location_ids": "locationIds",
-      "remote_department_ids": "remoteDepartmentIds",
-      "remote_id": "remoteId",
-      "remote_location_ids": "remoteLocationIds",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+export const AtsJob$inboundSchema: z.ZodType<AtsJob, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      code: z.nullable(z.string()).optional(),
+      confidential: z.nullable(AtsJobConfidential$inboundSchema).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
+      department_ids: z.nullable(z.array(z.string())).optional(),
+      description: z.nullable(z.string()).optional(),
+      hiring_team: z.nullable(z.array(AtsJobHiringTeam$inboundSchema))
+        .optional(),
+      id: z.nullable(z.string()).optional(),
+      interview_stages: z.nullable(z.array(InterviewStage$inboundSchema))
+        .optional(),
+      job_status: z.nullable(z.lazy(() => AtsJobJobStatus$inboundSchema))
+        .optional(),
+      location_ids: z.nullable(z.array(z.string())).optional(),
+      remote_department_ids: z.nullable(z.array(z.string())).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      remote_location_ids: z.nullable(z.array(z.string())).optional(),
+      status: z.nullable(z.string()).optional(),
+      title: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "created_at": "createdAt",
+        "custom_fields": "customFields",
+        "department_ids": "departmentIds",
+        "hiring_team": "hiringTeam",
+        "interview_stages": "interviewStages",
+        "job_status": "jobStatus",
+        "location_ids": "locationIds",
+        "remote_department_ids": "remoteDepartmentIds",
+        "remote_id": "remoteId",
+        "remote_location_ids": "remoteLocationIds",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function atsJobFromJSON(
   jsonString: string,

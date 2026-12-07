@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -144,14 +145,16 @@ export const AtsUpdateCandidatesAssessmentsResultsRequestDtoCandidate$outboundSc
     AtsUpdateCandidatesAssessmentsResultsRequestDtoCandidate$Outbound,
     z.ZodTypeDef,
     AtsUpdateCandidatesAssessmentsResultsRequestDtoCandidate
-  > = z.object({
-    id: z.nullable(z.string()).optional(),
-    profileUrl: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      profileUrl: "profile_url",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      profileUrl: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        profileUrl: "profile_url",
+      });
+    })
+  );
 
 export function atsUpdateCandidatesAssessmentsResultsRequestDtoCandidateToJSON(
   atsUpdateCandidatesAssessmentsResultsRequestDtoCandidate:
@@ -172,7 +175,7 @@ export const AtsUpdateCandidatesAssessmentsResultsRequestDto4$outboundSchema:
     AtsUpdateCandidatesAssessmentsResultsRequestDto4$Outbound,
     z.ZodTypeDef,
     AtsUpdateCandidatesAssessmentsResultsRequestDto4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsUpdateCandidatesAssessmentsResultsRequestDto4ToJSON(
   atsUpdateCandidatesAssessmentsResultsRequestDto4:
@@ -199,15 +202,17 @@ export const AtsUpdateCandidatesAssessmentsResultsRequestDtoSourceValue$outbound
     AtsUpdateCandidatesAssessmentsResultsRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     AtsUpdateCandidatesAssessmentsResultsRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      AtsUpdateCandidatesAssessmentsResultsRequestDto4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        AtsUpdateCandidatesAssessmentsResultsRequestDto4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function atsUpdateCandidatesAssessmentsResultsRequestDtoSourceValueToJSON(
   atsUpdateCandidatesAssessmentsResultsRequestDtoSourceValue:
@@ -225,8 +230,10 @@ export const AtsUpdateCandidatesAssessmentsResultsRequestDtoValue$outboundSchema
     string,
     z.ZodTypeDef,
     AtsUpdateCandidatesAssessmentsResultsRequestDtoValueOpen
-  > = openEnums.outboundSchema(
-    AtsUpdateCandidatesAssessmentsResultsRequestDtoValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      AtsUpdateCandidatesAssessmentsResultsRequestDtoValue,
+    )
   );
 
 /** @internal */
@@ -248,26 +255,28 @@ export const AtsUpdateCandidatesAssessmentsResultsRequestDtoResult$outboundSchem
     AtsUpdateCandidatesAssessmentsResultsRequestDtoResult$Outbound,
     z.ZodTypeDef,
     AtsUpdateCandidatesAssessmentsResultsRequestDtoResult
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          AtsUpdateCandidatesAssessmentsResultsRequestDto4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      AtsUpdateCandidatesAssessmentsResultsRequestDtoValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            AtsUpdateCandidatesAssessmentsResultsRequestDto4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        AtsUpdateCandidatesAssessmentsResultsRequestDtoValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function atsUpdateCandidatesAssessmentsResultsRequestDtoResultToJSON(
   atsUpdateCandidatesAssessmentsResultsRequestDtoResult:
@@ -294,12 +303,14 @@ export const AtsUpdateCandidatesAssessmentsResultsRequestDtoScore$outboundSchema
     AtsUpdateCandidatesAssessmentsResultsRequestDtoScore$Outbound,
     z.ZodTypeDef,
     AtsUpdateCandidatesAssessmentsResultsRequestDtoScore
-  > = z.object({
-    label: z.nullable(z.string()).optional(),
-    max: z.nullable(z.string()).optional(),
-    min: z.nullable(z.string()).optional(),
-    value: z.nullable(z.string()).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      label: z.nullable(z.string()).optional(),
+      max: z.nullable(z.string()).optional(),
+      min: z.nullable(z.string()).optional(),
+      value: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function atsUpdateCandidatesAssessmentsResultsRequestDtoScoreToJSON(
   atsUpdateCandidatesAssessmentsResultsRequestDtoScore:
@@ -340,36 +351,35 @@ export const AtsUpdateCandidatesAssessmentsResultsRequestDto$outboundSchema:
     AtsUpdateCandidatesAssessmentsResultsRequestDto$Outbound,
     z.ZodTypeDef,
     AtsUpdateCandidatesAssessmentsResultsRequestDto
-  > = z.object({
-    attachments: z.nullable(z.array(Attachment$outboundSchema)).optional(),
-    candidate: z.nullable(
-      z.lazy(() =>
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      attachments: z.nullable(z.array(Attachment$outboundSchema)).optional(),
+      candidate: z.nullable(z.lazy(() =>
         AtsUpdateCandidatesAssessmentsResultsRequestDtoCandidate$outboundSchema
-      ),
-    ).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    result: z.nullable(
-      z.lazy(() =>
+      )).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      result: z.nullable(z.lazy(() =>
         AtsUpdateCandidatesAssessmentsResultsRequestDtoResult$outboundSchema
-      ),
-    ).optional(),
-    resultUrl: z.nullable(z.string()).optional(),
-    score: z.nullable(
-      z.lazy(() =>
+      )).optional(),
+      resultUrl: z.nullable(z.string()).optional(),
+      score: z.nullable(z.lazy(() =>
         AtsUpdateCandidatesAssessmentsResultsRequestDtoScore$outboundSchema
-      ),
-    ).optional(),
-    startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-    submissionDate: z.nullable(z.date().transform(v => v.toISOString()))
-      .optional(),
-    summary: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      resultUrl: "result_url",
-      startDate: "start_date",
-      submissionDate: "submission_date",
-    });
-  });
+      )).optional(),
+      startDate: z.nullable(
+        z.date().transform(v => v.toISOString()),
+      ).optional(),
+      submissionDate: z.nullable(
+        z.date().transform(v => v.toISOString()),
+      ).optional(),
+      summary: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        resultUrl: "result_url",
+        startDate: "start_date",
+        submissionDate: "submission_date",
+      });
+    })
+  );
 
 export function atsUpdateCandidatesAssessmentsResultsRequestDtoToJSON(
   atsUpdateCandidatesAssessmentsResultsRequestDto:

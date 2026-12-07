@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -1531,7 +1531,7 @@ export const SchemasFile4$inboundSchema: z.ZodType<
   SchemasFile4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function schemasFile4FromJSON(
   jsonString: string,
@@ -1548,13 +1548,15 @@ export const SchemasFileSourceValue$inboundSchema: z.ZodType<
   SchemasFileSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => SchemasFile4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => SchemasFile4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function schemasFileSourceValueFromJSON(
   jsonString: string,
@@ -1571,22 +1573,24 @@ export const SchemasCategory$inboundSchema: z.ZodType<
   SchemasCategory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => SchemasFile4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => SchemasFile4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function schemasCategoryFromJSON(
   jsonString: string,
@@ -1603,7 +1607,7 @@ export const Schemas4$inboundSchema: z.ZodType<
   Schemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function schemas4FromJSON(
   jsonString: string,
@@ -1620,13 +1624,15 @@ export const SchemasSourceValue$inboundSchema: z.ZodType<
   SchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Schemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Schemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function schemasSourceValueFromJSON(
   jsonString: string,
@@ -1643,29 +1649,31 @@ export const SchemasValue$inboundSchema: z.ZodType<
   SchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(SchemasValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SchemasValue));
 
 /** @internal */
 export const FileFormat$inboundSchema: z.ZodType<
   FileFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Schemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(SchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Schemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(SchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function fileFormatFromJSON(
   jsonString: string,
@@ -1682,31 +1690,34 @@ export const FileSchemas$inboundSchema: z.ZodType<
   FileSchemas,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  category: z.nullable(z.lazy(() => SchemasCategory$inboundSchema)).optional(),
-  category_id: z.nullable(z.string()).optional(),
-  contents: z.nullable(z.array(Content$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  file_format: z.nullable(z.lazy(() => FileFormat$inboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_url: z.nullable(z.string()).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "category_id": "categoryId",
-    "created_at": "createdAt",
-    "file_format": "fileFormat",
-    "remote_id": "remoteId",
-    "remote_url": "remoteUrl",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(z.lazy(() => SchemasCategory$inboundSchema))
+      .optional(),
+    category_id: z.nullable(z.string()).optional(),
+    contents: z.nullable(z.array(Content$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    file_format: z.nullable(z.lazy(() => FileFormat$inboundSchema)).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_url: z.nullable(z.string()).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "category_id": "categoryId",
+      "created_at": "createdAt",
+      "file_format": "fileFormat",
+      "remote_id": "remoteId",
+      "remote_url": "remoteUrl",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function fileSchemasFromJSON(
   jsonString: string,
@@ -1723,10 +1734,12 @@ export const IamUserAvatar$inboundSchema: z.ZodType<
   IamUserAvatar,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.lazy(() => FileSchemas$inboundSchema),
-  z.array(FileT$inboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => FileSchemas$inboundSchema),
+    z.array(FileT$inboundSchema),
+  ])
+);
 
 export function iamUserAvatarFromJSON(
   jsonString: string,
@@ -1739,15 +1752,17 @@ export function iamUserAvatarFromJSON(
 }
 
 /** @internal */
-export const IamUser2$inboundSchema: z.ZodNativeEnum<typeof IamUser2> = z
-  .nativeEnum(IamUser2);
+export const IamUser2$inboundSchema: z.ZodNativeEnum<typeof IamUser2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(IamUser2));
 
 /** @internal */
 export const IamUserIsBotUser$inboundSchema: z.ZodType<
   IamUserIsBotUser,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), IamUser2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), IamUser2$inboundSchema])
+);
 
 export function iamUserIsBotUserFromJSON(
   jsonString: string,
@@ -1764,7 +1779,7 @@ export const IamUser4$inboundSchema: z.ZodType<
   IamUser4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function iamUser4FromJSON(
   jsonString: string,
@@ -1781,13 +1796,15 @@ export const IamUserSourceValue$inboundSchema: z.ZodType<
   IamUserSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => IamUser4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => IamUser4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function iamUserSourceValueFromJSON(
   jsonString: string,
@@ -1804,29 +1821,31 @@ export const IamUserValue$inboundSchema: z.ZodType<
   IamUserValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(IamUserValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(IamUserValue));
 
 /** @internal */
 export const IamUserStatus$inboundSchema: z.ZodType<
   IamUserStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => IamUser4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(IamUserValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => IamUser4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(IamUserValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function iamUserStatusFromJSON(
   jsonString: string,
@@ -1840,24 +1859,93 @@ export function iamUserStatusFromJSON(
 
 /** @internal */
 export const IamUser$inboundSchema: z.ZodType<IamUser, z.ZodTypeDef, unknown> =
-  z.object({
-    avatar: z.nullable(
-      z.union([
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      avatar: z.nullable(z.union([
         z.lazy(() => FileSchemas$inboundSchema),
         z.array(FileT$inboundSchema),
-      ]),
-    ).optional(),
+      ])).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v =>
+          new Date(v)
+        ),
+      ).optional(),
+      first_name: z.nullable(z.string()).optional(),
+      groups: z.nullable(z.array(z.lazy(() => IamGroup$inboundSchema)))
+        .optional(),
+      id: z.nullable(z.string()).optional(),
+      is_bot_user: z.nullable(z.union([z.boolean(), IamUser2$inboundSchema]))
+        .optional(),
+      last_active_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      last_login_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      last_name: z.nullable(z.string()).optional(),
+      multi_factor_enabled: z.nullable(z.array(IamMfaTypeEnum$inboundSchema))
+        .optional(),
+      name: z.nullable(z.string()).optional(),
+      permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
+      primary_email_address: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      roles: z.nullable(z.array(IamRole$inboundSchema)).optional(),
+      status: z.nullable(z.lazy(() => IamUserStatus$inboundSchema)).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      username: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "created_at": "createdAt",
+        "first_name": "firstName",
+        "is_bot_user": "isBotUser",
+        "last_active_at": "lastActiveAt",
+        "last_login_at": "lastLoginAt",
+        "last_name": "lastName",
+        "multi_factor_enabled": "multiFactorEnabled",
+        "primary_email_address": "primaryEmailAddress",
+        "remote_id": "remoteId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
+
+export function iamUserFromJSON(
+  jsonString: string,
+): SafeParseResult<IamUser, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => IamUser$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'IamUser' from JSON`,
+  );
+}
+
+/** @internal */
+export const IamUserInput$inboundSchema: z.ZodType<
+  IamUserInput,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: z.nullable(z.union([
+      z.lazy(() => FileSchemas$inboundSchema),
+      z.array(FileT$inboundSchema),
+    ])).optional(),
     created_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
     first_name: z.nullable(z.string()).optional(),
-    groups: z.nullable(z.array(z.lazy(() => IamGroup$inboundSchema)))
-      .optional(),
+    groups: z.nullable(z.array(IamGroup$inboundSchema)).optional(),
     id: z.nullable(z.string()).optional(),
     is_bot_user: z.nullable(z.union([z.boolean(), IamUser2$inboundSchema]))
       .optional(),
     last_active_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
     ).optional(),
     last_login_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
@@ -1890,73 +1978,8 @@ export const IamUser$inboundSchema: z.ZodType<IamUser, z.ZodTypeDef, unknown> =
       "unified_custom_fields": "unifiedCustomFields",
       "updated_at": "updatedAt",
     });
-  });
-
-export function iamUserFromJSON(
-  jsonString: string,
-): SafeParseResult<IamUser, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => IamUser$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'IamUser' from JSON`,
-  );
-}
-
-/** @internal */
-export const IamUserInput$inboundSchema: z.ZodType<
-  IamUserInput,
-  z.ZodTypeDef,
-  unknown
-> = z.object({
-  avatar: z.nullable(
-    z.union([
-      z.lazy(() => FileSchemas$inboundSchema),
-      z.array(FileT$inboundSchema),
-    ]),
-  ).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  groups: z.nullable(z.array(IamGroup$inboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-  is_bot_user: z.nullable(z.union([z.boolean(), IamUser2$inboundSchema]))
-    .optional(),
-  last_active_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  last_login_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  multi_factor_enabled: z.nullable(z.array(IamMfaTypeEnum$inboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-  permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
-  primary_email_address: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  roles: z.nullable(z.array(IamRole$inboundSchema)).optional(),
-  status: z.nullable(z.lazy(() => IamUserStatus$inboundSchema)).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  username: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "first_name": "firstName",
-    "is_bot_user": "isBotUser",
-    "last_active_at": "lastActiveAt",
-    "last_login_at": "lastLoginAt",
-    "last_name": "lastName",
-    "multi_factor_enabled": "multiFactorEnabled",
-    "primary_email_address": "primaryEmailAddress",
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+  })
+);
 
 export function iamUserInputFromJSON(
   jsonString: string,

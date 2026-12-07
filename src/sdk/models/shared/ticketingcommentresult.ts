@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { RawResponse, RawResponse$inboundSchema } from "./rawresponse.js";
@@ -66,14 +66,16 @@ export type TicketingCommentResult = {
 /** @internal */
 export const TicketingCommentResult2$inboundSchema: z.ZodNativeEnum<
   typeof TicketingCommentResult2
-> = z.nativeEnum(TicketingCommentResult2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TicketingCommentResult2));
 
 /** @internal */
 export const TicketingCommentResultInternal$inboundSchema: z.ZodType<
   TicketingCommentResultInternal,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), TicketingCommentResult2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), TicketingCommentResult2$inboundSchema])
+);
 
 export function ticketingCommentResultInternalFromJSON(
   jsonString: string,
@@ -90,30 +92,32 @@ export const TicketingCommentResultData$inboundSchema: z.ZodType<
   TicketingCommentResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  content: z.nullable(z.array(TicketingContent$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  internal: z.nullable(
-    z.union([z.boolean(), TicketingCommentResult2$inboundSchema]),
-  ).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  ticket_id: z.string(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  user_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "remote_id": "remoteId",
-    "ticket_id": "ticketId",
-    "updated_at": "updatedAt",
-    "user_id": "userId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    content: z.nullable(z.array(TicketingContent$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    internal: z.nullable(
+      z.union([z.boolean(), TicketingCommentResult2$inboundSchema]),
+    ).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    ticket_id: z.string(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    user_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "remote_id": "remoteId",
+      "ticket_id": "ticketId",
+      "updated_at": "updatedAt",
+      "user_id": "userId",
+    });
+  })
+);
 
 export function ticketingCommentResultDataFromJSON(
   jsonString: string,
@@ -130,11 +134,13 @@ export const TicketingCommentResult$inboundSchema: z.ZodType<
   TicketingCommentResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => TicketingCommentResultData$inboundSchema))
-    .optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => TicketingCommentResultData$inboundSchema))
+      .optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function ticketingCommentResultFromJSON(
   jsonString: string,

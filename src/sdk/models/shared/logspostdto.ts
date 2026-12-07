@@ -4,8 +4,14 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
+import {
+  LogQueryConditionDto,
+  LogQueryConditionDto$Outbound,
+  LogQueryConditionDto$outboundSchema,
+} from "./logqueryconditiondto.js";
 
 export enum LogsPostDtoHttpMethod {
   Get = "get",
@@ -99,6 +105,10 @@ export type LogsPostDtoFilters = {
    * Filter by child resources
    */
   childResource?: Array<string> | null | undefined;
+  /**
+   * Comparisons applied to list, count, stats and facets before pagination
+   */
+  conditions?: Array<LogQueryConditionDto> | null | undefined;
   /**
    * Filter by connector keys
    */
@@ -247,31 +257,35 @@ export type LogsPostDto = {
 /** @internal */
 export const LogsPostDtoHttpMethod$outboundSchema: z.ZodNativeEnum<
   typeof LogsPostDtoHttpMethod
-> = z.nativeEnum(LogsPostDtoHttpMethod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(LogsPostDtoHttpMethod));
 
 /** @internal */
 export const LogsPostDtoLogType$outboundSchema: z.ZodNativeEnum<
   typeof LogsPostDtoLogType
-> = z.nativeEnum(LogsPostDtoLogType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(LogsPostDtoLogType));
 
 /** @internal */
 export const LogsPostDtoOrderBy$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   LogsPostDtoOrderByOpen
-> = openEnums.outboundSchema(LogsPostDtoOrderBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LogsPostDtoOrderBy)
+);
 
 /** @internal */
 export const LogsPostDtoOrderDirection$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   LogsPostDtoOrderDirectionOpen
-> = openEnums.outboundSchema(LogsPostDtoOrderDirection);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LogsPostDtoOrderDirection)
+);
 
 /** @internal */
 export const LogsPostDtoRiskLevel$outboundSchema: z.ZodNativeEnum<
   typeof LogsPostDtoRiskLevel
-> = z.nativeEnum(LogsPostDtoRiskLevel);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(LogsPostDtoRiskLevel));
 
 /** @internal */
 export type LogsPostDtoFilters$Outbound = {
@@ -285,6 +299,7 @@ export type LogsPostDtoFilters$Outbound = {
   auth_type?: Array<string> | null | undefined;
   category?: Array<string> | null | undefined;
   child_resource?: Array<string> | null | undefined;
+  conditions?: Array<LogQueryConditionDto$Outbound> | null | undefined;
   connector_key?: Array<string> | null | undefined;
   connector_owner?: Array<string> | null | undefined;
   connector_profile_id?: Array<string> | null | undefined;
@@ -324,90 +339,94 @@ export const LogsPostDtoFilters$outboundSchema: z.ZodType<
   LogsPostDtoFilters$Outbound,
   z.ZodTypeDef,
   LogsPostDtoFilters
-> = z.object({
-  accountSecureId: z.nullable(z.array(z.string())).optional(),
-  action: z.nullable(z.array(z.string())).optional(),
-  actionId: z.nullable(z.array(z.string())).optional(),
-  actionRunId: z.nullable(z.array(z.string())).optional(),
-  actionType: z.nullable(z.array(z.string())).optional(),
-  agentId: z.nullable(z.array(z.string())).optional(),
-  authId: z.nullable(z.array(z.string())).optional(),
-  authType: z.nullable(z.array(z.string())).optional(),
-  category: z.nullable(z.array(z.string())).optional(),
-  childResource: z.nullable(z.array(z.string())).optional(),
-  connectorKey: z.nullable(z.array(z.string())).optional(),
-  connectorOwner: z.nullable(z.array(z.string())).optional(),
-  connectorProfileId: z.nullable(z.array(z.string())).optional(),
-  connectorVersion: z.nullable(z.array(z.string())).optional(),
-  endTime: z.nullable(z.string()).optional(),
-  httpMethod: z.nullable(z.array(LogsPostDtoHttpMethod$outboundSchema))
-    .optional(),
-  ipAddress: z.nullable(z.array(z.string())).optional(),
-  isBackground: z.nullable(z.boolean()).optional(),
-  logId: z.nullable(z.array(z.string())).optional(),
-  logType: z.nullable(z.array(LogsPostDtoLogType$outboundSchema)).optional(),
-  mode: z.nullable(z.array(z.string())).optional(),
-  orderBy: z.nullable(LogsPostDtoOrderBy$outboundSchema).optional(),
-  orderDirection: z.nullable(LogsPostDtoOrderDirection$outboundSchema)
-    .optional(),
-  originOwnerId: z.nullable(z.array(z.string())).optional(),
-  originOwnerName: z.nullable(z.array(z.string())).optional(),
-  provider: z.nullable(z.array(z.string())).optional(),
-  requestId: z.nullable(z.array(z.string())).optional(),
-  resource: z.nullable(z.array(z.string())).optional(),
-  riskLevel: z.nullable(z.array(LogsPostDtoRiskLevel$outboundSchema))
-    .optional(),
-  service: z.nullable(z.array(z.string())).optional(),
-  sessionId: z.nullable(z.array(z.string())).optional(),
-  sourceId: z.nullable(z.array(z.string())).optional(),
-  sourceType: z.nullable(z.array(z.string())).optional(),
-  sourceValue: z.nullable(z.array(z.string())).optional(),
-  startTime: z.nullable(z.string()).optional(),
-  statusCode: z.nullable(z.array(z.string())).optional(),
-  streamType: z.nullable(z.array(z.string())).optional(),
-  subResource: z.nullable(z.array(z.string())).optional(),
-  success: z.nullable(z.boolean()).optional(),
-  transportType: z.nullable(z.array(z.string())).optional(),
-  tuples: z.nullable(z.array(z.string())).optional(),
-  userAgent: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountSecureId: "account_secure_id",
-    actionId: "action_id",
-    actionRunId: "action_run_id",
-    actionType: "action_type",
-    agentId: "agent_id",
-    authId: "auth_id",
-    authType: "auth_type",
-    childResource: "child_resource",
-    connectorKey: "connector_key",
-    connectorOwner: "connector_owner",
-    connectorProfileId: "connector_profile_id",
-    connectorVersion: "connector_version",
-    endTime: "end_time",
-    httpMethod: "http_method",
-    ipAddress: "ip_address",
-    isBackground: "is_background",
-    logId: "log_id",
-    logType: "log_type",
-    orderBy: "order_by",
-    orderDirection: "order_direction",
-    originOwnerId: "origin_owner_id",
-    originOwnerName: "origin_owner_name",
-    requestId: "request_id",
-    riskLevel: "risk_level",
-    sessionId: "session_id",
-    sourceId: "source_id",
-    sourceType: "source_type",
-    sourceValue: "source_value",
-    startTime: "start_time",
-    statusCode: "status_code",
-    streamType: "stream_type",
-    subResource: "sub_resource",
-    transportType: "transport_type",
-    userAgent: "user_agent",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountSecureId: z.nullable(z.array(z.string())).optional(),
+    action: z.nullable(z.array(z.string())).optional(),
+    actionId: z.nullable(z.array(z.string())).optional(),
+    actionRunId: z.nullable(z.array(z.string())).optional(),
+    actionType: z.nullable(z.array(z.string())).optional(),
+    agentId: z.nullable(z.array(z.string())).optional(),
+    authId: z.nullable(z.array(z.string())).optional(),
+    authType: z.nullable(z.array(z.string())).optional(),
+    category: z.nullable(z.array(z.string())).optional(),
+    childResource: z.nullable(z.array(z.string())).optional(),
+    conditions: z.nullable(z.array(LogQueryConditionDto$outboundSchema))
+      .optional(),
+    connectorKey: z.nullable(z.array(z.string())).optional(),
+    connectorOwner: z.nullable(z.array(z.string())).optional(),
+    connectorProfileId: z.nullable(z.array(z.string())).optional(),
+    connectorVersion: z.nullable(z.array(z.string())).optional(),
+    endTime: z.nullable(z.string()).optional(),
+    httpMethod: z.nullable(z.array(LogsPostDtoHttpMethod$outboundSchema))
+      .optional(),
+    ipAddress: z.nullable(z.array(z.string())).optional(),
+    isBackground: z.nullable(z.boolean()).optional(),
+    logId: z.nullable(z.array(z.string())).optional(),
+    logType: z.nullable(z.array(LogsPostDtoLogType$outboundSchema)).optional(),
+    mode: z.nullable(z.array(z.string())).optional(),
+    orderBy: z.nullable(LogsPostDtoOrderBy$outboundSchema).optional(),
+    orderDirection: z.nullable(LogsPostDtoOrderDirection$outboundSchema)
+      .optional(),
+    originOwnerId: z.nullable(z.array(z.string())).optional(),
+    originOwnerName: z.nullable(z.array(z.string())).optional(),
+    provider: z.nullable(z.array(z.string())).optional(),
+    requestId: z.nullable(z.array(z.string())).optional(),
+    resource: z.nullable(z.array(z.string())).optional(),
+    riskLevel: z.nullable(z.array(LogsPostDtoRiskLevel$outboundSchema))
+      .optional(),
+    service: z.nullable(z.array(z.string())).optional(),
+    sessionId: z.nullable(z.array(z.string())).optional(),
+    sourceId: z.nullable(z.array(z.string())).optional(),
+    sourceType: z.nullable(z.array(z.string())).optional(),
+    sourceValue: z.nullable(z.array(z.string())).optional(),
+    startTime: z.nullable(z.string()).optional(),
+    statusCode: z.nullable(z.array(z.string())).optional(),
+    streamType: z.nullable(z.array(z.string())).optional(),
+    subResource: z.nullable(z.array(z.string())).optional(),
+    success: z.nullable(z.boolean()).optional(),
+    transportType: z.nullable(z.array(z.string())).optional(),
+    tuples: z.nullable(z.array(z.string())).optional(),
+    userAgent: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountSecureId: "account_secure_id",
+      actionId: "action_id",
+      actionRunId: "action_run_id",
+      actionType: "action_type",
+      agentId: "agent_id",
+      authId: "auth_id",
+      authType: "auth_type",
+      childResource: "child_resource",
+      connectorKey: "connector_key",
+      connectorOwner: "connector_owner",
+      connectorProfileId: "connector_profile_id",
+      connectorVersion: "connector_version",
+      endTime: "end_time",
+      httpMethod: "http_method",
+      ipAddress: "ip_address",
+      isBackground: "is_background",
+      logId: "log_id",
+      logType: "log_type",
+      orderBy: "order_by",
+      orderDirection: "order_direction",
+      originOwnerId: "origin_owner_id",
+      originOwnerName: "origin_owner_name",
+      requestId: "request_id",
+      riskLevel: "risk_level",
+      sessionId: "session_id",
+      sourceId: "source_id",
+      sourceType: "source_type",
+      sourceValue: "source_value",
+      startTime: "start_time",
+      statusCode: "status_code",
+      streamType: "stream_type",
+      subResource: "sub_resource",
+      transportType: "transport_type",
+      userAgent: "user_agent",
+    });
+  })
+);
 
 export function logsPostDtoFiltersToJSON(
   logsPostDtoFilters: LogsPostDtoFilters,
@@ -429,16 +448,18 @@ export const LogsPostDto$outboundSchema: z.ZodType<
   LogsPostDto$Outbound,
   z.ZodTypeDef,
   LogsPostDto
-> = z.object({
-  filters: z.nullable(z.lazy(() => LogsPostDtoFilters$outboundSchema))
-    .optional(),
-  page: z.nullable(z.number()).optional(),
-  pageSize: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filters: z.nullable(z.lazy(() => LogsPostDtoFilters$outboundSchema))
+      .optional(),
+    page: z.nullable(z.number()).optional(),
+    pageSize: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function logsPostDtoToJSON(logsPostDto: LogsPostDto): string {
   return JSON.stringify(LogsPostDto$outboundSchema.parse(logsPostDto));

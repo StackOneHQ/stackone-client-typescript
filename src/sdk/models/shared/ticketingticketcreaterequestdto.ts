@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -130,7 +131,7 @@ export const TicketingTicketCreateRequestDto4$outboundSchema: z.ZodType<
   TicketingTicketCreateRequestDto4$Outbound,
   z.ZodTypeDef,
   TicketingTicketCreateRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function ticketingTicketCreateRequestDto4ToJSON(
   ticketingTicketCreateRequestDto4: TicketingTicketCreateRequestDto4,
@@ -156,13 +157,15 @@ export const TicketingTicketCreateRequestDtoSourceValue$outboundSchema:
     TicketingTicketCreateRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     TicketingTicketCreateRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => TicketingTicketCreateRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => TicketingTicketCreateRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function ticketingTicketCreateRequestDtoSourceValueToJSON(
   ticketingTicketCreateRequestDtoSourceValue:
@@ -180,7 +183,9 @@ export const TicketingTicketCreateRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   TicketingTicketCreateRequestDtoValueOpen
-> = openEnums.outboundSchema(TicketingTicketCreateRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(TicketingTicketCreateRequestDtoValue)
+);
 
 /** @internal */
 export type TicketingTicketCreateRequestDtoPriority$Outbound = {
@@ -201,24 +206,26 @@ export const TicketingTicketCreateRequestDtoPriority$outboundSchema: z.ZodType<
   TicketingTicketCreateRequestDtoPriority$Outbound,
   z.ZodTypeDef,
   TicketingTicketCreateRequestDtoPriority
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TicketingTicketCreateRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TicketingTicketCreateRequestDtoValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TicketingTicketCreateRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TicketingTicketCreateRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function ticketingTicketCreateRequestDtoPriorityToJSON(
   ticketingTicketCreateRequestDtoPriority:
@@ -256,32 +263,34 @@ export const TicketingTicketCreateRequestDto$outboundSchema: z.ZodType<
   TicketingTicketCreateRequestDto$Outbound,
   z.ZodTypeDef,
   TicketingTicketCreateRequestDto
-> = z.object({
-  assignees: z.nullable(z.array(z.string())).optional(),
-  componentIds: z.nullable(z.string()).optional(),
-  content: z.nullable(z.array(TicketingContent$outboundSchema)).optional(),
-  creatorId: z.nullable(z.string()).optional(),
-  organizationId: z.nullable(z.string()).optional(),
-  parentId: z.nullable(z.string()).optional(),
-  priority: z.nullable(
-    z.lazy(() => TicketingTicketCreateRequestDtoPriority$outboundSchema),
-  ).optional(),
-  projectId: z.nullable(z.string()).optional(),
-  reporters: z.nullable(z.array(z.string())).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  title: z.nullable(z.string()).optional(),
-  type: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    componentIds: "component_ids",
-    creatorId: "creator_id",
-    organizationId: "organization_id",
-    parentId: "parent_id",
-    projectId: "project_id",
-    unifiedCustomFields: "unified_custom_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assignees: z.nullable(z.array(z.string())).optional(),
+    componentIds: z.nullable(z.string()).optional(),
+    content: z.nullable(z.array(TicketingContent$outboundSchema)).optional(),
+    creatorId: z.nullable(z.string()).optional(),
+    organizationId: z.nullable(z.string()).optional(),
+    parentId: z.nullable(z.string()).optional(),
+    priority: z.nullable(
+      z.lazy(() => TicketingTicketCreateRequestDtoPriority$outboundSchema),
+    ).optional(),
+    projectId: z.nullable(z.string()).optional(),
+    reporters: z.nullable(z.array(z.string())).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    title: z.nullable(z.string()).optional(),
+    type: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      componentIds: "component_ids",
+      creatorId: "creator_id",
+      organizationId: "organization_id",
+      parentId: "parent_id",
+      projectId: "project_id",
+      unifiedCustomFields: "unified_custom_fields",
+    });
+  })
+);
 
 export function ticketingTicketCreateRequestDtoToJSON(
   ticketingTicketCreateRequestDto: TicketingTicketCreateRequestDto,

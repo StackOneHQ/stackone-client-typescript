@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -58,18 +58,20 @@ export const StackoneRpcActionRequest$outboundSchema: z.ZodType<
   StackoneRpcActionRequest$Outbound,
   z.ZodTypeDef,
   StackoneRpcActionRequest
-> = z.object({
-  actionsRpcRequestDto: shared.ActionsRpcRequestDto$outboundSchema,
-  debug: z.nullable(z.boolean()).optional(),
-  xAccountId: z.string(),
-  xConnectorProfileId: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    actionsRpcRequestDto: "ActionsRpcRequestDto",
-    xAccountId: "x-account-id",
-    xConnectorProfileId: "x-connector-profile-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actionsRpcRequestDto: shared.ActionsRpcRequestDto$outboundSchema,
+    debug: z.nullable(z.boolean()).optional(),
+    xAccountId: z.string(),
+    xConnectorProfileId: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      actionsRpcRequestDto: "ActionsRpcRequestDto",
+      xAccountId: "x-account-id",
+      xConnectorProfileId: "x-connector-profile-id",
+    });
+  })
+);
 
 export function stackoneRpcActionRequestToJSON(
   stackoneRpcActionRequest: StackoneRpcActionRequest,
@@ -84,21 +86,23 @@ export const StackoneRpcActionResponse$inboundSchema: z.ZodType<
   StackoneRpcActionResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ActionsRpcResponse: shared.ActionsRpcResponse$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ActionsRpcResponse": "actionsRpcResponse",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ActionsRpcResponse: shared.ActionsRpcResponse$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ActionsRpcResponse": "actionsRpcResponse",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneRpcActionResponseFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -236,7 +237,7 @@ export const AtsCreateCandidatesAssessmentsRequestDto4$outboundSchema:
     AtsCreateCandidatesAssessmentsRequestDto4$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDto4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsCreateCandidatesAssessmentsRequestDto4ToJSON(
   atsCreateCandidatesAssessmentsRequestDto4:
@@ -263,13 +264,15 @@ export const AtsCreateCandidatesAssessmentsRequestDtoSourceValue$outboundSchema:
     AtsCreateCandidatesAssessmentsRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => AtsCreateCandidatesAssessmentsRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => AtsCreateCandidatesAssessmentsRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function atsCreateCandidatesAssessmentsRequestDtoSourceValueToJSON(
   atsCreateCandidatesAssessmentsRequestDtoSourceValue:
@@ -288,7 +291,9 @@ export const AtsCreateCandidatesAssessmentsRequestDtoValue$outboundSchema:
     string,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoValueOpen
-  > = openEnums.outboundSchema(AtsCreateCandidatesAssessmentsRequestDtoValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(AtsCreateCandidatesAssessmentsRequestDtoValue)
+  );
 
 /** @internal */
 export type AtsCreateCandidatesAssessmentsRequestDtoApplicationStatus$Outbound =
@@ -310,24 +315,28 @@ export const AtsCreateCandidatesAssessmentsRequestDtoApplicationStatus$outboundS
     AtsCreateCandidatesAssessmentsRequestDtoApplicationStatus$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoApplicationStatus
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => AtsCreateCandidatesAssessmentsRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      AtsCreateCandidatesAssessmentsRequestDtoValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            AtsCreateCandidatesAssessmentsRequestDto4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        AtsCreateCandidatesAssessmentsRequestDtoValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function atsCreateCandidatesAssessmentsRequestDtoApplicationStatusToJSON(
   atsCreateCandidatesAssessmentsRequestDtoApplicationStatus:
@@ -356,21 +365,21 @@ export const AtsCreateCandidatesAssessmentsRequestDtoApplication$outboundSchema:
     AtsCreateCandidatesAssessmentsRequestDtoApplication$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoApplication
-  > = z.object({
-    applicationStatus: z.nullable(
-      z.lazy(() =>
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      applicationStatus: z.nullable(z.lazy(() =>
         AtsCreateCandidatesAssessmentsRequestDtoApplicationStatus$outboundSchema
-      ),
-    ).optional(),
-    id: z.nullable(z.string()).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      applicationStatus: "application_status",
-      remoteId: "remote_id",
-    });
-  });
+      )).optional(),
+      id: z.nullable(z.string()).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        applicationStatus: "application_status",
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function atsCreateCandidatesAssessmentsRequestDtoApplicationToJSON(
   atsCreateCandidatesAssessmentsRequestDtoApplication:
@@ -400,22 +409,24 @@ export const AtsCreateCandidatesAssessmentsRequestDtoCandidate$outboundSchema:
     AtsCreateCandidatesAssessmentsRequestDtoCandidate$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoCandidate
-  > = z.object({
-    emails: z.nullable(z.array(CandidateEmail$outboundSchema)).optional(),
-    firstName: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    lastName: z.nullable(z.string()).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    profileUrl: z.nullable(z.string()).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      firstName: "first_name",
-      lastName: "last_name",
-      profileUrl: "profile_url",
-      remoteId: "remote_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      emails: z.nullable(z.array(CandidateEmail$outboundSchema)).optional(),
+      firstName: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      lastName: z.nullable(z.string()).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      profileUrl: z.nullable(z.string()).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        firstName: "first_name",
+        lastName: "last_name",
+        profileUrl: "profile_url",
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function atsCreateCandidatesAssessmentsRequestDtoCandidateToJSON(
   atsCreateCandidatesAssessmentsRequestDtoCandidate:
@@ -443,18 +454,21 @@ export const AtsCreateCandidatesAssessmentsRequestDtoJob$outboundSchema:
     AtsCreateCandidatesAssessmentsRequestDtoJob$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoJob
-  > = z.object({
-    hiringTeam: z.nullable(z.array(AtsJobHiringTeam$outboundSchema)).optional(),
-    id: z.nullable(z.string()).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-    title: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      hiringTeam: "hiring_team",
-      remoteId: "remote_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      hiringTeam: z.nullable(z.array(AtsJobHiringTeam$outboundSchema))
+        .optional(),
+      id: z.nullable(z.string()).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+      title: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        hiringTeam: "hiring_team",
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function atsCreateCandidatesAssessmentsRequestDtoJobToJSON(
   atsCreateCandidatesAssessmentsRequestDtoJob:
@@ -481,16 +495,18 @@ export const AtsCreateCandidatesAssessmentsRequestDtoPackage$outboundSchema:
     AtsCreateCandidatesAssessmentsRequestDtoPackage$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoPackage
-  > = z.object({
-    description: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      remoteId: "remote_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      description: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function atsCreateCandidatesAssessmentsRequestDtoPackageToJSON(
   atsCreateCandidatesAssessmentsRequestDtoPackage:
@@ -519,21 +535,23 @@ export const AtsCreateCandidatesAssessmentsRequestDtoRequester$outboundSchema:
     AtsCreateCandidatesAssessmentsRequestDtoRequester$Outbound,
     z.ZodTypeDef,
     AtsCreateCandidatesAssessmentsRequestDtoRequester
-  > = z.object({
-    email: z.nullable(z.string()).optional(),
-    firstName: z.nullable(z.string()).optional(),
-    lastName: z.nullable(z.string()).optional(),
-    remoteUserId: z.nullable(z.string()).optional(),
-    role: z.nullable(z.string()).optional(),
-    userId: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      firstName: "first_name",
-      lastName: "last_name",
-      remoteUserId: "remote_user_id",
-      userId: "user_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      email: z.nullable(z.string()).optional(),
+      firstName: z.nullable(z.string()).optional(),
+      lastName: z.nullable(z.string()).optional(),
+      remoteUserId: z.nullable(z.string()).optional(),
+      role: z.nullable(z.string()).optional(),
+      userId: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        firstName: "first_name",
+        lastName: "last_name",
+        remoteUserId: "remote_user_id",
+        userId: "user_id",
+      });
+    })
+  );
 
 export function atsCreateCandidatesAssessmentsRequestDtoRequesterToJSON(
   atsCreateCandidatesAssessmentsRequestDtoRequester:
@@ -575,38 +593,32 @@ export const AtsCreateCandidatesAssessmentsRequestDto$outboundSchema: z.ZodType<
   AtsCreateCandidatesAssessmentsRequestDto$Outbound,
   z.ZodTypeDef,
   AtsCreateCandidatesAssessmentsRequestDto
-> = z.object({
-  application: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application: z.nullable(z.lazy(() =>
       AtsCreateCandidatesAssessmentsRequestDtoApplication$outboundSchema
-    ),
-  ).optional(),
-  candidate: z.nullable(
-    z.lazy(() =>
+    )).optional(),
+    candidate: z.nullable(z.lazy(() =>
       AtsCreateCandidatesAssessmentsRequestDtoCandidate$outboundSchema
-    ),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  job: z.nullable(
-    z.lazy(() => AtsCreateCandidatesAssessmentsRequestDtoJob$outboundSchema),
-  ).optional(),
-  package: z.nullable(
-    z.lazy(() =>
+    )).optional(),
+    id: z.nullable(z.string()).optional(),
+    job: z.nullable(z.lazy(() =>
+      AtsCreateCandidatesAssessmentsRequestDtoJob$outboundSchema
+    )).optional(),
+    package: z.nullable(z.lazy(() =>
       AtsCreateCandidatesAssessmentsRequestDtoPackage$outboundSchema
-    ),
-  ).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  requester: z.nullable(
-    z.lazy(() =>
+    )).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    requester: z.nullable(z.lazy(() =>
       AtsCreateCandidatesAssessmentsRequestDtoRequester$outboundSchema
-    ),
-  ).optional(),
-  resultsUpdateUrl: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    resultsUpdateUrl: "results_update_url",
-  });
-});
+    )).optional(),
+    resultsUpdateUrl: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      resultsUpdateUrl: "results_update_url",
+    });
+  })
+);
 
 export function atsCreateCandidatesAssessmentsRequestDtoToJSON(
   atsCreateCandidatesAssessmentsRequestDto:

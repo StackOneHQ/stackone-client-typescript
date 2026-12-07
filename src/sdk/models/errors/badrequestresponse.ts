@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as shared from "../shared/index.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
@@ -90,7 +90,7 @@ export class BadRequestResponse extends StackOneError {
 
 /** @internal */
 export const Headers$inboundSchema: z.ZodType<Headers, z.ZodTypeDef, unknown> =
-  z.object({});
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function headersFromJSON(
   jsonString: string,
@@ -103,12 +103,14 @@ export function headersFromJSON(
 }
 
 /** @internal */
-export const Data$inboundSchema: z.ZodType<Data, z.ZodTypeDef, unknown> = z
-  .object({
-    headers: z.nullable(z.lazy(() => Headers$inboundSchema)).optional(),
-    message: z.nullable(z.string()).optional(),
-    statusCode: z.nullable(z.number()).optional(),
-  });
+export const Data$inboundSchema: z.ZodType<Data, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      headers: z.nullable(z.lazy(() => Headers$inboundSchema)).optional(),
+      message: z.nullable(z.string()).optional(),
+      statusCode: z.nullable(z.number()).optional(),
+    })
+  );
 
 export function dataFromJSON(
   jsonString: string,
@@ -125,25 +127,30 @@ export const BadRequestResponse$inboundSchema: z.ZodType<
   BadRequestResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => Data$inboundSchema)).optional(),
-  message: z.string(),
-  provider_errors: z.nullable(z.array(shared.ProviderError$inboundSchema))
-    .optional(),
-  statusCode: z.number(),
-  timestamp: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    const remapped = remap$(v, {
-      "provider_errors": "providerErrors",
-    });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => Data$inboundSchema)).optional(),
+    message: z.string(),
+    provider_errors: z.nullable(z.array(shared.ProviderError$inboundSchema))
+      .optional(),
+    statusCode: z.number(),
+    timestamp: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+      const remapped = remap$(data, {
+        "provider_errors": "providerErrors",
+      });
 
-    return new BadRequestResponse(remapped, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+      return new BadRequestResponse(remapped, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

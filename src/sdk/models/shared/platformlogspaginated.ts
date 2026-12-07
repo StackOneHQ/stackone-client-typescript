@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { PlatformLog, PlatformLog$inboundSchema } from "./platformlog.js";
@@ -33,16 +33,18 @@ export const PlatformLogsPaginated$inboundSchema: z.ZodType<
   PlatformLogsPaginated,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.array(PlatformLog$inboundSchema),
-  page: z.number(),
-  page_size: z.number(),
-  total: z.number(),
-}).transform((v) => {
-  return remap$(v, {
-    "page_size": "pageSize",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(PlatformLog$inboundSchema),
+    page: z.number(),
+    page_size: z.number(),
+    total: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "page_size": "pageSize",
+    });
+  })
+);
 
 export function platformLogsPaginatedFromJSON(
   jsonString: string,

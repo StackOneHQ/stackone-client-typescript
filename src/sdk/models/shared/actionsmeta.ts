@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -87,33 +87,36 @@ export const ActionsMeta$inboundSchema: z.ZodType<
   ActionsMeta,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_id: z.nullable(z.string()).optional(),
-  actions: z.nullable(z.array(ActionMetaItem$inboundSchema)).optional(),
-  authentication: z.nullable(z.array(AuthenticationMetaItem$inboundSchema))
-    .optional(),
-  categories: z.nullable(z.array(z.string())).optional(),
-  connector_profile_id: z.nullable(z.string()).optional(),
-  description: z.nullable(z.string()).optional(),
-  event_actions: z.nullable(z.array(EventMetaItem$inboundSchema)).optional(),
-  icon: z.nullable(z.string()).optional(),
-  integration_id: z.nullable(z.string()).optional(),
-  key: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  release_stage: z.nullable(z.string()).optional(),
-  scope_definitions: z.nullable(z.array(ScopeDefinitionMetaItem$inboundSchema))
-    .optional(),
-  version: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_id": "accountId",
-    "connector_profile_id": "connectorProfileId",
-    "event_actions": "eventActions",
-    "integration_id": "integrationId",
-    "release_stage": "releaseStage",
-    "scope_definitions": "scopeDefinitions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_id: z.nullable(z.string()).optional(),
+    actions: z.nullable(z.array(ActionMetaItem$inboundSchema)).optional(),
+    authentication: z.nullable(z.array(AuthenticationMetaItem$inboundSchema))
+      .optional(),
+    categories: z.nullable(z.array(z.string())).optional(),
+    connector_profile_id: z.nullable(z.string()).optional(),
+    description: z.nullable(z.string()).optional(),
+    event_actions: z.nullable(z.array(EventMetaItem$inboundSchema)).optional(),
+    icon: z.nullable(z.string()).optional(),
+    integration_id: z.nullable(z.string()).optional(),
+    key: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    release_stage: z.nullable(z.string()).optional(),
+    scope_definitions: z.nullable(
+      z.array(ScopeDefinitionMetaItem$inboundSchema),
+    ).optional(),
+    version: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_id": "accountId",
+      "connector_profile_id": "connectorProfileId",
+      "event_actions": "eventActions",
+      "integration_id": "integrationId",
+      "release_stage": "releaseStage",
+      "scope_definitions": "scopeDefinitions",
+    });
+  })
+);
 
 export function actionsMetaFromJSON(
   jsonString: string,

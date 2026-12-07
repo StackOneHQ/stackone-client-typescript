@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type ConnectSessionAuthenticate = {
   /**
@@ -21,9 +22,11 @@ export const ConnectSessionAuthenticate$outboundSchema: z.ZodType<
   ConnectSessionAuthenticate$Outbound,
   z.ZodTypeDef,
   ConnectSessionAuthenticate
-> = z.object({
-  token: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    token: z.string(),
+  })
+);
 
 export function connectSessionAuthenticateToJSON(
   connectSessionAuthenticate: ConnectSessionAuthenticate,
