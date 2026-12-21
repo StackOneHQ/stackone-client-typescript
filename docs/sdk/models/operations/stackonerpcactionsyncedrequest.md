@@ -31,6 +31,10 @@ let value: StackoneRpcActionSyncedRequest = {
       "email",
     ],
     syncId: "sch_01J8Z3Q4",
+    syncIds: [
+      "sch_01J8Z3Q4",
+      "sch_01J8Z3Q5",
+    ],
   },
   pageSize: 25,
   skip: 0,

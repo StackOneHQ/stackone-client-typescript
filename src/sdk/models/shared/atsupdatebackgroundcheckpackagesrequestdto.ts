@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   UpdatePackage,
   UpdatePackage$Outbound,
@@ -42,12 +43,14 @@ export const AtsUpdateBackgroundCheckPackagesRequestDto$outboundSchema:
     AtsUpdateBackgroundCheckPackagesRequestDto$Outbound,
     z.ZodTypeDef,
     AtsUpdateBackgroundCheckPackagesRequestDto
-  > = z.object({
-    description: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    tests: z.nullable(z.array(UpdatePackage$outboundSchema)).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      description: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      tests: z.nullable(z.array(UpdatePackage$outboundSchema)).optional(),
+    })
+  );
 
 export function atsUpdateBackgroundCheckPackagesRequestDtoToJSON(
   atsUpdateBackgroundCheckPackagesRequestDto:

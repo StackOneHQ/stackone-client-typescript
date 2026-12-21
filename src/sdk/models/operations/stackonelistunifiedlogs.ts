@@ -4,10 +4,18 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
+
+export type StackoneListUnifiedLogsRequest = {
+  unifiedLogsPostDto: shared.UnifiedLogsPostDto;
+  /**
+   * A comma-separated list of additional fields to expand. Supported values: `connector` (the connector display data — name, logo, categories — for each row), `effects` (what each action row's action does to the external system, such as `read` or `write`) and `acting_user` (the id, name and email of the user each call acted as, for the users the caller may see). Each is returned only when requested. `connector_key`, `connector_version` and `connector_owner` are always returned regardless.
+   */
+  expand?: string | null | undefined;
+};
 
 export type StackoneListUnifiedLogsResponse = {
   /**
@@ -30,25 +38,59 @@ export type StackoneListUnifiedLogsResponse = {
 };
 
 /** @internal */
+export type StackoneListUnifiedLogsRequest$Outbound = {
+  UnifiedLogsPostDto: shared.UnifiedLogsPostDto$Outbound;
+  expand?: string | null | undefined;
+};
+
+/** @internal */
+export const StackoneListUnifiedLogsRequest$outboundSchema: z.ZodType<
+  StackoneListUnifiedLogsRequest$Outbound,
+  z.ZodTypeDef,
+  StackoneListUnifiedLogsRequest
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    unifiedLogsPostDto: shared.UnifiedLogsPostDto$outboundSchema,
+    expand: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      unifiedLogsPostDto: "UnifiedLogsPostDto",
+    });
+  })
+);
+
+export function stackoneListUnifiedLogsRequestToJSON(
+  stackoneListUnifiedLogsRequest: StackoneListUnifiedLogsRequest,
+): string {
+  return JSON.stringify(
+    StackoneListUnifiedLogsRequest$outboundSchema.parse(
+      stackoneListUnifiedLogsRequest,
+    ),
+  );
+}
+
+/** @internal */
 export const StackoneListUnifiedLogsResponse$inboundSchema: z.ZodType<
   StackoneListUnifiedLogsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  UnifiedLogsPaginated: shared.UnifiedLogsPaginated$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "UnifiedLogsPaginated": "unifiedLogsPaginated",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    UnifiedLogsPaginated: shared.UnifiedLogsPaginated$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "UnifiedLogsPaginated": "unifiedLogsPaginated",
+    });
+  })
+);
 
 export function stackoneListUnifiedLogsResponseFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -109,7 +110,7 @@ export const AtsUpdateApplicationRequestDto4$outboundSchema: z.ZodType<
   AtsUpdateApplicationRequestDto4$Outbound,
   z.ZodTypeDef,
   AtsUpdateApplicationRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsUpdateApplicationRequestDto4ToJSON(
   atsUpdateApplicationRequestDto4: AtsUpdateApplicationRequestDto4,
@@ -135,13 +136,15 @@ export const AtsUpdateApplicationRequestDtoSourceValue$outboundSchema:
     AtsUpdateApplicationRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     AtsUpdateApplicationRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => AtsUpdateApplicationRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => AtsUpdateApplicationRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function atsUpdateApplicationRequestDtoSourceValueToJSON(
   atsUpdateApplicationRequestDtoSourceValue:
@@ -159,7 +162,9 @@ export const AtsUpdateApplicationRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AtsUpdateApplicationRequestDtoValueOpen
-> = openEnums.outboundSchema(AtsUpdateApplicationRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AtsUpdateApplicationRequestDtoValue)
+);
 
 /** @internal */
 export type AtsUpdateApplicationRequestDtoApplicationStatus$Outbound = {
@@ -180,23 +185,25 @@ export const AtsUpdateApplicationRequestDtoApplicationStatus$outboundSchema:
     AtsUpdateApplicationRequestDtoApplicationStatus$Outbound,
     z.ZodTypeDef,
     AtsUpdateApplicationRequestDtoApplicationStatus
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => AtsUpdateApplicationRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(AtsUpdateApplicationRequestDtoValue$outboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => AtsUpdateApplicationRequestDto4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(AtsUpdateApplicationRequestDtoValue$outboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function atsUpdateApplicationRequestDtoApplicationStatusToJSON(
   atsUpdateApplicationRequestDtoApplicationStatus:
@@ -220,10 +227,12 @@ export const AtsUpdateApplicationRequestDtoSource$outboundSchema: z.ZodType<
   AtsUpdateApplicationRequestDtoSource$Outbound,
   z.ZodTypeDef,
   AtsUpdateApplicationRequestDtoSource
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+  })
+);
 
 export function atsUpdateApplicationRequestDtoSourceToJSON(
   atsUpdateApplicationRequestDtoSource: AtsUpdateApplicationRequestDtoSource,
@@ -251,23 +260,23 @@ export const AtsUpdateApplicationRequestDto$outboundSchema: z.ZodType<
   AtsUpdateApplicationRequestDto$Outbound,
   z.ZodTypeDef,
   AtsUpdateApplicationRequestDto
-> = z.object({
-  applicationStatus: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    applicationStatus: z.nullable(z.lazy(() =>
       AtsUpdateApplicationRequestDtoApplicationStatus$outboundSchema
-    ),
-  ).optional(),
-  customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  source: z.nullable(
-    z.lazy(() => AtsUpdateApplicationRequestDtoSource$outboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    applicationStatus: "application_status",
-    customFields: "custom_fields",
-  });
-});
+    )).optional(),
+    customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    source: z.nullable(z.lazy(() =>
+      AtsUpdateApplicationRequestDtoSource$outboundSchema
+    )).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      applicationStatus: "application_status",
+      customFields: "custom_fields",
+    });
+  })
+);
 
 export function atsUpdateApplicationRequestDtoToJSON(
   atsUpdateApplicationRequestDto: AtsUpdateApplicationRequestDto,

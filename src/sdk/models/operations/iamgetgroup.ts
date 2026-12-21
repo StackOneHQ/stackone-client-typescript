@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -73,20 +73,22 @@ export const IamGetGroupRequest$outboundSchema: z.ZodType<
   IamGetGroupRequest$Outbound,
   z.ZodTypeDef,
   IamGetGroupRequest
-> = z.object({
-  prefer: z.string().optional(),
-  expand: z.nullable(z.string()).optional(),
-  fields: z.nullable(z.string()).optional(),
-  id: z.string(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    expand: z.nullable(z.string()).optional(),
+    fields: z.nullable(z.string()).optional(),
+    id: z.string(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function iamGetGroupRequestToJSON(
   iamGetGroupRequest: IamGetGroupRequest,
@@ -101,21 +103,23 @@ export const IamGetGroupResponse$inboundSchema: z.ZodType<
   IamGetGroupResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  IamGroupResult: shared.IamGroupResult$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "IamGroupResult": "iamGroupResult",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    IamGroupResult: shared.IamGroupResult$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "IamGroupResult": "iamGroupResult",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function iamGetGroupResponseFromJSON(
   jsonString: string,

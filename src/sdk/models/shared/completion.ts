@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -239,7 +239,7 @@ export const Completion4$inboundSchema: z.ZodType<
   Completion4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function completion4FromJSON(
   jsonString: string,
@@ -256,13 +256,15 @@ export const CompletionSourceValue$inboundSchema: z.ZodType<
   CompletionSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Completion4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Completion4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function completionSourceValueFromJSON(
   jsonString: string,
@@ -279,29 +281,31 @@ export const CompletionValue$inboundSchema: z.ZodType<
   CompletionValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CompletionValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(CompletionValue));
 
 /** @internal */
 export const CompletionLearningObjectType$inboundSchema: z.ZodType<
   CompletionLearningObjectType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Completion4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CompletionValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Completion4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CompletionValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function completionLearningObjectTypeFromJSON(
   jsonString: string,
@@ -318,7 +322,7 @@ export const CompletionSchemas4$inboundSchema: z.ZodType<
   CompletionSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function completionSchemas4FromJSON(
   jsonString: string,
@@ -335,13 +339,15 @@ export const CompletionSchemasSourceValue$inboundSchema: z.ZodType<
   CompletionSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CompletionSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CompletionSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function completionSchemasSourceValueFromJSON(
   jsonString: string,
@@ -358,29 +364,33 @@ export const CompletionSchemasValue$inboundSchema: z.ZodType<
   CompletionSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CompletionSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CompletionSchemasValue)
+);
 
 /** @internal */
 export const CompletionSchemasResult$inboundSchema: z.ZodType<
   CompletionSchemasResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CompletionSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CompletionSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CompletionSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CompletionSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function completionSchemasResultFromJSON(
   jsonString: string,
@@ -397,14 +407,16 @@ export const CompletionScore$inboundSchema: z.ZodType<
   CompletionScore,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  percentage: z.nullable(z.number()).optional(),
-  raw_value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "raw_value": "rawValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    percentage: z.nullable(z.number()).optional(),
+    raw_value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "raw_value": "rawValue",
+    });
+  })
+);
 
 export function completionScoreFromJSON(
   jsonString: string,
@@ -421,65 +433,67 @@ export const Completion$inboundSchema: z.ZodType<
   Completion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  certificate_url: z.nullable(z.string()).optional(),
-  completed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  content_external_reference: z.nullable(z.string()).optional(),
-  content_id: z.nullable(z.string()).optional(),
-  course_id: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  external_id: z.nullable(z.string()).optional(),
-  external_reference: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  learning_object_external_reference: z.nullable(z.string()).optional(),
-  learning_object_id: z.nullable(z.string()).optional(),
-  learning_object_type: z.nullable(
-    z.lazy(() => CompletionLearningObjectType$inboundSchema),
-  ).optional(),
-  remote_content_id: z.nullable(z.string()).optional(),
-  remote_course_id: z.nullable(z.string()).optional(),
-  remote_external_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_learning_object_id: z.nullable(z.string()).optional(),
-  remote_user_id: z.nullable(z.string()).optional(),
-  result: z.nullable(z.lazy(() => CompletionSchemasResult$inboundSchema))
-    .optional(),
-  score: z.nullable(z.lazy(() => CompletionScore$inboundSchema)).optional(),
-  time_spent: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  user_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "certificate_url": "certificateUrl",
-    "completed_at": "completedAt",
-    "content_external_reference": "contentExternalReference",
-    "content_id": "contentId",
-    "course_id": "courseId",
-    "created_at": "createdAt",
-    "external_id": "externalId",
-    "external_reference": "externalReference",
-    "learning_object_external_reference": "learningObjectExternalReference",
-    "learning_object_id": "learningObjectId",
-    "learning_object_type": "learningObjectType",
-    "remote_content_id": "remoteContentId",
-    "remote_course_id": "remoteCourseId",
-    "remote_external_id": "remoteExternalId",
-    "remote_id": "remoteId",
-    "remote_learning_object_id": "remoteLearningObjectId",
-    "remote_user_id": "remoteUserId",
-    "time_spent": "timeSpent",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-    "user_id": "userId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    certificate_url: z.nullable(z.string()).optional(),
+    completed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    content_external_reference: z.nullable(z.string()).optional(),
+    content_id: z.nullable(z.string()).optional(),
+    course_id: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    external_id: z.nullable(z.string()).optional(),
+    external_reference: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    learning_object_external_reference: z.nullable(z.string()).optional(),
+    learning_object_id: z.nullable(z.string()).optional(),
+    learning_object_type: z.nullable(
+      z.lazy(() => CompletionLearningObjectType$inboundSchema),
+    ).optional(),
+    remote_content_id: z.nullable(z.string()).optional(),
+    remote_course_id: z.nullable(z.string()).optional(),
+    remote_external_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_learning_object_id: z.nullable(z.string()).optional(),
+    remote_user_id: z.nullable(z.string()).optional(),
+    result: z.nullable(z.lazy(() => CompletionSchemasResult$inboundSchema))
+      .optional(),
+    score: z.nullable(z.lazy(() => CompletionScore$inboundSchema)).optional(),
+    time_spent: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    user_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "certificate_url": "certificateUrl",
+      "completed_at": "completedAt",
+      "content_external_reference": "contentExternalReference",
+      "content_id": "contentId",
+      "course_id": "courseId",
+      "created_at": "createdAt",
+      "external_id": "externalId",
+      "external_reference": "externalReference",
+      "learning_object_external_reference": "learningObjectExternalReference",
+      "learning_object_id": "learningObjectId",
+      "learning_object_type": "learningObjectType",
+      "remote_content_id": "remoteContentId",
+      "remote_course_id": "remoteCourseId",
+      "remote_external_id": "remoteExternalId",
+      "remote_id": "remoteId",
+      "remote_learning_object_id": "remoteLearningObjectId",
+      "remote_user_id": "remoteUserId",
+      "time_spent": "timeSpent",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+      "user_id": "userId",
+    });
+  })
+);
 
 export function completionFromJSON(
   jsonString: string,

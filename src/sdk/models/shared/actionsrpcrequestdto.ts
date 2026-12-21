@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 /**
  * Per-request defender configuration. Takes precedence over defender_enabled and project settings.
@@ -30,7 +31,7 @@ export type DefenderConfig = {
 /**
  * Query parameters for the action
  */
-export type ActionsRpcRequestDtoQuery = {
+export type Query = {
   /**
    * Enable debug mode for the action execution
    */
@@ -68,7 +69,7 @@ export type ActionsRpcRequestDto = {
   /**
    * Query parameters for the action
    */
-  query?: ActionsRpcRequestDtoQuery | null | undefined;
+  query?: Query | null | undefined;
 };
 
 /** @internal */
@@ -84,52 +85,52 @@ export const DefenderConfig$outboundSchema: z.ZodType<
   DefenderConfig$Outbound,
   z.ZodTypeDef,
   DefenderConfig
-> = z.object({
-  blockHighRisk: z.nullable(z.boolean()).optional(),
-  enabled: z.nullable(z.boolean()).optional(),
-  useTier1Classification: z.nullable(z.boolean()).optional(),
-  useTier2Classification: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    blockHighRisk: "block_high_risk",
-    useTier1Classification: "use_tier1_classification",
-    useTier2Classification: "use_tier2_classification",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    blockHighRisk: z.nullable(z.boolean()).optional(),
+    enabled: z.nullable(z.boolean()).optional(),
+    useTier1Classification: z.nullable(z.boolean()).optional(),
+    useTier2Classification: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      blockHighRisk: "block_high_risk",
+      useTier1Classification: "use_tier1_classification",
+      useTier2Classification: "use_tier2_classification",
+    });
+  })
+);
 
 export function defenderConfigToJSON(defenderConfig: DefenderConfig): string {
   return JSON.stringify(DefenderConfig$outboundSchema.parse(defenderConfig));
 }
 
 /** @internal */
-export type ActionsRpcRequestDtoQuery$Outbound = {
+export type Query$Outbound = {
   debug?: boolean | null | undefined;
   [additionalProperties: string]: unknown;
 };
 
 /** @internal */
-export const ActionsRpcRequestDtoQuery$outboundSchema: z.ZodType<
-  ActionsRpcRequestDtoQuery$Outbound,
+export const Query$outboundSchema: z.ZodType<
+  Query$Outbound,
   z.ZodTypeDef,
-  ActionsRpcRequestDtoQuery
-> = z.object({
-  additionalProperties: z.record(z.any()).optional(),
-  debug: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return {
-    ...v.additionalProperties,
-    ...remap$(v, {
-      additionalProperties: null,
-    }),
-  };
-});
+  Query
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    additionalProperties: z.record(z.any()).optional(),
+    debug: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return {
+      ...v.additionalProperties,
+      ...remap$(v, {
+        additionalProperties: null,
+      }),
+    };
+  })
+);
 
-export function actionsRpcRequestDtoQueryToJSON(
-  actionsRpcRequestDtoQuery: ActionsRpcRequestDtoQuery,
-): string {
-  return JSON.stringify(
-    ActionsRpcRequestDtoQuery$outboundSchema.parse(actionsRpcRequestDtoQuery),
-  );
+export function queryToJSON(query: Query): string {
+  return JSON.stringify(Query$outboundSchema.parse(query));
 }
 
 /** @internal */
@@ -140,7 +141,7 @@ export type ActionsRpcRequestDto$Outbound = {
   defender_enabled?: boolean | null | undefined;
   headers?: { [k: string]: any } | null | undefined;
   path?: { [k: string]: any } | null | undefined;
-  query?: ActionsRpcRequestDtoQuery$Outbound | null | undefined;
+  query?: Query$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -148,22 +149,23 @@ export const ActionsRpcRequestDto$outboundSchema: z.ZodType<
   ActionsRpcRequestDto$Outbound,
   z.ZodTypeDef,
   ActionsRpcRequestDto
-> = z.object({
-  action: z.string(),
-  body: z.nullable(z.record(z.any())).optional(),
-  defenderConfig: z.nullable(z.lazy(() => DefenderConfig$outboundSchema))
-    .optional(),
-  defenderEnabled: z.nullable(z.boolean()).optional(),
-  headers: z.nullable(z.record(z.any())).optional(),
-  path: z.nullable(z.record(z.any())).optional(),
-  query: z.nullable(z.lazy(() => ActionsRpcRequestDtoQuery$outboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    defenderConfig: "defender_config",
-    defenderEnabled: "defender_enabled",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: z.string(),
+    body: z.nullable(z.record(z.any())).optional(),
+    defenderConfig: z.nullable(z.lazy(() => DefenderConfig$outboundSchema))
+      .optional(),
+    defenderEnabled: z.nullable(z.boolean()).optional(),
+    headers: z.nullable(z.record(z.any())).optional(),
+    path: z.nullable(z.record(z.any())).optional(),
+    query: z.nullable(z.lazy(() => Query$outboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      defenderConfig: "defender_config",
+      defenderEnabled: "defender_enabled",
+    });
+  })
+);
 
 export function actionsRpcRequestDtoToJSON(
   actionsRpcRequestDto: ActionsRpcRequestDto,

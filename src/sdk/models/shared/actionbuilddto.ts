@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type ActionBuildDto = {
   /**
@@ -27,15 +28,17 @@ export const ActionBuildDto$outboundSchema: z.ZodType<
   ActionBuildDto$Outbound,
   z.ZodTypeDef,
   ActionBuildDto
-> = z.object({
-  connectorKey: z.string().optional(),
-  forceRefresh: z.boolean().default(false),
-}).transform((v) => {
-  return remap$(v, {
-    connectorKey: "connector_key",
-    forceRefresh: "force_refresh",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connectorKey: z.string().optional(),
+    forceRefresh: z.boolean().default(false),
+  }).transform((v) => {
+    return remap$(v, {
+      connectorKey: "connector_key",
+      forceRefresh: "force_refresh",
+    });
+  })
+);
 
 export function actionBuildDtoToJSON(actionBuildDto: ActionBuildDto): string {
   return JSON.stringify(ActionBuildDto$outboundSchema.parse(actionBuildDto));

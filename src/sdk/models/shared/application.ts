@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -328,26 +328,28 @@ export const ApplicationApplicationStage$inboundSchema: z.ZodType<
   ApplicationApplicationStage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  order: z.nullable(z.number()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    order: z.nullable(z.number()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "remote_id": "remoteId",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function applicationApplicationStageFromJSON(
   jsonString: string,
@@ -364,7 +366,7 @@ export const Application4$inboundSchema: z.ZodType<
   Application4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function application4FromJSON(
   jsonString: string,
@@ -381,13 +383,15 @@ export const ApplicationSourceValue$inboundSchema: z.ZodType<
   ApplicationSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Application4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Application4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function applicationSourceValueFromJSON(
   jsonString: string,
@@ -404,29 +408,33 @@ export const ApplicationValue$inboundSchema: z.ZodType<
   ApplicationValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ApplicationValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ApplicationValue)
+);
 
 /** @internal */
 export const ApplicationStatus$inboundSchema: z.ZodType<
   ApplicationStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Application4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ApplicationValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Application4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ApplicationValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function applicationStatusFromJSON(
   jsonString: string,
@@ -443,24 +451,26 @@ export const ApplicationCandidate$inboundSchema: z.ZodType<
   ApplicationCandidate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company: z.nullable(z.string()).optional(),
-  email: z.nullable(z.string()).optional(),
-  emails: z.nullable(z.array(CandidateEmail$inboundSchema)).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  phone_numbers: z.nullable(z.array(PhoneNumber$inboundSchema)).optional(),
-  social_links: z.nullable(z.array(SocialLink$inboundSchema)).optional(),
-  title: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "phone_numbers": "phoneNumbers",
-    "social_links": "socialLinks",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company: z.nullable(z.string()).optional(),
+    email: z.nullable(z.string()).optional(),
+    emails: z.nullable(z.array(CandidateEmail$inboundSchema)).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    phone_numbers: z.nullable(z.array(PhoneNumber$inboundSchema)).optional(),
+    social_links: z.nullable(z.array(SocialLink$inboundSchema)).optional(),
+    title: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "phone_numbers": "phoneNumbers",
+      "social_links": "socialLinks",
+    });
+  })
+);
 
 export function applicationCandidateFromJSON(
   jsonString: string,
@@ -477,26 +487,28 @@ export const ApplicationInterviewStage$inboundSchema: z.ZodType<
   ApplicationInterviewStage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  order: z.nullable(z.number()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    order: z.nullable(z.number()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "remote_id": "remoteId",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function applicationInterviewStageFromJSON(
   jsonString: string,
@@ -509,16 +521,18 @@ export function applicationInterviewStageFromJSON(
 }
 
 /** @internal */
-export const Source$inboundSchema: z.ZodType<Source, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "remote_id": "remoteId",
-    });
-  });
+export const Source$inboundSchema: z.ZodType<Source, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "remote_id": "remoteId",
+      });
+    })
+  );
 
 export function sourceFromJSON(
   jsonString: string,
@@ -535,81 +549,85 @@ export const Application$inboundSchema: z.ZodType<
   Application,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  application_stage: z.nullable(
-    z.lazy(() => ApplicationApplicationStage$inboundSchema),
-  ).optional(),
-  application_stage_id: z.nullable(z.string()).optional(),
-  application_status: z.nullable(z.lazy(() => ApplicationStatus$inboundSchema))
-    .optional(),
-  attachments: z.nullable(z.array(ApplicationAttachment$inboundSchema))
-    .optional(),
-  candidate: z.nullable(z.lazy(() => ApplicationCandidate$inboundSchema))
-    .optional(),
-  candidate_id: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
-  documents: z.nullable(z.array(AtsDocumentApiModel$inboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-  interview_stage: z.nullable(
-    z.lazy(() => ApplicationInterviewStage$inboundSchema),
-  ).optional(),
-  interview_stage_id: z.nullable(z.string()).optional(),
-  job_id: z.nullable(z.string()).optional(),
-  location_id: z.nullable(z.string()).optional(),
-  location_ids: z.nullable(z.array(z.string())).optional(),
-  questionnaires: z.nullable(z.array(Questionnaire$inboundSchema)).optional(),
-  rejected_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  rejected_reason_ids: z.nullable(z.array(z.string())).optional(),
-  rejected_reasons: z.nullable(z.array(RejectedReason$inboundSchema))
-    .optional(),
-  remote_application_stage_id: z.nullable(z.string()).optional(),
-  remote_candidate_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_interview_stage_id: z.nullable(z.string()).optional(),
-  remote_job_id: z.nullable(z.string()).optional(),
-  remote_location_id: z.nullable(z.string()).optional(),
-  remote_location_ids: z.nullable(z.array(z.string())).optional(),
-  remote_rejected_reason_ids: z.nullable(z.array(z.string())).optional(),
-  result_links: z.nullable(z.array(ResultLink$inboundSchema)).optional(),
-  source: z.nullable(z.lazy(() => Source$inboundSchema)).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "application_stage": "applicationStage",
-    "application_stage_id": "applicationStageId",
-    "application_status": "applicationStatus",
-    "candidate_id": "candidateId",
-    "created_at": "createdAt",
-    "custom_fields": "customFields",
-    "interview_stage": "interviewStage",
-    "interview_stage_id": "interviewStageId",
-    "job_id": "jobId",
-    "location_id": "locationId",
-    "location_ids": "locationIds",
-    "rejected_at": "rejectedAt",
-    "rejected_reason_ids": "rejectedReasonIds",
-    "rejected_reasons": "rejectedReasons",
-    "remote_application_stage_id": "remoteApplicationStageId",
-    "remote_candidate_id": "remoteCandidateId",
-    "remote_id": "remoteId",
-    "remote_interview_stage_id": "remoteInterviewStageId",
-    "remote_job_id": "remoteJobId",
-    "remote_location_id": "remoteLocationId",
-    "remote_location_ids": "remoteLocationIds",
-    "remote_rejected_reason_ids": "remoteRejectedReasonIds",
-    "result_links": "resultLinks",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application_stage: z.nullable(
+      z.lazy(() => ApplicationApplicationStage$inboundSchema),
+    ).optional(),
+    application_stage_id: z.nullable(z.string()).optional(),
+    application_status: z.nullable(
+      z.lazy(() => ApplicationStatus$inboundSchema),
+    ).optional(),
+    attachments: z.nullable(z.array(ApplicationAttachment$inboundSchema))
+      .optional(),
+    candidate: z.nullable(z.lazy(() => ApplicationCandidate$inboundSchema))
+      .optional(),
+    candidate_id: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
+    documents: z.nullable(z.array(AtsDocumentApiModel$inboundSchema))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    interview_stage: z.nullable(
+      z.lazy(() => ApplicationInterviewStage$inboundSchema),
+    ).optional(),
+    interview_stage_id: z.nullable(z.string()).optional(),
+    job_id: z.nullable(z.string()).optional(),
+    location_id: z.nullable(z.string()).optional(),
+    location_ids: z.nullable(z.array(z.string())).optional(),
+    questionnaires: z.nullable(z.array(Questionnaire$inboundSchema)).optional(),
+    rejected_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    rejected_reason_ids: z.nullable(z.array(z.string())).optional(),
+    rejected_reasons: z.nullable(z.array(RejectedReason$inboundSchema))
+      .optional(),
+    remote_application_stage_id: z.nullable(z.string()).optional(),
+    remote_candidate_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_interview_stage_id: z.nullable(z.string()).optional(),
+    remote_job_id: z.nullable(z.string()).optional(),
+    remote_location_id: z.nullable(z.string()).optional(),
+    remote_location_ids: z.nullable(z.array(z.string())).optional(),
+    remote_rejected_reason_ids: z.nullable(z.array(z.string())).optional(),
+    result_links: z.nullable(z.array(ResultLink$inboundSchema)).optional(),
+    source: z.nullable(z.lazy(() => Source$inboundSchema)).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "application_stage": "applicationStage",
+      "application_stage_id": "applicationStageId",
+      "application_status": "applicationStatus",
+      "candidate_id": "candidateId",
+      "created_at": "createdAt",
+      "custom_fields": "customFields",
+      "interview_stage": "interviewStage",
+      "interview_stage_id": "interviewStageId",
+      "job_id": "jobId",
+      "location_id": "locationId",
+      "location_ids": "locationIds",
+      "rejected_at": "rejectedAt",
+      "rejected_reason_ids": "rejectedReasonIds",
+      "rejected_reasons": "rejectedReasons",
+      "remote_application_stage_id": "remoteApplicationStageId",
+      "remote_candidate_id": "remoteCandidateId",
+      "remote_id": "remoteId",
+      "remote_interview_stage_id": "remoteInterviewStageId",
+      "remote_job_id": "remoteJobId",
+      "remote_location_id": "remoteLocationId",
+      "remote_location_ids": "remoteLocationIds",
+      "remote_rejected_reason_ids": "remoteRejectedReasonIds",
+      "result_links": "resultLinks",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function applicationFromJSON(
   jsonString: string,

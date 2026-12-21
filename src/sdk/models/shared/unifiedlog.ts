@@ -4,11 +4,29 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+
+/**
+ * The user the call acted as, or the signed-in user for a dashboard call that acted as no one, when the caller may see them in the project. Only present with `expand=acting_user`, and then `null` when the user is not named, for example after they left the organization, or for a call made with a project API key.
+ */
+export type UnifiedLogActingUser = {
+  /**
+   * The user's email; `null` when auth has none.
+   */
+  email: string | null;
+  /**
+   * The user id, as `acting_user_id` carries it.
+   */
+  id: string;
+  /**
+   * The user's name; `null` when auth has none.
+   */
+  name: string | null;
+};
 
 /**
  * The connector display data — name, logo and categories. Only present when requested via `?expand=connector`; `connector_key`, `connector_version` and `connector_owner` are always returned regardless.
@@ -31,7 +49,7 @@ export type UnifiedLogConnector = {
    */
   name: string | null;
   /**
-   * The connector owner. Defaults to the global `stackone` owner.
+   * The connector owner. When the log has none, the owner of the connector it resolved to, else the global `stackone` owner.
    */
   owner: string;
   /**
@@ -56,6 +74,14 @@ export type UnifiedLog = {
    * The account ID
    */
   accountId?: string | null | undefined;
+  /**
+   * The user the call acted as, or the signed-in user for a dashboard call that acted as no one, when the caller may see them in the project. Only present with `expand=acting_user`, and then `null` when the user is not named, for example after they left the organization, or for a call made with a project API key.
+   */
+  actingUser?: UnifiedLogActingUser | null | undefined;
+  /**
+   * The id of the StackOne user the call acted as: the dashboard user, the owner of a personal API key, or the user an MCP session was granted to. Absent for a project API key.
+   */
+  actingUserId?: string | null | undefined;
   /**
    * The action
    */
@@ -227,22 +253,47 @@ export type UnifiedLog = {
 };
 
 /** @internal */
+export const UnifiedLogActingUser$inboundSchema: z.ZodType<
+  UnifiedLogActingUser,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.nullable(z.string()),
+    id: z.string(),
+    name: z.nullable(z.string()),
+  })
+);
+
+export function unifiedLogActingUserFromJSON(
+  jsonString: string,
+): SafeParseResult<UnifiedLogActingUser, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UnifiedLogActingUser$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UnifiedLogActingUser' from JSON`,
+  );
+}
+
+/** @internal */
 export const UnifiedLogConnector$inboundSchema: z.ZodType<
   UnifiedLogConnector,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  categories: z.array(z.string()),
-  key: z.string(),
-  logo_url: z.string(),
-  name: z.nullable(z.string()),
-  owner: z.string(),
-  version: z.nullable(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "logo_url": "logoUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    categories: z.array(z.string()),
+    key: z.string(),
+    logo_url: z.string(),
+    name: z.nullable(z.string()),
+    owner: z.string(),
+    version: z.nullable(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "logo_url": "logoUrl",
+    });
+  })
+);
 
 export function unifiedLogConnectorFromJSON(
   jsonString: string,
@@ -259,100 +310,109 @@ export const UnifiedLogLogType$inboundSchema: z.ZodType<
   UnifiedLogLogTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(UnifiedLogLogType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(UnifiedLogLogType)
+);
 
 /** @internal */
 export const UnifiedLog$inboundSchema: z.ZodType<
   UnifiedLog,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_id: z.nullable(z.string()).optional(),
-  action: z.nullable(z.string()).optional(),
-  agent_id: z.nullable(z.string()).optional(),
-  auth_id: z.nullable(z.string()).optional(),
-  auth_type: z.nullable(z.string()).optional(),
-  child_resource: z.nullable(z.string()).optional(),
-  connector: z.nullable(z.lazy(() => UnifiedLogConnector$inboundSchema))
-    .optional(),
-  connector_key: z.nullable(z.string()).optional(),
-  connector_owner: z.nullable(z.string()).optional(),
-  connector_profile_id: z.nullable(z.string()).optional(),
-  connector_version: z.nullable(z.string()).optional(),
-  duration: z.nullable(z.number()).optional(),
-  duration_ms: z.nullable(z.number()).optional(),
-  end_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  event_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  http_method: z.nullable(z.string()).optional(),
-  ip_address: z.nullable(z.string()).optional(),
-  is_background: z.nullable(z.boolean()).optional(),
-  is_worker: z.nullable(z.boolean()).optional(),
-  log_id: z.string(),
-  log_type: UnifiedLogLogType$inboundSchema,
-  mode: z.nullable(z.string()).optional(),
-  origin_owner_id: z.nullable(z.string()).optional(),
-  origin_owner_name: z.nullable(z.string()).optional(),
-  path: z.nullable(z.string()).optional(),
-  project_id: z.nullable(z.string()).optional(),
-  provider: z.nullable(z.string()).optional(),
-  request_id: z.string(),
-  resource: z.nullable(z.string()).optional(),
-  service: z.nullable(z.string()).optional(),
-  session_id: z.nullable(z.string()).optional(),
-  source_id: z.nullable(z.string()).optional(),
-  source_type: z.nullable(z.string()).optional(),
-  source_value: z.nullable(z.string()).optional(),
-  start_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  status: z.nullable(z.number()).optional(),
-  status_code: z.nullable(z.number()).optional(),
-  stream_type: z.nullable(z.string()).optional(),
-  sub_resource: z.nullable(z.string()).optional(),
-  success: z.nullable(z.boolean()).optional(),
-  transport_type: z.nullable(z.string()).optional(),
-  url: z.nullable(z.string()).optional(),
-  user_agent: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_id": "accountId",
-    "agent_id": "agentId",
-    "auth_id": "authId",
-    "auth_type": "authType",
-    "child_resource": "childResource",
-    "connector_key": "connectorKey",
-    "connector_owner": "connectorOwner",
-    "connector_profile_id": "connectorProfileId",
-    "connector_version": "connectorVersion",
-    "duration_ms": "durationMs",
-    "end_time": "endTime",
-    "event_time": "eventTime",
-    "http_method": "httpMethod",
-    "ip_address": "ipAddress",
-    "is_background": "isBackground",
-    "is_worker": "isWorker",
-    "log_id": "logId",
-    "log_type": "logType",
-    "origin_owner_id": "originOwnerId",
-    "origin_owner_name": "originOwnerName",
-    "project_id": "projectId",
-    "request_id": "requestId",
-    "session_id": "sessionId",
-    "source_id": "sourceId",
-    "source_type": "sourceType",
-    "source_value": "sourceValue",
-    "start_time": "startTime",
-    "status_code": "statusCode",
-    "stream_type": "streamType",
-    "sub_resource": "subResource",
-    "transport_type": "transportType",
-    "user_agent": "userAgent",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_id: z.nullable(z.string()).optional(),
+    acting_user: z.nullable(z.lazy(() => UnifiedLogActingUser$inboundSchema))
+      .optional(),
+    acting_user_id: z.nullable(z.string()).optional(),
+    action: z.nullable(z.string()).optional(),
+    agent_id: z.nullable(z.string()).optional(),
+    auth_id: z.nullable(z.string()).optional(),
+    auth_type: z.nullable(z.string()).optional(),
+    child_resource: z.nullable(z.string()).optional(),
+    connector: z.nullable(z.lazy(() => UnifiedLogConnector$inboundSchema))
+      .optional(),
+    connector_key: z.nullable(z.string()).optional(),
+    connector_owner: z.nullable(z.string()).optional(),
+    connector_profile_id: z.nullable(z.string()).optional(),
+    connector_version: z.nullable(z.string()).optional(),
+    duration: z.nullable(z.number()).optional(),
+    duration_ms: z.nullable(z.number()).optional(),
+    end_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    event_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    http_method: z.nullable(z.string()).optional(),
+    ip_address: z.nullable(z.string()).optional(),
+    is_background: z.nullable(z.boolean()).optional(),
+    is_worker: z.nullable(z.boolean()).optional(),
+    log_id: z.string(),
+    log_type: UnifiedLogLogType$inboundSchema,
+    mode: z.nullable(z.string()).optional(),
+    origin_owner_id: z.nullable(z.string()).optional(),
+    origin_owner_name: z.nullable(z.string()).optional(),
+    path: z.nullable(z.string()).optional(),
+    project_id: z.nullable(z.string()).optional(),
+    provider: z.nullable(z.string()).optional(),
+    request_id: z.string(),
+    resource: z.nullable(z.string()).optional(),
+    service: z.nullable(z.string()).optional(),
+    session_id: z.nullable(z.string()).optional(),
+    source_id: z.nullable(z.string()).optional(),
+    source_type: z.nullable(z.string()).optional(),
+    source_value: z.nullable(z.string()).optional(),
+    start_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    status: z.nullable(z.number()).optional(),
+    status_code: z.nullable(z.number()).optional(),
+    stream_type: z.nullable(z.string()).optional(),
+    sub_resource: z.nullable(z.string()).optional(),
+    success: z.nullable(z.boolean()).optional(),
+    transport_type: z.nullable(z.string()).optional(),
+    url: z.nullable(z.string()).optional(),
+    user_agent: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_id": "accountId",
+      "acting_user": "actingUser",
+      "acting_user_id": "actingUserId",
+      "agent_id": "agentId",
+      "auth_id": "authId",
+      "auth_type": "authType",
+      "child_resource": "childResource",
+      "connector_key": "connectorKey",
+      "connector_owner": "connectorOwner",
+      "connector_profile_id": "connectorProfileId",
+      "connector_version": "connectorVersion",
+      "duration_ms": "durationMs",
+      "end_time": "endTime",
+      "event_time": "eventTime",
+      "http_method": "httpMethod",
+      "ip_address": "ipAddress",
+      "is_background": "isBackground",
+      "is_worker": "isWorker",
+      "log_id": "logId",
+      "log_type": "logType",
+      "origin_owner_id": "originOwnerId",
+      "origin_owner_name": "originOwnerName",
+      "project_id": "projectId",
+      "request_id": "requestId",
+      "session_id": "sessionId",
+      "source_id": "sourceId",
+      "source_type": "sourceType",
+      "source_value": "sourceValue",
+      "start_time": "startTime",
+      "status_code": "statusCode",
+      "stream_type": "streamType",
+      "sub_resource": "subResource",
+      "transport_type": "transportType",
+      "user_agent": "userAgent",
+    });
+  })
+);
 
 export function unifiedLogFromJSON(
   jsonString: string,

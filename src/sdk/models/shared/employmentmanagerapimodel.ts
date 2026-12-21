@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -98,7 +98,7 @@ export const EmploymentManagerApiModel4$inboundSchema: z.ZodType<
   EmploymentManagerApiModel4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employmentManagerApiModel4FromJSON(
   jsonString: string,
@@ -115,13 +115,15 @@ export const EmploymentManagerApiModelSourceValue$inboundSchema: z.ZodType<
   EmploymentManagerApiModelSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmploymentManagerApiModel4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmploymentManagerApiModel4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employmentManagerApiModelSourceValueFromJSON(
   jsonString: string,
@@ -139,29 +141,33 @@ export const EmploymentManagerApiModelValue$inboundSchema: z.ZodType<
   EmploymentManagerApiModelValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmploymentManagerApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmploymentManagerApiModelValue)
+);
 
 /** @internal */
 export const RoleType$inboundSchema: z.ZodType<
   RoleType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmploymentManagerApiModel4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmploymentManagerApiModelValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmploymentManagerApiModel4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmploymentManagerApiModelValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function roleTypeFromJSON(
   jsonString: string,
@@ -174,18 +180,20 @@ export function roleTypeFromJSON(
 }
 
 /** @internal */
-export const Role$inboundSchema: z.ZodType<Role, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.nullable(z.string()).optional(),
-    label: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    role_type: z.nullable(z.lazy(() => RoleType$inboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "remote_id": "remoteId",
-      "role_type": "roleType",
-    });
-  });
+export const Role$inboundSchema: z.ZodType<Role, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      label: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      role_type: z.nullable(z.lazy(() => RoleType$inboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "remote_id": "remoteId",
+        "role_type": "roleType",
+      });
+    })
+  );
 
 export function roleFromJSON(
   jsonString: string,
@@ -202,17 +210,19 @@ export const EmploymentManagerApiModel$inboundSchema: z.ZodType<
   EmploymentManagerApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  email: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  role: z.nullable(z.lazy(() => Role$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    role: z.nullable(z.lazy(() => Role$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function employmentManagerApiModelFromJSON(
   jsonString: string,

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   SmsMessages,
   SmsMessages$Outbound,
@@ -32,12 +33,14 @@ export const MarketingCreateSmsTemplateRequestDto$outboundSchema: z.ZodType<
   MarketingCreateSmsTemplateRequestDto$Outbound,
   z.ZodTypeDef,
   MarketingCreateSmsTemplateRequestDto
-> = z.object({
-  messages: z.nullable(z.array(SmsMessages$outboundSchema)).optional(),
-  name: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    messages: z.nullable(z.array(SmsMessages$outboundSchema)).optional(),
+    name: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+  })
+);
 
 export function marketingCreateSmsTemplateRequestDtoToJSON(
   marketingCreateSmsTemplateRequestDto: MarketingCreateSmsTemplateRequestDto,

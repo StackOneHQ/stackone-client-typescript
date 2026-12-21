@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -50,12 +50,14 @@ export type ShiftBreak = {
 };
 
 /** @internal */
-export const ShiftBreak2$inboundSchema: z.ZodNativeEnum<typeof ShiftBreak2> = z
-  .nativeEnum(ShiftBreak2);
+export const ShiftBreak2$inboundSchema: z.ZodNativeEnum<typeof ShiftBreak2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ShiftBreak2));
 
 /** @internal */
-export const IsPaid$inboundSchema: z.ZodType<IsPaid, z.ZodTypeDef, unknown> = z
-  .union([z.boolean(), ShiftBreak2$inboundSchema]);
+export const IsPaid$inboundSchema: z.ZodType<IsPaid, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([z.boolean(), ShiftBreak2$inboundSchema])
+  );
 
 export function isPaidFromJSON(
   jsonString: string,
@@ -72,32 +74,34 @@ export const ShiftBreak$inboundSchema: z.ZodType<
   ShiftBreak,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  duration: z.nullable(z.string()).optional(),
-  end_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  is_paid: z.nullable(z.union([z.boolean(), ShiftBreak2$inboundSchema]))
-    .optional(),
-  start_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "end_time": "endTime",
-    "is_paid": "isPaid",
-    "start_time": "startTime",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    duration: z.nullable(z.string()).optional(),
+    end_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    is_paid: z.nullable(z.union([z.boolean(), ShiftBreak2$inboundSchema]))
+      .optional(),
+    start_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "end_time": "endTime",
+      "is_paid": "isPaid",
+      "start_time": "startTime",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function shiftBreakFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -109,15 +109,17 @@ export type ApplicationChanges = {
 };
 
 /** @internal */
-export const Actor$inboundSchema: z.ZodType<Actor, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "remote_id": "remoteId",
-    });
-  });
+export const Actor$inboundSchema: z.ZodType<Actor, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "remote_id": "remoteId",
+      });
+    })
+  );
 
 export function actorFromJSON(
   jsonString: string,
@@ -134,7 +136,7 @@ export const ApplicationChanges4$inboundSchema: z.ZodType<
   ApplicationChanges4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function applicationChanges4FromJSON(
   jsonString: string,
@@ -151,13 +153,15 @@ export const ApplicationChangesSourceValue$inboundSchema: z.ZodType<
   ApplicationChangesSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => ApplicationChanges4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => ApplicationChanges4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function applicationChangesSourceValueFromJSON(
   jsonString: string,
@@ -174,29 +178,33 @@ export const ApplicationChangesValue$inboundSchema: z.ZodType<
   ApplicationChangesValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ApplicationChangesValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ApplicationChangesValue)
+);
 
 /** @internal */
 export const ChangeType$inboundSchema: z.ZodType<
   ChangeType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => ApplicationChanges4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ApplicationChangesValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => ApplicationChanges4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ApplicationChangesValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function changeTypeFromJSON(
   jsonString: string,
@@ -213,25 +221,29 @@ export const ApplicationChanges$inboundSchema: z.ZodType<
   ApplicationChanges,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  actor: z.nullable(z.lazy(() => Actor$inboundSchema)).optional(),
-  change_type: z.nullable(z.lazy(() => ChangeType$inboundSchema)).optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  effective_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  new_values: ApplicationChangesDataModel$inboundSchema,
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "change_type": "changeType",
-    "created_at": "createdAt",
-    "effective_at": "effectiveAt",
-    "new_values": "newValues",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actor: z.nullable(z.lazy(() => Actor$inboundSchema)).optional(),
+    change_type: z.nullable(z.lazy(() => ChangeType$inboundSchema)).optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    effective_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    new_values: ApplicationChangesDataModel$inboundSchema,
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "change_type": "changeType",
+      "created_at": "createdAt",
+      "effective_at": "effectiveAt",
+      "new_values": "newValues",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function applicationChangesFromJSON(
   jsonString: string,

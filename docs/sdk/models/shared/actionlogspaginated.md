@@ -3,12 +3,18 @@
 ## Example Usage
 
 ```typescript
-import { ActionLogsPaginated, LogType } from "@stackone/stackone-client-ts/sdk/models/shared";
+import { ActionLogsPaginated, Effects, LogType } from "@stackone/stackone-client-ts/sdk/models/shared";
 
 let value: ActionLogsPaginated = {
   data: [
     {
       accountId: "45355976281015164504",
+      actingUser: {
+        email: "jane.doe@example.com",
+        id: "user_2bc4d6e8",
+        name: "Jane Doe",
+      },
+      actingUserId: "user_2bc4d6e8",
       actionId: "get_employees",
       actionRunId: "adbf752f-6457-4ddd-89b3-98ae2252b83b",
       actionType: "sync",
@@ -31,6 +37,9 @@ let value: ActionLogsPaginated = {
       connectorProfileId: "profile-123",
       connectorVersion: "1.0.0",
       durationMs: 356,
+      effects: [
+        Effects.Read,
+      ],
       endTime: new Date("2021-01-01T00:00:00Z"),
       eventTime: new Date("2021-01-01T00:00:00Z"),
       httpMethod: "GET",
@@ -57,7 +66,8 @@ let value: ActionLogsPaginated = {
       userAgent: "Mozilla/5.0",
     },
   ],
-  query: {},
+  page: 1,
+  pageSize: 25,
   total: 100,
 };
 ```
@@ -67,5 +77,6 @@ let value: ActionLogsPaginated = {
 | Field                                                         | Type                                                          | Required                                                      | Description                                                   | Example                                                       |
 | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
 | `data`                                                        | [shared.ActionLog](../../../sdk/models/shared/actionlog.md)[] | :heavy_check_mark:                                            | The list of action logs                                       |                                                               |
-| `query`                                                       | [shared.Query](../../../sdk/models/shared/query.md)           | :heavy_minus_sign:                                            | Pagination metadata                                           | {<br/>"page": 1,<br/>"page_size": 25<br/>}                    |
-| `total`                                                       | *number*                                                      | :heavy_minus_sign:                                            | Total number of logs                                          | 100                                                           |
+| `page`                                                        | *number*                                                      | :heavy_check_mark:                                            | The page number returned                                      | 1                                                             |
+| `pageSize`                                                    | *number*                                                      | :heavy_check_mark:                                            | The number of results per page                                | 25                                                            |
+| `total`                                                       | *number*                                                      | :heavy_check_mark:                                            | Total number of logs matching the filters                     | 100                                                           |

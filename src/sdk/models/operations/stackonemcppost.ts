@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -23,7 +23,7 @@ export enum Apps {
 }
 
 /**
- * Server `instructions` (returned in the MCP initialize handshake) that teach the model the path/query/body/headers parameter envelope: "off" (default) omits them, "on" includes envelope guidance matched to the active param-style
+ * Server `instructions` (returned by the MCP handshake: initialize, or server/discover from 2026-07-28) that teach the model the path/query/body/headers parameter envelope: "off" (default) omits them, "on" includes envelope guidance matched to the active param-style
  */
 export enum Instructions {
   On = "on",
@@ -57,7 +57,7 @@ export type StackoneMcpPostRequest = {
    */
   apps?: Apps | undefined;
   /**
-   * Server `instructions` (returned in the MCP initialize handshake) that teach the model the path/query/body/headers parameter envelope: "off" (default) omits them, "on" includes envelope guidance matched to the active param-style
+   * Server `instructions` (returned by the MCP handshake: initialize, or server/discover from 2026-07-28) that teach the model the path/query/body/headers parameter envelope: "off" (default) omits them, "on" includes envelope guidance matched to the active param-style
    */
   instructions?: Instructions | undefined;
   /**
@@ -132,6 +132,10 @@ export type StackoneMcpPostResponse = {
    * Processed successfully
    */
   object?: StackoneMcpPostResponseBody | undefined;
+  /**
+   * Processed successfully
+   */
+  res?: string | undefined;
 };
 
 /** @internal */
@@ -145,14 +149,16 @@ export const StackoneMcpPostSecurity$outboundSchema: z.ZodType<
   StackoneMcpPostSecurity$Outbound,
   z.ZodTypeDef,
   StackoneMcpPostSecurity
-> = z.object({
-  apiKey: z.string().optional(),
-  basic: shared.SchemeBasic$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    apiKey: "ApiKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    apiKey: z.string().optional(),
+    basic: shared.SchemeBasic$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      apiKey: "ApiKey",
+    });
+  })
+);
 
 export function stackoneMcpPostSecurityToJSON(
   stackoneMcpPostSecurity: StackoneMcpPostSecurity,
@@ -163,21 +169,20 @@ export function stackoneMcpPostSecurityToJSON(
 }
 
 /** @internal */
-export const Apps$outboundSchema: z.ZodNativeEnum<typeof Apps> = z.nativeEnum(
-  Apps,
-);
+export const Apps$outboundSchema: z.ZodNativeEnum<typeof Apps> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Apps));
 
 /** @internal */
 export const Instructions$outboundSchema: z.ZodNativeEnum<typeof Instructions> =
-  z.nativeEnum(Instructions);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Instructions));
 
 /** @internal */
-export const ParamStyle$outboundSchema: z.ZodNativeEnum<typeof ParamStyle> = z
-  .nativeEnum(ParamStyle);
+export const ParamStyle$outboundSchema: z.ZodNativeEnum<typeof ParamStyle> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ParamStyle));
 
 /** @internal */
-export const ToolMode$outboundSchema: z.ZodNativeEnum<typeof ToolMode> = z
-  .nativeEnum(ToolMode);
+export const ToolMode$outboundSchema: z.ZodNativeEnum<typeof ToolMode> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ToolMode));
 
 /** @internal */
 export type StackoneMcpPostRequest$Outbound = {
@@ -195,23 +200,25 @@ export const StackoneMcpPostRequest$outboundSchema: z.ZodType<
   StackoneMcpPostRequest$Outbound,
   z.ZodTypeDef,
   StackoneMcpPostRequest
-> = z.object({
-  jsonRpcMessageDto: shared.JsonRpcMessageDto$outboundSchema,
-  apps: Apps$outboundSchema.optional(),
-  instructions: Instructions$outboundSchema.optional(),
-  paramStyle: ParamStyle$outboundSchema.optional(),
-  toolMode: ToolMode$outboundSchema.optional(),
-  xAccountId: z.string().optional(),
-  xAccountIdQueryParameter: z.any().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    jsonRpcMessageDto: "JsonRpcMessageDto",
-    paramStyle: "param-style",
-    toolMode: "tool-mode",
-    xAccountId: "x-account-id",
-    xAccountIdQueryParameter: "x-account-idQueryParameter",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    jsonRpcMessageDto: shared.JsonRpcMessageDto$outboundSchema,
+    apps: Apps$outboundSchema.optional(),
+    instructions: Instructions$outboundSchema.optional(),
+    paramStyle: ParamStyle$outboundSchema.optional(),
+    toolMode: ToolMode$outboundSchema.optional(),
+    xAccountId: z.string().optional(),
+    xAccountIdQueryParameter: z.any().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      jsonRpcMessageDto: "JsonRpcMessageDto",
+      paramStyle: "param-style",
+      toolMode: "tool-mode",
+      xAccountId: "x-account-id",
+      xAccountIdQueryParameter: "x-account-idQueryParameter",
+    });
+  })
+);
 
 export function stackoneMcpPostRequestToJSON(
   stackoneMcpPostRequest: StackoneMcpPostRequest,
@@ -222,12 +229,14 @@ export function stackoneMcpPostRequestToJSON(
 }
 
 /** @internal */
-export const ErrorT$inboundSchema: z.ZodType<ErrorT, z.ZodTypeDef, unknown> = z
-  .object({
-    code: z.number().optional(),
-    data: z.nullable(z.any()).optional(),
-    message: z.string().optional(),
-  });
+export const ErrorT$inboundSchema: z.ZodType<ErrorT, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      code: z.number().optional(),
+      data: z.nullable(z.any()).optional(),
+      message: z.string().optional(),
+    })
+  );
 
 export function errorFromJSON(
   jsonString: string,
@@ -240,10 +249,8 @@ export function errorFromJSON(
 }
 
 /** @internal */
-export const Id$inboundSchema: z.ZodType<Id, z.ZodTypeDef, unknown> = z.union([
-  z.string(),
-  z.number(),
-]);
+export const Id$inboundSchema: z.ZodType<Id, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.union([z.string(), z.number()]));
 
 export function idFromJSON(
   jsonString: string,
@@ -260,12 +267,14 @@ export const StackoneMcpPostResponseBody$inboundSchema: z.ZodType<
   StackoneMcpPostResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error: z.lazy(() => ErrorT$inboundSchema).optional(),
-  id: z.nullable(z.union([z.string(), z.number()])).optional(),
-  jsonrpc: z.string().optional(),
-  result: z.nullable(z.any()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error: z.lazy(() => ErrorT$inboundSchema).optional(),
+    id: z.nullable(z.union([z.string(), z.number()])).optional(),
+    jsonrpc: z.string().optional(),
+    result: z.nullable(z.any()).optional(),
+  })
+);
 
 export function stackoneMcpPostResponseBodyFromJSON(
   jsonString: string,
@@ -282,20 +291,23 @@ export const StackoneMcpPostResponse$inboundSchema: z.ZodType<
   StackoneMcpPostResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  object: z.lazy(() => StackoneMcpPostResponseBody$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    object: z.lazy(() => StackoneMcpPostResponseBody$inboundSchema).optional(),
+    res: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneMcpPostResponseFromJSON(
   jsonString: string,

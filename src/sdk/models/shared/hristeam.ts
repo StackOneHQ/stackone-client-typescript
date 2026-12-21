@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -92,7 +92,7 @@ export const HRISTeam4$inboundSchema: z.ZodType<
   HRISTeam4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisTeam4FromJSON(
   jsonString: string,
@@ -109,13 +109,15 @@ export const HRISTeamSourceValue$inboundSchema: z.ZodType<
   HRISTeamSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HRISTeam4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HRISTeam4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisTeamSourceValueFromJSON(
   jsonString: string,
@@ -132,29 +134,31 @@ export const HRISTeamValue$inboundSchema: z.ZodType<
   HRISTeamValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HRISTeamValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(HRISTeamValue));
 
 /** @internal */
 export const HRISTeamType$inboundSchema: z.ZodType<
   HRISTeamType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HRISTeam4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HRISTeamValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HRISTeam4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HRISTeamValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisTeamTypeFromJSON(
   jsonString: string,
@@ -171,30 +175,32 @@ export const HRISTeam$inboundSchema: z.ZodType<
   HRISTeam,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_id: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  owner_ids: z.nullable(z.array(z.string())).optional(),
-  parent_ids: z.nullable(z.array(z.string())).optional(),
-  remote_company_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_owner_ids: z.nullable(z.array(z.string())).optional(),
-  remote_parent_ids: z.nullable(z.array(z.string())).optional(),
-  type: z.nullable(z.lazy(() => HRISTeamType$inboundSchema)).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_id": "companyId",
-    "owner_ids": "ownerIds",
-    "parent_ids": "parentIds",
-    "remote_company_id": "remoteCompanyId",
-    "remote_id": "remoteId",
-    "remote_owner_ids": "remoteOwnerIds",
-    "remote_parent_ids": "remoteParentIds",
-    "unified_custom_fields": "unifiedCustomFields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_id: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    owner_ids: z.nullable(z.array(z.string())).optional(),
+    parent_ids: z.nullable(z.array(z.string())).optional(),
+    remote_company_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_owner_ids: z.nullable(z.array(z.string())).optional(),
+    remote_parent_ids: z.nullable(z.array(z.string())).optional(),
+    type: z.nullable(z.lazy(() => HRISTeamType$inboundSchema)).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_id": "companyId",
+      "owner_ids": "ownerIds",
+      "parent_ids": "parentIds",
+      "remote_company_id": "remoteCompanyId",
+      "remote_id": "remoteId",
+      "remote_owner_ids": "remoteOwnerIds",
+      "remote_parent_ids": "remoteParentIds",
+      "unified_custom_fields": "unifiedCustomFields",
+    });
+  })
+);
 
 export function hrisTeamFromJSON(
   jsonString: string,

@@ -27,15 +27,17 @@ let value: StepLogsPaginated = {
       success: true,
     },
   ],
-  query: {},
+  page: 1,
+  pageSize: 25,
   total: 100,
 };
 ```
 
 ## Fields
 
-| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           | Example                                                                               |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `data`                                                                                | [shared.StepLog](../../../sdk/models/shared/steplog.md)[]                             | :heavy_check_mark:                                                                    | The list of step logs                                                                 |                                                                                       |
-| `query`                                                                               | [shared.StepLogsPaginatedQuery](../../../sdk/models/shared/steplogspaginatedquery.md) | :heavy_minus_sign:                                                                    | Pagination metadata                                                                   | {<br/>"page": 1,<br/>"page_size": 25<br/>}                                            |
-| `total`                                                                               | *number*                                                                              | :heavy_minus_sign:                                                                    | Total number of logs                                                                  | 100                                                                                   |
+| Field                                                     | Type                                                      | Required                                                  | Description                                               | Example                                                   |
+| --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| `data`                                                    | [shared.StepLog](../../../sdk/models/shared/steplog.md)[] | :heavy_check_mark:                                        | The list of step logs                                     |                                                           |
+| `page`                                                    | *number*                                                  | :heavy_check_mark:                                        | The page number returned                                  | 1                                                         |
+| `pageSize`                                                | *number*                                                  | :heavy_check_mark:                                        | The number of results per page                            | 25                                                        |
+| `total`                                                   | *number*                                                  | :heavy_check_mark:                                        | Total number of logs matching the filters                 | 100                                                       |

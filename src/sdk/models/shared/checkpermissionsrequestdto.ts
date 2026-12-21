@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 /**
  * Permission action to check
@@ -40,8 +41,8 @@ export type CheckPermissionsRequestDto = {
 };
 
 /** @internal */
-export const Action$outboundSchema: z.ZodNativeEnum<typeof Action> = z
-  .nativeEnum(Action);
+export const Action$outboundSchema: z.ZodNativeEnum<typeof Action> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Action));
 
 /** @internal */
 export type CheckPermissionsRequestDto$Outbound = {
@@ -57,19 +58,21 @@ export const CheckPermissionsRequestDto$outboundSchema: z.ZodType<
   CheckPermissionsRequestDto$Outbound,
   z.ZodTypeDef,
   CheckPermissionsRequestDto
-> = z.object({
-  action: z.nullable(Action$outboundSchema).optional(),
-  email: z.nullable(z.string()).optional(),
-  resourceId: z.string(),
-  resourceType: z.nullable(z.string()).optional(),
-  userId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    resourceId: "resource_id",
-    resourceType: "resource_type",
-    userId: "user_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: z.nullable(Action$outboundSchema).optional(),
+    email: z.nullable(z.string()).optional(),
+    resourceId: z.string(),
+    resourceType: z.nullable(z.string()).optional(),
+    userId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      resourceId: "resource_id",
+      resourceType: "resource_type",
+      userId: "user_id",
+    });
+  })
+);
 
 export function checkPermissionsRequestDtoToJSON(
   checkPermissionsRequestDto: CheckPermissionsRequestDto,

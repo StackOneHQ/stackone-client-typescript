@@ -30,3 +30,4 @@ let value: Dimensions = Dimensions.ActionType;
 | `IsBackground`    | is_background     |
 | `PolicyResult`    | policy_result     |
 | `RiskLevel`       | risk_level        |
+| `ActingUserId`    | acting_user_id    |

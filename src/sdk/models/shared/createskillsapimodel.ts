@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -596,7 +597,7 @@ export const CreateSkillsApiModel4$outboundSchema: z.ZodType<
   CreateSkillsApiModel4$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createSkillsApiModel4ToJSON(
   createSkillsApiModel4: CreateSkillsApiModel4,
@@ -619,13 +620,15 @@ export const CreateSkillsApiModelSourceValue$outboundSchema: z.ZodType<
   CreateSkillsApiModelSourceValue$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModelSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CreateSkillsApiModel4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CreateSkillsApiModel4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function createSkillsApiModelSourceValueToJSON(
   createSkillsApiModelSourceValue: CreateSkillsApiModelSourceValue,
@@ -642,7 +645,9 @@ export const CreateSkillsApiModelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateSkillsApiModelValueOpen
-> = openEnums.outboundSchema(CreateSkillsApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateSkillsApiModelValue)
+);
 
 /** @internal */
 export type CreateSkillsApiModelHierarchy$Outbound = {
@@ -662,22 +667,24 @@ export const CreateSkillsApiModelHierarchy$outboundSchema: z.ZodType<
   CreateSkillsApiModelHierarchy$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModelHierarchy
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateSkillsApiModel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateSkillsApiModelValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateSkillsApiModel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateSkillsApiModelValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createSkillsApiModelHierarchyToJSON(
   createSkillsApiModelHierarchy: CreateSkillsApiModelHierarchy,
@@ -697,7 +704,7 @@ export const CreateSkillsApiModelSchemas4$outboundSchema: z.ZodType<
   CreateSkillsApiModelSchemas4$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModelSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createSkillsApiModelSchemas4ToJSON(
   createSkillsApiModelSchemas4: CreateSkillsApiModelSchemas4,
@@ -722,13 +729,15 @@ export const CreateSkillsApiModelSchemasSourceValue$outboundSchema: z.ZodType<
   CreateSkillsApiModelSchemasSourceValue$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModelSchemasSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CreateSkillsApiModelSchemas4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CreateSkillsApiModelSchemas4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function createSkillsApiModelSchemasSourceValueToJSON(
   createSkillsApiModelSchemasSourceValue:
@@ -746,7 +755,9 @@ export const CreateSkillsApiModelSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateSkillsApiModelSchemasValueOpen
-> = openEnums.outboundSchema(CreateSkillsApiModelSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateSkillsApiModelSchemasValue)
+);
 
 /** @internal */
 export type CreateSkillsApiModelLanguage$Outbound = {
@@ -766,22 +777,25 @@ export const CreateSkillsApiModelLanguage$outboundSchema: z.ZodType<
   CreateSkillsApiModelLanguage$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModelLanguage
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateSkillsApiModelSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateSkillsApiModelSchemasValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateSkillsApiModelSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateSkillsApiModelSchemasValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createSkillsApiModelLanguageToJSON(
   createSkillsApiModelLanguage: CreateSkillsApiModelLanguage,
@@ -801,7 +815,7 @@ export const CreateSkillsApiModelSchemasLevel4$outboundSchema: z.ZodType<
   CreateSkillsApiModelSchemasLevel4$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModelSchemasLevel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createSkillsApiModelSchemasLevel4ToJSON(
   createSkillsApiModelSchemasLevel4: CreateSkillsApiModelSchemasLevel4,
@@ -827,13 +841,15 @@ export const CreateSkillsApiModelSchemasLevelSourceValue$outboundSchema:
     CreateSkillsApiModelSchemasLevelSourceValue$Outbound,
     z.ZodTypeDef,
     CreateSkillsApiModelSchemasLevelSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateSkillsApiModelSchemasLevel4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateSkillsApiModelSchemasLevel4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createSkillsApiModelSchemasLevelSourceValueToJSON(
   createSkillsApiModelSchemasLevelSourceValue:
@@ -851,7 +867,9 @@ export const CreateSkillsApiModelSchemasLevelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateSkillsApiModelSchemasLevelValueOpen
-> = openEnums.outboundSchema(CreateSkillsApiModelSchemasLevelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateSkillsApiModelSchemasLevelValue)
+);
 
 /** @internal */
 export type CreateSkillsApiModelLevel$Outbound = {
@@ -871,23 +889,25 @@ export const CreateSkillsApiModelLevel$outboundSchema: z.ZodType<
   CreateSkillsApiModelLevel$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModelLevel
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateSkillsApiModelSchemasLevel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateSkillsApiModelSchemasLevelValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateSkillsApiModelSchemasLevel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateSkillsApiModelSchemasLevelValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createSkillsApiModelLevelToJSON(
   createSkillsApiModelLevel: CreateSkillsApiModelLevel,
@@ -911,18 +931,20 @@ export const CreateSkillsApiModel$outboundSchema: z.ZodType<
   CreateSkillsApiModel$Outbound,
   z.ZodTypeDef,
   CreateSkillsApiModel
-> = z.object({
-  hierarchy: z.nullable(
-    z.lazy(() => CreateSkillsApiModelHierarchy$outboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  language: z.nullable(
-    z.lazy(() => CreateSkillsApiModelLanguage$outboundSchema),
-  ).optional(),
-  level: z.nullable(z.lazy(() => CreateSkillsApiModelLevel$outboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hierarchy: z.nullable(
+      z.lazy(() => CreateSkillsApiModelHierarchy$outboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    language: z.nullable(
+      z.lazy(() => CreateSkillsApiModelLanguage$outboundSchema),
+    ).optional(),
+    level: z.nullable(z.lazy(() => CreateSkillsApiModelLevel$outboundSchema))
+      .optional(),
+    name: z.nullable(z.string()).optional(),
+  })
+);
 
 export function createSkillsApiModelToJSON(
   createSkillsApiModel: CreateSkillsApiModel,

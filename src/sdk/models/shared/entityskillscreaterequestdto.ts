@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -136,7 +137,7 @@ export const EntitySkillsCreateRequestDto4$outboundSchema: z.ZodType<
   EntitySkillsCreateRequestDto4$Outbound,
   z.ZodTypeDef,
   EntitySkillsCreateRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function entitySkillsCreateRequestDto4ToJSON(
   entitySkillsCreateRequestDto4: EntitySkillsCreateRequestDto4,
@@ -161,13 +162,15 @@ export const EntitySkillsCreateRequestDtoSourceValue$outboundSchema: z.ZodType<
   EntitySkillsCreateRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   EntitySkillsCreateRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EntitySkillsCreateRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EntitySkillsCreateRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function entitySkillsCreateRequestDtoSourceValueToJSON(
   entitySkillsCreateRequestDtoSourceValue:
@@ -185,7 +188,9 @@ export const EntitySkillsCreateRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   EntitySkillsCreateRequestDtoValueOpen
-> = openEnums.outboundSchema(EntitySkillsCreateRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(EntitySkillsCreateRequestDtoValue)
+);
 
 /** @internal */
 export type EntitySkillsCreateRequestDtoMaximumProficiency$Outbound = {
@@ -209,27 +214,29 @@ export const EntitySkillsCreateRequestDtoMaximumProficiency$outboundSchema:
     EntitySkillsCreateRequestDtoMaximumProficiency$Outbound,
     z.ZodTypeDef,
     EntitySkillsCreateRequestDtoMaximumProficiency
-  > = z.object({
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => EntitySkillsCreateRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(EntitySkillsCreateRequestDtoValue$outboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      remoteId: "remote_id",
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => EntitySkillsCreateRequestDto4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(EntitySkillsCreateRequestDtoValue$outboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        remoteId: "remote_id",
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function entitySkillsCreateRequestDtoMaximumProficiencyToJSON(
   entitySkillsCreateRequestDtoMaximumProficiency:
@@ -250,7 +257,7 @@ export const EntitySkillsCreateRequestDtoSchemas4$outboundSchema: z.ZodType<
   EntitySkillsCreateRequestDtoSchemas4$Outbound,
   z.ZodTypeDef,
   EntitySkillsCreateRequestDtoSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function entitySkillsCreateRequestDtoSchemas4ToJSON(
   entitySkillsCreateRequestDtoSchemas4: EntitySkillsCreateRequestDtoSchemas4,
@@ -276,13 +283,15 @@ export const EntitySkillsCreateRequestDtoSchemasSourceValue$outboundSchema:
     EntitySkillsCreateRequestDtoSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     EntitySkillsCreateRequestDtoSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => EntitySkillsCreateRequestDtoSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => EntitySkillsCreateRequestDtoSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function entitySkillsCreateRequestDtoSchemasSourceValueToJSON(
   entitySkillsCreateRequestDtoSchemasSourceValue:
@@ -300,7 +309,9 @@ export const EntitySkillsCreateRequestDtoSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   EntitySkillsCreateRequestDtoSchemasValueOpen
-> = openEnums.outboundSchema(EntitySkillsCreateRequestDtoSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(EntitySkillsCreateRequestDtoSchemasValue)
+);
 
 /** @internal */
 export type EntitySkillsCreateRequestDtoMinimumProficiency$Outbound = {
@@ -324,27 +335,29 @@ export const EntitySkillsCreateRequestDtoMinimumProficiency$outboundSchema:
     EntitySkillsCreateRequestDtoMinimumProficiency$Outbound,
     z.ZodTypeDef,
     EntitySkillsCreateRequestDtoMinimumProficiency
-  > = z.object({
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => EntitySkillsCreateRequestDtoSchemas4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(EntitySkillsCreateRequestDtoSchemasValue$outboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      remoteId: "remote_id",
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => EntitySkillsCreateRequestDtoSchemas4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(EntitySkillsCreateRequestDtoSchemasValue$outboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        remoteId: "remote_id",
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function entitySkillsCreateRequestDtoMinimumProficiencyToJSON(
   entitySkillsCreateRequestDtoMinimumProficiency:
@@ -376,21 +389,27 @@ export const EntitySkillsCreateRequestDto$outboundSchema: z.ZodType<
   EntitySkillsCreateRequestDto$Outbound,
   z.ZodTypeDef,
   EntitySkillsCreateRequestDto
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  maximumProficiency: z.nullable(
-    z.lazy(() => EntitySkillsCreateRequestDtoMaximumProficiency$outboundSchema),
-  ).optional(),
-  minimumProficiency: z.nullable(
-    z.lazy(() => EntitySkillsCreateRequestDtoMinimumProficiency$outboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    maximumProficiency: "maximum_proficiency",
-    minimumProficiency: "minimum_proficiency",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    maximumProficiency: z.nullable(
+      z.lazy(() =>
+        EntitySkillsCreateRequestDtoMaximumProficiency$outboundSchema
+      ),
+    ).optional(),
+    minimumProficiency: z.nullable(
+      z.lazy(() =>
+        EntitySkillsCreateRequestDtoMinimumProficiency$outboundSchema
+      ),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      maximumProficiency: "maximum_proficiency",
+      minimumProficiency: "minimum_proficiency",
+    });
+  })
+);
 
 export function entitySkillsCreateRequestDtoToJSON(
   entitySkillsCreateRequestDto: EntitySkillsCreateRequestDto,

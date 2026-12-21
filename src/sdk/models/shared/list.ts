@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -83,8 +83,8 @@ export type List = {
 };
 
 /** @internal */
-export const List4$inboundSchema: z.ZodType<List4, z.ZodTypeDef, unknown> = z
-  .object({});
+export const List4$inboundSchema: z.ZodType<List4, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function list4FromJSON(
   jsonString: string,
@@ -101,13 +101,15 @@ export const ListSourceValue$inboundSchema: z.ZodType<
   ListSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => List4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => List4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function listSourceValueFromJSON(
   jsonString: string,
@@ -124,29 +126,31 @@ export const ListValue$inboundSchema: z.ZodType<
   ListValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ListValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListValue));
 
 /** @internal */
 export const ListType$inboundSchema: z.ZodType<
   ListType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => List4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ListValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => List4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ListValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function listTypeFromJSON(
   jsonString: string,
@@ -159,28 +163,30 @@ export function listTypeFromJSON(
 }
 
 /** @internal */
-export const List$inboundSchema: z.ZodType<List, z.ZodTypeDef, unknown> = z
-  .object({
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    id: z.nullable(z.string()).optional(),
-    items: z.nullable(z.array(ListItem$inboundSchema)).optional(),
-    name: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    type: z.nullable(z.lazy(() => ListType$inboundSchema)).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "created_at": "createdAt",
-      "remote_id": "remoteId",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+export const List$inboundSchema: z.ZodType<List, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      id: z.nullable(z.string()).optional(),
+      items: z.nullable(z.array(ListItem$inboundSchema)).optional(),
+      name: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      type: z.nullable(z.lazy(() => ListType$inboundSchema)).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "created_at": "createdAt",
+        "remote_id": "remoteId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function listFromJSON(
   jsonString: string,

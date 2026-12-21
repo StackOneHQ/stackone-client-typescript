@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -111,9 +111,10 @@ export type LmsListUserAssignmentsResponse = {
 
 /** @internal */
 export const LmsListUserAssignmentsQueryParamStatus$outboundSchema:
-  z.ZodNativeEnum<typeof LmsListUserAssignmentsQueryParamStatus> = z.nativeEnum(
-    LmsListUserAssignmentsQueryParamStatus,
-  );
+  z.ZodNativeEnum<typeof LmsListUserAssignmentsQueryParamStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(LmsListUserAssignmentsQueryParamStatus)
+    );
 
 /** @internal */
 export type LmsListUserAssignmentsQueryParamFilter$Outbound = {
@@ -126,15 +127,18 @@ export const LmsListUserAssignmentsQueryParamFilter$outboundSchema: z.ZodType<
   LmsListUserAssignmentsQueryParamFilter$Outbound,
   z.ZodTypeDef,
   LmsListUserAssignmentsQueryParamFilter
-> = z.object({
-  status: z.nullable(LmsListUserAssignmentsQueryParamStatus$outboundSchema)
-    .optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: z.nullable(LmsListUserAssignmentsQueryParamStatus$outboundSchema)
+      .optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function lmsListUserAssignmentsQueryParamFilterToJSON(
   lmsListUserAssignmentsQueryParamFilter:
@@ -169,32 +173,35 @@ export const LmsListUserAssignmentsRequest$outboundSchema: z.ZodType<
   LmsListUserAssignmentsRequest$Outbound,
   z.ZodTypeDef,
   LmsListUserAssignmentsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => LmsListUserAssignmentsQueryParamFilter$outboundSchema),
-  ).optional(),
-  id: z.string(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  remoteUserId: z.nullable(z.string()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  userId: z.nullable(z.string()).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    remoteUserId: "remote_user_id",
-    updatedAfter: "updated_after",
-    userId: "user_id",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => LmsListUserAssignmentsQueryParamFilter$outboundSchema),
+    ).optional(),
+    id: z.string(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    remoteUserId: z.nullable(z.string()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    userId: z.nullable(z.string()).optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      remoteUserId: "remote_user_id",
+      updatedAfter: "updated_after",
+      userId: "user_id",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function lmsListUserAssignmentsRequestToJSON(
   lmsListUserAssignmentsRequest: LmsListUserAssignmentsRequest,
@@ -211,21 +218,23 @@ export const LmsListUserAssignmentsResponse$inboundSchema: z.ZodType<
   LmsListUserAssignmentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  AssignmentsPaginated: shared.AssignmentsPaginated$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "AssignmentsPaginated": "assignmentsPaginated",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    AssignmentsPaginated: shared.AssignmentsPaginated$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "AssignmentsPaginated": "assignmentsPaginated",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function lmsListUserAssignmentsResponseFromJSON(
   jsonString: string,

@@ -7,14 +7,8 @@ import { StackoneListUnifiedLogsResponse } from "@stackone/stackone-client-ts/sd
 
 let value: StackoneListUnifiedLogsResponse = {
   contentType: "<value>",
-  headers: {
-    "key": [],
-    "key1": [],
-    "key2": [
-      "<value 1>",
-    ],
-  },
-  statusCode: 56177,
+  headers: {},
+  statusCode: 12583,
 };
 ```
 

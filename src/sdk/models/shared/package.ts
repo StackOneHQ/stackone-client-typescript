@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -29,16 +29,18 @@ export type Package = {
 
 /** @internal */
 export const Package$inboundSchema: z.ZodType<Package, z.ZodTypeDef, unknown> =
-  z.object({
-    description: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "remote_id": "remoteId",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      description: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "remote_id": "remoteId",
+      });
+    })
+  );
 /** @internal */
 export type Package$Outbound = {
   description?: string | null | undefined;
@@ -52,16 +54,18 @@ export const Package$outboundSchema: z.ZodType<
   Package$Outbound,
   z.ZodTypeDef,
   Package
-> = z.object({
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function packageToJSON(value: Package): string {
   return JSON.stringify(Package$outboundSchema.parse(value));

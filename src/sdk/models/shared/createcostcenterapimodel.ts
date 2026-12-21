@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type CreateCostCenterApiModel = {
   distributionPercentage?: number | null | undefined;
@@ -26,15 +27,17 @@ export const CreateCostCenterApiModel$outboundSchema: z.ZodType<
   CreateCostCenterApiModel$Outbound,
   z.ZodTypeDef,
   CreateCostCenterApiModel
-> = z.object({
-  distributionPercentage: z.nullable(z.number()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    distributionPercentage: "distribution_percentage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    distributionPercentage: z.nullable(z.number()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      distributionPercentage: "distribution_percentage",
+    });
+  })
+);
 
 export function createCostCenterApiModelToJSON(
   createCostCenterApiModel: CreateCostCenterApiModel,

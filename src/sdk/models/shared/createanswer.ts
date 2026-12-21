@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -85,7 +86,7 @@ export const CreateAnswer4$outboundSchema: z.ZodType<
   CreateAnswer4$Outbound,
   z.ZodTypeDef,
   CreateAnswer4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createAnswer4ToJSON(createAnswer4: CreateAnswer4): string {
   return JSON.stringify(CreateAnswer4$outboundSchema.parse(createAnswer4));
@@ -104,13 +105,15 @@ export const CreateAnswerSourceValue$outboundSchema: z.ZodType<
   CreateAnswerSourceValue$Outbound,
   z.ZodTypeDef,
   CreateAnswerSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CreateAnswer4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CreateAnswer4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function createAnswerSourceValueToJSON(
   createAnswerSourceValue: CreateAnswerSourceValue,
@@ -125,7 +128,9 @@ export const CreateAnswerValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateAnswerValueOpen
-> = openEnums.outboundSchema(CreateAnswerValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateAnswerValue)
+);
 
 /** @internal */
 export type CreateAnswerType$Outbound = {
@@ -145,22 +150,24 @@ export const CreateAnswerType$outboundSchema: z.ZodType<
   CreateAnswerType$Outbound,
   z.ZodTypeDef,
   CreateAnswerType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateAnswer4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateAnswerValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateAnswer4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateAnswerValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createAnswerTypeToJSON(
   createAnswerType: CreateAnswerType,
@@ -182,11 +189,13 @@ export const CreateAnswer$outboundSchema: z.ZodType<
   CreateAnswer$Outbound,
   z.ZodTypeDef,
   CreateAnswer
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => CreateAnswerType$outboundSchema)).optional(),
-  values: z.nullable(z.array(z.string())).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => CreateAnswerType$outboundSchema)).optional(),
+    values: z.nullable(z.array(z.string())).optional(),
+  })
+);
 
 export function createAnswerToJSON(createAnswer: CreateAnswer): string {
   return JSON.stringify(CreateAnswer$outboundSchema.parse(createAnswer));

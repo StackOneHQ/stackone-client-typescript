@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,7 +18,7 @@ export type ActionSearchResultDto = {
    */
   prerequisiteActions?: Array<string> | undefined;
   /**
-   * Cosine similarity score (0-1)
+   * How well the action matches the query, higher first. Under `ranking: semantic` a cosine similarity (0-1); under `lexical` a keyword rank (usually under 0.2), not comparable with a cosine similarity; under `listing` always 1.
    */
   similarityScore: number;
 };
@@ -28,16 +28,18 @@ export const ActionSearchResultDto$inboundSchema: z.ZodType<
   ActionSearchResultDto,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  prerequisite_actions: z.array(z.string()).optional(),
-  similarity_score: z.number(),
-}).transform((v) => {
-  return remap$(v, {
-    "prerequisite_actions": "prerequisiteActions",
-    "similarity_score": "similarityScore",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    prerequisite_actions: z.array(z.string()).optional(),
+    similarity_score: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "prerequisite_actions": "prerequisiteActions",
+      "similarity_score": "similarityScore",
+    });
+  })
+);
 
 export function actionSearchResultDtoFromJSON(
   jsonString: string,

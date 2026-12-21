@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -98,14 +98,16 @@ export const HrisListEmployeeDocumentsQueryParamFilter$outboundSchema:
     HrisListEmployeeDocumentsQueryParamFilter$Outbound,
     z.ZodTypeDef,
     HrisListEmployeeDocumentsQueryParamFilter
-  > = z.object({
-    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      updatedAfter: "updated_after",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        updatedAfter: "updated_after",
+      });
+    })
+  );
 
 export function hrisListEmployeeDocumentsQueryParamFilterToJSON(
   hrisListEmployeeDocumentsQueryParamFilter:
@@ -141,28 +143,31 @@ export const HrisListEmployeeDocumentsRequest$outboundSchema: z.ZodType<
   HrisListEmployeeDocumentsRequest$Outbound,
   z.ZodTypeDef,
   HrisListEmployeeDocumentsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => HrisListEmployeeDocumentsQueryParamFilter$outboundSchema),
-  ).optional(),
-  id: z.string(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => HrisListEmployeeDocumentsQueryParamFilter$outboundSchema),
+    ).optional(),
+    id: z.string(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListEmployeeDocumentsRequestToJSON(
   hrisListEmployeeDocumentsRequest: HrisListEmployeeDocumentsRequest,
@@ -179,22 +184,24 @@ export const HrisListEmployeeDocumentsResponse$inboundSchema: z.ZodType<
   HrisListEmployeeDocumentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  HrisDocumentsPaginated: shared.HrisDocumentsPaginated$inboundSchema
-    .optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "HrisDocumentsPaginated": "hrisDocumentsPaginated",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    HrisDocumentsPaginated: shared.HrisDocumentsPaginated$inboundSchema
+      .optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "HrisDocumentsPaginated": "hrisDocumentsPaginated",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisListEmployeeDocumentsResponseFromJSON(
   jsonString: string,

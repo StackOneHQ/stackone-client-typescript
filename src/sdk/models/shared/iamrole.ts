@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -90,16 +90,18 @@ export type IamRole = {
 };
 
 /** @internal */
-export const Scope$inboundSchema: z.ZodType<Scope, z.ZodTypeDef, unknown> = z
-  .object({
-    resource_id: z.nullable(z.string()).optional(),
-    resource_type: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "resource_id": "resourceId",
-      "resource_type": "resourceType",
-    });
-  });
+export const Scope$inboundSchema: z.ZodType<Scope, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      resource_id: z.nullable(z.string()).optional(),
+      resource_type: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "resource_id": "resourceId",
+        "resource_type": "resourceType",
+      });
+    })
+  );
 
 export function scopeFromJSON(
   jsonString: string,
@@ -116,7 +118,7 @@ export const IamRole4$inboundSchema: z.ZodType<
   IamRole4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function iamRole4FromJSON(
   jsonString: string,
@@ -133,13 +135,15 @@ export const IamRoleSourceValue$inboundSchema: z.ZodType<
   IamRoleSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => IamRole4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => IamRole4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function iamRoleSourceValueFromJSON(
   jsonString: string,
@@ -156,29 +160,31 @@ export const IamRoleValue$inboundSchema: z.ZodType<
   IamRoleValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(IamRoleValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(IamRoleValue));
 
 /** @internal */
 export const IamRoleType$inboundSchema: z.ZodType<
   IamRoleType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => IamRole4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(IamRoleValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => IamRole4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(IamRoleValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function iamRoleTypeFromJSON(
   jsonString: string,
@@ -192,28 +198,30 @@ export function iamRoleTypeFromJSON(
 
 /** @internal */
 export const IamRole$inboundSchema: z.ZodType<IamRole, z.ZodTypeDef, unknown> =
-  z.object({
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    description: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
-    policies: z.nullable(z.array(IamPolicy$inboundSchema)).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    scope: z.nullable(z.lazy(() => Scope$inboundSchema)).optional(),
-    type: z.nullable(z.lazy(() => IamRoleType$inboundSchema)).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "created_at": "createdAt",
-      "remote_id": "remoteId",
-      "updated_at": "updatedAt",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      description: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
+      policies: z.nullable(z.array(IamPolicy$inboundSchema)).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      scope: z.nullable(z.lazy(() => Scope$inboundSchema)).optional(),
+      type: z.nullable(z.lazy(() => IamRoleType$inboundSchema)).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "created_at": "createdAt",
+        "remote_id": "remoteId",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function iamRoleFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -114,38 +114,46 @@ export type ConnectSession = {
 };
 
 /** @internal */
-export const Categories$inboundSchema: z.ZodNativeEnum<typeof Categories> = z
-  .nativeEnum(Categories);
+export const Categories$inboundSchema: z.ZodNativeEnum<typeof Categories> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Categories));
 
 /** @internal */
 export const ConnectSessionStatus$inboundSchema: z.ZodType<
   ConnectSessionStatusOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ConnectSessionStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ConnectSessionStatus)
+);
 
 /** @internal */
 export const LatestConnectionAttempt$inboundSchema: z.ZodType<
   LatestConnectionAttempt,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_secure_id: z.nullable(z.string()).optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  id: z.string(),
-  oauth_error_code: z.nullable(z.string()).optional(),
-  oauth_error_description: z.nullable(z.string()).optional(),
-  status: z.nullable(ConnectSessionStatus$inboundSchema).optional(),
-  updated_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-}).transform((v) => {
-  return remap$(v, {
-    "account_secure_id": "accountSecureId",
-    "created_at": "createdAt",
-    "oauth_error_code": "oauthErrorCode",
-    "oauth_error_description": "oauthErrorDescription",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_secure_id: z.nullable(z.string()).optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    id: z.string(),
+    oauth_error_code: z.nullable(z.string()).optional(),
+    oauth_error_description: z.nullable(z.string()).optional(),
+    status: z.nullable(ConnectSessionStatus$inboundSchema).optional(),
+    updated_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_secure_id": "accountSecureId",
+      "created_at": "createdAt",
+      "oauth_error_code": "oauthErrorCode",
+      "oauth_error_description": "oauthErrorDescription",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function latestConnectionAttemptFromJSON(
   jsonString: string,
@@ -162,7 +170,7 @@ export const Metadata$inboundSchema: z.ZodType<
   Metadata,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function metadataFromJSON(
   jsonString: string,
@@ -179,50 +187,56 @@ export const ConnectSessionType$inboundSchema: z.ZodType<
   ConnectSessionTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ConnectSessionType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ConnectSessionType)
+);
 
 /** @internal */
 export const ConnectSession$inboundSchema: z.ZodType<
   ConnectSession,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_id: z.nullable(z.string()).optional(),
-  categories: z.nullable(z.array(Categories$inboundSchema)).optional(),
-  connector_profile_id: z.nullable(z.string()).optional(),
-  connector_profile_ids: z.nullable(z.array(z.string())).optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  external_trigger_token: z.nullable(z.string()).optional(),
-  id: z.number(),
-  integration_id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  latest_connection_attempt: z.nullable(
-    z.lazy(() => LatestConnectionAttempt$inboundSchema),
-  ).optional(),
-  metadata: z.nullable(z.lazy(() => Metadata$inboundSchema)).optional(),
-  organization_id: z.string(),
-  origin_owner_id: z.string(),
-  origin_owner_name: z.string(),
-  origin_username: z.nullable(z.string()).optional(),
-  project_id: z.string(),
-  provider: z.nullable(z.string()).optional(),
-  type: z.nullable(ConnectSessionType$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_id": "accountId",
-    "connector_profile_id": "connectorProfileId",
-    "connector_profile_ids": "connectorProfileIds",
-    "created_at": "createdAt",
-    "external_trigger_token": "externalTriggerToken",
-    "integration_id": "integrationId",
-    "latest_connection_attempt": "latestConnectionAttempt",
-    "organization_id": "organizationId",
-    "origin_owner_id": "originOwnerId",
-    "origin_owner_name": "originOwnerName",
-    "origin_username": "originUsername",
-    "project_id": "projectId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_id: z.nullable(z.string()).optional(),
+    categories: z.nullable(z.array(Categories$inboundSchema)).optional(),
+    connector_profile_id: z.nullable(z.string()).optional(),
+    connector_profile_ids: z.nullable(z.array(z.string())).optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    external_trigger_token: z.nullable(z.string()).optional(),
+    id: z.number(),
+    integration_id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    latest_connection_attempt: z.nullable(
+      z.lazy(() => LatestConnectionAttempt$inboundSchema),
+    ).optional(),
+    metadata: z.nullable(z.lazy(() => Metadata$inboundSchema)).optional(),
+    organization_id: z.string(),
+    origin_owner_id: z.string(),
+    origin_owner_name: z.string(),
+    origin_username: z.nullable(z.string()).optional(),
+    project_id: z.string(),
+    provider: z.nullable(z.string()).optional(),
+    type: z.nullable(ConnectSessionType$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_id": "accountId",
+      "connector_profile_id": "connectorProfileId",
+      "connector_profile_ids": "connectorProfileIds",
+      "created_at": "createdAt",
+      "external_trigger_token": "externalTriggerToken",
+      "integration_id": "integrationId",
+      "latest_connection_attempt": "latestConnectionAttempt",
+      "organization_id": "organizationId",
+      "origin_owner_id": "originOwnerId",
+      "origin_owner_name": "originOwnerName",
+      "origin_username": "originUsername",
+      "project_id": "projectId",
+    });
+  })
+);
 
 export function connectSessionFromJSON(
   jsonString: string,

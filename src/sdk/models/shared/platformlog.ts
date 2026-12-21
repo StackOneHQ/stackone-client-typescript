@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -131,11 +131,11 @@ export type PlatformLog = {
    */
   userAgent?: string | null | undefined;
   /**
-   * The actor's email, as authenticated by the IDP — for a dashboard user session, for a signed internal call whose forwarded session resolved an authorization context naming the same user the signature did, or for an IDP user api key whose verification returned its owner's email. Absent for project api keys, and for signed internal calls without that context, which carry a user id alone. On an event with no resolved user at all — a failed sign-in, which has neither a user id nor an organization — it is the only thing identifying who acted.
+   * The actor's email, as authenticated by the IDP — for a dashboard user session, for a signed internal call whose forwarded session resolved an authorization context naming the same user the signature did, for an IDP user api key whose verification returned its owner's email, or for a personal api key, as the email stored on the key when it was created. Absent for project api keys, and for signed internal calls without that context, which carry a user id alone. On an event with no resolved user at all — a failed sign-in, which has neither a user id nor an organization — it is the only thing identifying who acted.
    */
   userEmail?: string | null | undefined;
   /**
-   * The user the operation is attributed to. Always an identity the credential actually authenticated — a dashboard user session, the signature-covered user id on internal calls, or the verified owner of an IDP user api key. Absent for project api keys and minted session tokens, which carry no dashboard-user identity.
+   * The user the operation is attributed to. Always an identity the credential actually authenticated — a dashboard user session, the signature-covered user id on internal calls, the verified owner of an IDP user api key, or the owner of a personal api key. Absent for project api keys and minted session tokens, which carry no dashboard-user identity.
    */
   userId?: string | null | undefined;
 };
@@ -145,77 +145,81 @@ export const PlatformLogLogType$inboundSchema: z.ZodType<
   PlatformLogLogTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(PlatformLogLogType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PlatformLogLogType)
+);
 
 /** @internal */
 export const PlatformLog$inboundSchema: z.ZodType<
   PlatformLog,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  action: z.nullable(z.string()).optional(),
-  agent_id: z.nullable(z.string()).optional(),
-  auth_id: z.nullable(z.string()).optional(),
-  auth_type: z.nullable(z.string()).optional(),
-  details: z.nullable(z.record(z.any())).optional(),
-  duration_ms: z.nullable(z.number()).optional(),
-  end_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  event_id: z.string(),
-  event_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  event_type: z.string(),
-  ip_address: z.nullable(z.string()).optional(),
-  is_read: z.nullable(z.boolean()).optional(),
-  log_id: z.string(),
-  log_type: PlatformLogLogType$inboundSchema,
-  project_id: z.nullable(z.string()).optional(),
-  resource: z.nullable(z.string()).optional(),
-  resource_id: z.nullable(z.string()).optional(),
-  service: z.string(),
-  session_id: z.nullable(z.string()).optional(),
-  source_id: z.nullable(z.string()).optional(),
-  source_type: z.nullable(z.string()).optional(),
-  start_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  status_code: z.nullable(z.number()).optional(),
-  stream_type: z.nullable(z.string()).optional(),
-  success: z.nullable(z.boolean()).optional(),
-  transport_type: z.nullable(z.string()).optional(),
-  user_agent: z.nullable(z.string()).optional(),
-  user_email: z.nullable(z.string()).optional(),
-  user_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "agent_id": "agentId",
-    "auth_id": "authId",
-    "auth_type": "authType",
-    "duration_ms": "durationMs",
-    "end_time": "endTime",
-    "event_id": "eventId",
-    "event_time": "eventTime",
-    "event_type": "eventType",
-    "ip_address": "ipAddress",
-    "is_read": "isRead",
-    "log_id": "logId",
-    "log_type": "logType",
-    "project_id": "projectId",
-    "resource_id": "resourceId",
-    "session_id": "sessionId",
-    "source_id": "sourceId",
-    "source_type": "sourceType",
-    "start_time": "startTime",
-    "status_code": "statusCode",
-    "stream_type": "streamType",
-    "transport_type": "transportType",
-    "user_agent": "userAgent",
-    "user_email": "userEmail",
-    "user_id": "userId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: z.nullable(z.string()).optional(),
+    agent_id: z.nullable(z.string()).optional(),
+    auth_id: z.nullable(z.string()).optional(),
+    auth_type: z.nullable(z.string()).optional(),
+    details: z.nullable(z.record(z.any())).optional(),
+    duration_ms: z.nullable(z.number()).optional(),
+    end_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    event_id: z.string(),
+    event_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    event_type: z.string(),
+    ip_address: z.nullable(z.string()).optional(),
+    is_read: z.nullable(z.boolean()).optional(),
+    log_id: z.string(),
+    log_type: PlatformLogLogType$inboundSchema,
+    project_id: z.nullable(z.string()).optional(),
+    resource: z.nullable(z.string()).optional(),
+    resource_id: z.nullable(z.string()).optional(),
+    service: z.string(),
+    session_id: z.nullable(z.string()).optional(),
+    source_id: z.nullable(z.string()).optional(),
+    source_type: z.nullable(z.string()).optional(),
+    start_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    status_code: z.nullable(z.number()).optional(),
+    stream_type: z.nullable(z.string()).optional(),
+    success: z.nullable(z.boolean()).optional(),
+    transport_type: z.nullable(z.string()).optional(),
+    user_agent: z.nullable(z.string()).optional(),
+    user_email: z.nullable(z.string()).optional(),
+    user_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "agent_id": "agentId",
+      "auth_id": "authId",
+      "auth_type": "authType",
+      "duration_ms": "durationMs",
+      "end_time": "endTime",
+      "event_id": "eventId",
+      "event_time": "eventTime",
+      "event_type": "eventType",
+      "ip_address": "ipAddress",
+      "is_read": "isRead",
+      "log_id": "logId",
+      "log_type": "logType",
+      "project_id": "projectId",
+      "resource_id": "resourceId",
+      "session_id": "sessionId",
+      "source_id": "sourceId",
+      "source_type": "sourceType",
+      "start_time": "startTime",
+      "status_code": "statusCode",
+      "stream_type": "streamType",
+      "transport_type": "transportType",
+      "user_agent": "userAgent",
+      "user_email": "userEmail",
+      "user_id": "userId",
+    });
+  })
+);
 
 export function platformLogFromJSON(
   jsonString: string,

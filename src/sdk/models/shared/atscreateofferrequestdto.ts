@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -86,7 +87,7 @@ export const AtsCreateOfferRequestDto4$outboundSchema: z.ZodType<
   AtsCreateOfferRequestDto4$Outbound,
   z.ZodTypeDef,
   AtsCreateOfferRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsCreateOfferRequestDto4ToJSON(
   atsCreateOfferRequestDto4: AtsCreateOfferRequestDto4,
@@ -109,13 +110,15 @@ export const AtsCreateOfferRequestDtoSourceValue$outboundSchema: z.ZodType<
   AtsCreateOfferRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   AtsCreateOfferRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsCreateOfferRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsCreateOfferRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsCreateOfferRequestDtoSourceValueToJSON(
   atsCreateOfferRequestDtoSourceValue: AtsCreateOfferRequestDtoSourceValue,
@@ -132,7 +135,9 @@ export const AtsCreateOfferRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AtsCreateOfferRequestDtoValueOpen
-> = openEnums.outboundSchema(AtsCreateOfferRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AtsCreateOfferRequestDtoValue)
+);
 
 /** @internal */
 export type OfferStatus$Outbound = {
@@ -152,22 +157,24 @@ export const OfferStatus$outboundSchema: z.ZodType<
   OfferStatus$Outbound,
   z.ZodTypeDef,
   OfferStatus
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsCreateOfferRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsCreateOfferRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsCreateOfferRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsCreateOfferRequestDtoValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function offerStatusToJSON(offerStatus: OfferStatus): string {
   return JSON.stringify(OfferStatus$outboundSchema.parse(offerStatus));
@@ -189,22 +196,25 @@ export const AtsCreateOfferRequestDto$outboundSchema: z.ZodType<
   AtsCreateOfferRequestDto$Outbound,
   z.ZodTypeDef,
   AtsCreateOfferRequestDto
-> = z.object({
-  applicationId: z.nullable(z.string()).optional(),
-  currency: z.nullable(z.string()).optional(),
-  offerHistory: z.nullable(z.array(OfferHistory$outboundSchema)).optional(),
-  offerStatus: z.nullable(z.lazy(() => OfferStatus$outboundSchema)).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  salary: z.nullable(z.number()).optional(),
-  startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    applicationId: "application_id",
-    offerHistory: "offer_history",
-    offerStatus: "offer_status",
-    startDate: "start_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    applicationId: z.nullable(z.string()).optional(),
+    currency: z.nullable(z.string()).optional(),
+    offerHistory: z.nullable(z.array(OfferHistory$outboundSchema)).optional(),
+    offerStatus: z.nullable(z.lazy(() => OfferStatus$outboundSchema))
+      .optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    salary: z.nullable(z.number()).optional(),
+    startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      applicationId: "application_id",
+      offerHistory: "offer_history",
+      offerStatus: "offer_status",
+      startDate: "start_date",
+    });
+  })
+);
 
 export function atsCreateOfferRequestDtoToJSON(
   atsCreateOfferRequestDto: AtsCreateOfferRequestDto,

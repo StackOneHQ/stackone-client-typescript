@@ -30,7 +30,7 @@ import { Result } from "../sdk/types/fp.js";
  * Read synced action data from the datasync index
  *
  * @remarks
- * Returns previously synced data for an action, read from the Data Sync index rather than the provider. Responds with a refusal when no sync can be selected to serve the read.
+ * Returns previously synced data for an action, read from the Data Sync index rather than the provider. Name several syncs in `sync_ids` to read them as one page. Responds with a refusal when no sync can be selected to serve the read.
  *
  * If set, this operation will use {@link Security.password} from the global security.
  */

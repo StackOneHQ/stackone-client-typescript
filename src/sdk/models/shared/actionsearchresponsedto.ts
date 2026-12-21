@@ -4,13 +4,22 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
   ActionSearchResultDto,
   ActionSearchResultDto$inboundSchema,
 } from "./actionsearchresultdto.js";
+
+/**
+ * How the results were ranked: `semantic` (by embedding), `lexical` (by keyword, while the search models are unavailable; always `truncated`) or `listing` (the `*` query, unranked).
+ */
+export enum Ranking {
+  Semantic = "semantic",
+  Lexical = "lexical",
+  Listing = "listing",
+}
 
 export type ActionSearchResponseDto = {
   /**
@@ -25,6 +34,10 @@ export type ActionSearchResponseDto = {
    * Original search query
    */
   query: string;
+  /**
+   * How the results were ranked: `semantic` (by embedding), `lexical` (by keyword, while the search models are unavailable; always `truncated`) or `listing` (the `*` query, unranked).
+   */
+  ranking?: Ranking | undefined;
   results: Array<ActionSearchResultDto>;
   /**
    * Per connector key, the number of rows returned in this result window, seeded to 0 for every connector key the caller asked for. This is a window count, not a match count: read 0 as "not indexed yet" only when `truncated` is false, since a full window can crowd out a connector that is fully indexed.
@@ -41,26 +54,33 @@ export type ActionSearchResponseDto = {
 };
 
 /** @internal */
+export const Ranking$inboundSchema: z.ZodNativeEnum<typeof Ranking> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Ranking));
+
+/** @internal */
 export const ActionSearchResponseDto$inboundSchema: z.ZodType<
   ActionSearchResponseDto,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  connector_filter: z.string().optional(),
-  project_filter: z.string().optional(),
-  query: z.string(),
-  results: z.array(ActionSearchResultDto$inboundSchema),
-  returned_by_connector: z.record(z.number()).optional(),
-  total_count: z.number(),
-  truncated: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "connector_filter": "connectorFilter",
-    "project_filter": "projectFilter",
-    "returned_by_connector": "returnedByConnector",
-    "total_count": "totalCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connector_filter: z.string().optional(),
+    project_filter: z.string().optional(),
+    query: z.string(),
+    ranking: Ranking$inboundSchema.optional(),
+    results: z.array(ActionSearchResultDto$inboundSchema),
+    returned_by_connector: z.record(z.number()).optional(),
+    total_count: z.number(),
+    truncated: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "connector_filter": "connectorFilter",
+      "project_filter": "projectFilter",
+      "returned_by_connector": "returnedByConnector",
+      "total_count": "totalCount",
+    });
+  })
+);
 
 export function actionSearchResponseDtoFromJSON(
   jsonString: string,

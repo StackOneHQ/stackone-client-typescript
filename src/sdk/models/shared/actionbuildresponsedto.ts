@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -47,27 +47,31 @@ export type ActionBuildResponseDto = {
 /** @internal */
 export const ActionBuildResponseDtoStatus$inboundSchema: z.ZodNativeEnum<
   typeof ActionBuildResponseDtoStatus
-> = z.nativeEnum(ActionBuildResponseDtoStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ActionBuildResponseDtoStatus)
+);
 
 /** @internal */
 export const ActionBuildResponseDto$inboundSchema: z.ZodType<
   ActionBuildResponseDto,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  actions_indexed: z.number().optional(),
-  connector_filter: z.string().optional(),
-  connectors_dispatched: z.array(z.string()).optional(),
-  error: z.string().optional(),
-  message: z.string().optional(),
-  status: ActionBuildResponseDtoStatus$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "actions_indexed": "actionsIndexed",
-    "connector_filter": "connectorFilter",
-    "connectors_dispatched": "connectorsDispatched",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actions_indexed: z.number().optional(),
+    connector_filter: z.string().optional(),
+    connectors_dispatched: z.array(z.string()).optional(),
+    error: z.string().optional(),
+    message: z.string().optional(),
+    status: ActionBuildResponseDtoStatus$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "actions_indexed": "actionsIndexed",
+      "connector_filter": "connectorFilter",
+      "connectors_dispatched": "connectorsDispatched",
+    });
+  })
+);
 
 export function actionBuildResponseDtoFromJSON(
   jsonString: string,

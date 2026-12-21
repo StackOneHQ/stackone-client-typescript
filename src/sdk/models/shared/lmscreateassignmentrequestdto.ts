@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -101,7 +102,7 @@ export const LmsCreateAssignmentRequestDto4$outboundSchema: z.ZodType<
   LmsCreateAssignmentRequestDto4$Outbound,
   z.ZodTypeDef,
   LmsCreateAssignmentRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function lmsCreateAssignmentRequestDto4ToJSON(
   lmsCreateAssignmentRequestDto4: LmsCreateAssignmentRequestDto4,
@@ -126,13 +127,15 @@ export const LmsCreateAssignmentRequestDtoSourceValue$outboundSchema: z.ZodType<
   LmsCreateAssignmentRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   LmsCreateAssignmentRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => LmsCreateAssignmentRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => LmsCreateAssignmentRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function lmsCreateAssignmentRequestDtoSourceValueToJSON(
   lmsCreateAssignmentRequestDtoSourceValue:
@@ -150,7 +153,9 @@ export const LmsCreateAssignmentRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   LmsCreateAssignmentRequestDtoValueOpen
-> = openEnums.outboundSchema(LmsCreateAssignmentRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LmsCreateAssignmentRequestDtoValue)
+);
 
 /** @internal */
 export type LmsCreateAssignmentRequestDtoStatus$Outbound = {
@@ -170,23 +175,25 @@ export const LmsCreateAssignmentRequestDtoStatus$outboundSchema: z.ZodType<
   LmsCreateAssignmentRequestDtoStatus$Outbound,
   z.ZodTypeDef,
   LmsCreateAssignmentRequestDtoStatus
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => LmsCreateAssignmentRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(LmsCreateAssignmentRequestDtoValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => LmsCreateAssignmentRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(LmsCreateAssignmentRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function lmsCreateAssignmentRequestDtoStatusToJSON(
   lmsCreateAssignmentRequestDtoStatus: LmsCreateAssignmentRequestDtoStatus,
@@ -215,26 +222,28 @@ export const LmsCreateAssignmentRequestDto$outboundSchema: z.ZodType<
   LmsCreateAssignmentRequestDto$Outbound,
   z.ZodTypeDef,
   LmsCreateAssignmentRequestDto
-> = z.object({
-  assignedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  dueDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  externalReference: z.nullable(z.string()).optional(),
-  learningObjectExternalReference: z.string(),
-  learningObjectId: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  progress: z.nullable(z.number()).optional(),
-  status: z.nullable(
-    z.lazy(() => LmsCreateAssignmentRequestDtoStatus$outboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    assignedAt: "assigned_at",
-    dueDate: "due_date",
-    externalReference: "external_reference",
-    learningObjectExternalReference: "learning_object_external_reference",
-    learningObjectId: "learning_object_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assignedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    dueDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    externalReference: z.nullable(z.string()).optional(),
+    learningObjectExternalReference: z.string(),
+    learningObjectId: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    progress: z.nullable(z.number()).optional(),
+    status: z.nullable(
+      z.lazy(() => LmsCreateAssignmentRequestDtoStatus$outboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      assignedAt: "assigned_at",
+      dueDate: "due_date",
+      externalReference: "external_reference",
+      learningObjectExternalReference: "learning_object_external_reference",
+      learningObjectId: "learning_object_id",
+    });
+  })
+);
 
 export function lmsCreateAssignmentRequestDtoToJSON(
   lmsCreateAssignmentRequestDto: LmsCreateAssignmentRequestDto,

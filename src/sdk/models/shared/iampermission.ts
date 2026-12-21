@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -94,7 +94,7 @@ export const IamPermission4$inboundSchema: z.ZodType<
   IamPermission4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function iamPermission4FromJSON(
   jsonString: string,
@@ -111,13 +111,15 @@ export const IamPermissionSourceValue$inboundSchema: z.ZodType<
   IamPermissionSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => IamPermission4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => IamPermission4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function iamPermissionSourceValueFromJSON(
   jsonString: string,
@@ -134,29 +136,33 @@ export const IamPermissionValue$inboundSchema: z.ZodType<
   IamPermissionValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(IamPermissionValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(IamPermissionValue)
+);
 
 /** @internal */
 export const IamPermissionType$inboundSchema: z.ZodType<
   IamPermissionType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => IamPermission4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(IamPermissionValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => IamPermission4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(IamPermissionValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function iamPermissionTypeFromJSON(
   jsonString: string,
@@ -173,27 +179,29 @@ export const IamPermission$inboundSchema: z.ZodType<
   IamPermission,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  resources: z.nullable(z.array(IamResource$inboundSchema)).optional(),
-  scopes: z.nullable(z.array(IamPermissionScope$inboundSchema)).optional(),
-  type: z.nullable(z.lazy(() => IamPermissionType$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    resources: z.nullable(z.array(IamResource$inboundSchema)).optional(),
+    scopes: z.nullable(z.array(IamPermissionScope$inboundSchema)).optional(),
+    type: z.nullable(z.lazy(() => IamPermissionType$inboundSchema)).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function iamPermissionFromJSON(
   jsonString: string,

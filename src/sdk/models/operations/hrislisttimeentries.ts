@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -111,19 +111,22 @@ export const HrisListTimeEntriesQueryParamFilter$outboundSchema: z.ZodType<
   HrisListTimeEntriesQueryParamFilter$Outbound,
   z.ZodTypeDef,
   HrisListTimeEntriesQueryParamFilter
-> = z.object({
-  employeeId: z.nullable(z.string()).optional(),
-  endTime: z.nullable(z.string()).optional(),
-  startTime: z.nullable(z.string()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    employeeId: "employee_id",
-    endTime: "end_time",
-    startTime: "start_time",
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employeeId: z.nullable(z.string()).optional(),
+    endTime: z.nullable(z.string()).optional(),
+    startTime: z.nullable(z.string()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      employeeId: "employee_id",
+      endTime: "end_time",
+      startTime: "start_time",
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function hrisListTimeEntriesQueryParamFilterToJSON(
   hrisListTimeEntriesQueryParamFilter: HrisListTimeEntriesQueryParamFilter,
@@ -154,27 +157,30 @@ export const HrisListTimeEntriesRequest$outboundSchema: z.ZodType<
   HrisListTimeEntriesRequest$Outbound,
   z.ZodTypeDef,
   HrisListTimeEntriesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => HrisListTimeEntriesQueryParamFilter$outboundSchema),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => HrisListTimeEntriesQueryParamFilter$outboundSchema),
+    ).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListTimeEntriesRequestToJSON(
   hrisListTimeEntriesRequest: HrisListTimeEntriesRequest,
@@ -189,21 +195,23 @@ export const HrisListTimeEntriesResponse$inboundSchema: z.ZodType<
   HrisListTimeEntriesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  TimeEntriesPaginated: shared.TimeEntriesPaginated$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "TimeEntriesPaginated": "timeEntriesPaginated",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    TimeEntriesPaginated: shared.TimeEntriesPaginated$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "TimeEntriesPaginated": "timeEntriesPaginated",
+    });
+  })
+);
 
 export function hrisListTimeEntriesResponseFromJSON(
   jsonString: string,

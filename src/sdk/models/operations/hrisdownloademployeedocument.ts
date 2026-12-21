@@ -5,7 +5,7 @@
 import * as z from "zod/v3";
 import * as b64$ from "../../../lib/base64.js";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -66,18 +66,20 @@ export const HrisDownloadEmployeeDocumentRequest$outboundSchema: z.ZodType<
   HrisDownloadEmployeeDocumentRequest$Outbound,
   z.ZodTypeDef,
   HrisDownloadEmployeeDocumentRequest
-> = z.object({
-  exportFormat: z.nullable(z.string()).optional(),
-  format: z.nullable(z.string()).optional(),
-  id: z.string(),
-  subResourceId: z.string(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    exportFormat: "export_format",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    exportFormat: z.nullable(z.string()).optional(),
+    format: z.nullable(z.string()).optional(),
+    id: z.string(),
+    subResourceId: z.string(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      exportFormat: "export_format",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisDownloadEmployeeDocumentRequestToJSON(
   hrisDownloadEmployeeDocumentRequest: HrisDownloadEmployeeDocumentRequest,
@@ -94,25 +96,27 @@ export const HrisDownloadEmployeeDocumentResponse$inboundSchema: z.ZodType<
   HrisDownloadEmployeeDocumentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Body: b64$.zodInbound.optional(),
-  ContentType: z.string(),
-  DownloadApiModel: shared.DownloadApiModel$inboundSchema.optional(),
-  DownloadApiModel1: z.string().optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "Body": "body",
-    "ContentType": "contentType",
-    "DownloadApiModel": "downloadApiModel",
-    "DownloadApiModel1": "downloadApiModel1",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Body: b64$.zodInbound.optional(),
+    ContentType: z.string(),
+    DownloadApiModel: shared.DownloadApiModel$inboundSchema.optional(),
+    DownloadApiModel1: z.string().optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "Body": "body",
+      "ContentType": "contentType",
+      "DownloadApiModel": "downloadApiModel",
+      "DownloadApiModel1": "downloadApiModel1",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisDownloadEmployeeDocumentResponseFromJSON(
   jsonString: string,

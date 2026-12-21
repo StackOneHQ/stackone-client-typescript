@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type AtsMoveApplicationRequestDto = {
   /**
@@ -27,14 +28,16 @@ export const AtsMoveApplicationRequestDto$outboundSchema: z.ZodType<
   AtsMoveApplicationRequestDto$Outbound,
   z.ZodTypeDef,
   AtsMoveApplicationRequestDto
-> = z.object({
-  interviewStageId: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    interviewStageId: "interview_stage_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    interviewStageId: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      interviewStageId: "interview_stage_id",
+    });
+  })
+);
 
 export function atsMoveApplicationRequestDtoToJSON(
   atsMoveApplicationRequestDto: AtsMoveApplicationRequestDto,

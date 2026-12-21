@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -122,15 +122,17 @@ export type Folders = {
 };
 
 /** @internal */
-export const Folders2$inboundSchema: z.ZodNativeEnum<typeof Folders2> = z
-  .nativeEnum(Folders2);
+export const Folders2$inboundSchema: z.ZodNativeEnum<typeof Folders2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Folders2));
 
 /** @internal */
 export const FoldersHasChildren$inboundSchema: z.ZodType<
   FoldersHasChildren,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Folders2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Folders2$inboundSchema])
+);
 
 export function foldersHasChildrenFromJSON(
   jsonString: string,
@@ -145,14 +147,16 @@ export function foldersHasChildrenFromJSON(
 /** @internal */
 export const FoldersSchemas2$inboundSchema: z.ZodNativeEnum<
   typeof FoldersSchemas2
-> = z.nativeEnum(FoldersSchemas2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FoldersSchemas2));
 
 /** @internal */
 export const FoldersHasContent$inboundSchema: z.ZodType<
   FoldersHasContent,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), FoldersSchemas2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), FoldersSchemas2$inboundSchema])
+);
 
 export function foldersHasContentFromJSON(
   jsonString: string,
@@ -167,11 +171,13 @@ export function foldersHasContentFromJSON(
 /** @internal */
 export const FoldersSchemasIsRoot2$inboundSchema: z.ZodNativeEnum<
   typeof FoldersSchemasIsRoot2
-> = z.nativeEnum(FoldersSchemasIsRoot2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FoldersSchemasIsRoot2));
 
 /** @internal */
-export const IsRoot$inboundSchema: z.ZodType<IsRoot, z.ZodTypeDef, unknown> = z
-  .union([z.boolean(), FoldersSchemasIsRoot2$inboundSchema]);
+export const IsRoot$inboundSchema: z.ZodType<IsRoot, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([z.boolean(), FoldersSchemasIsRoot2$inboundSchema])
+  );
 
 export function isRootFromJSON(
   jsonString: string,
@@ -185,53 +191,55 @@ export function isRootFromJSON(
 
 /** @internal */
 export const Folders$inboundSchema: z.ZodType<Folders, z.ZodTypeDef, unknown> =
-  z.object({
-    all_parent_folder_ids: z.nullable(z.array(z.string())).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    description: z.nullable(z.string()).optional(),
-    drive_id: z.nullable(z.string()).optional(),
-    has_children: z.nullable(z.union([z.boolean(), Folders2$inboundSchema]))
-      .optional(),
-    has_content: z.nullable(
-      z.union([z.boolean(), FoldersSchemas2$inboundSchema]),
-    ).optional(),
-    icon: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    is_root: z.nullable(
-      z.union([z.boolean(), FoldersSchemasIsRoot2$inboundSchema]),
-    ).optional(),
-    name: z.nullable(z.string()).optional(),
-    owner_id: z.nullable(z.string()).optional(),
-    parent_folder_id: z.nullable(z.string()).optional(),
-    path: z.nullable(z.string()).optional(),
-    remote_drive_id: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    remote_owner_id: z.nullable(z.string()).optional(),
-    remote_parent_folder_id: z.nullable(z.string()).optional(),
-    size: z.nullable(z.number()).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    url: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "all_parent_folder_ids": "allParentFolderIds",
-      "created_at": "createdAt",
-      "drive_id": "driveId",
-      "has_children": "hasChildren",
-      "has_content": "hasContent",
-      "is_root": "isRoot",
-      "owner_id": "ownerId",
-      "parent_folder_id": "parentFolderId",
-      "remote_drive_id": "remoteDriveId",
-      "remote_id": "remoteId",
-      "remote_owner_id": "remoteOwnerId",
-      "remote_parent_folder_id": "remoteParentFolderId",
-      "updated_at": "updatedAt",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      all_parent_folder_ids: z.nullable(z.array(z.string())).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      description: z.nullable(z.string()).optional(),
+      drive_id: z.nullable(z.string()).optional(),
+      has_children: z.nullable(z.union([z.boolean(), Folders2$inboundSchema]))
+        .optional(),
+      has_content: z.nullable(
+        z.union([z.boolean(), FoldersSchemas2$inboundSchema]),
+      ).optional(),
+      icon: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      is_root: z.nullable(
+        z.union([z.boolean(), FoldersSchemasIsRoot2$inboundSchema]),
+      ).optional(),
+      name: z.nullable(z.string()).optional(),
+      owner_id: z.nullable(z.string()).optional(),
+      parent_folder_id: z.nullable(z.string()).optional(),
+      path: z.nullable(z.string()).optional(),
+      remote_drive_id: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      remote_owner_id: z.nullable(z.string()).optional(),
+      remote_parent_folder_id: z.nullable(z.string()).optional(),
+      size: z.nullable(z.number()).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      url: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "all_parent_folder_ids": "allParentFolderIds",
+        "created_at": "createdAt",
+        "drive_id": "driveId",
+        "has_children": "hasChildren",
+        "has_content": "hasContent",
+        "is_root": "isRoot",
+        "owner_id": "ownerId",
+        "parent_folder_id": "parentFolderId",
+        "remote_drive_id": "remoteDriveId",
+        "remote_id": "remoteId",
+        "remote_owner_id": "remoteOwnerId",
+        "remote_parent_folder_id": "remoteParentFolderId",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function foldersFromJSON(
   jsonString: string,

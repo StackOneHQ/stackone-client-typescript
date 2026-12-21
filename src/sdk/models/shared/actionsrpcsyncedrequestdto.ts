@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type ActionsRpcSyncedRequestDto = {
   /**
@@ -21,7 +22,7 @@ export type ActionsRpcSyncedRequestDto = {
    */
   body?: { [k: string]: any } | null | undefined;
   /**
-   * OpenSearch-style filter (Query DSL) (term / terms / range / wildcard / match / match_phrase / exists / bool) over synced fields. A filter is one clause: an object with exactly one query type, keyed by field name, e.g. {"term": {"<field>": <value>}}, {"terms": {"<field>": [...]}}, {"range": {"<field>": {"gte": ...}}}; combine clauses with {"bool": {"filter": [...], "must_not": [...]}}. Bare {"<field>": <value>} maps are rejected. match / match_phrase do word-level search (string fields only, case-insensitive); wildcard matches patterns (case-sensitive). Use field names exactly as returned in `fields` by `POST /actions/rpc/synced/queryable_fields` for the same account.
+   * OpenSearch-style filter (Query DSL) (term / terms / range / wildcard / match / match_phrase / exists / bool) over synced fields. A filter is one clause: an object with exactly one query type, keyed by field name, e.g. {"term": {"<field>": <value>}}, {"terms": {"<field>": [...]}}, {"range": {"<field>": {"gte": ...}}}; combine clauses with {"bool": {"filter": [...], "must_not": [...]}}. Bare {"<field>": <value>} maps are rejected. Text matching: term / terms match the whole stored value exactly and are case-sensitive ("Medicaid" misses "MEDICAID"); use them for ids, codes and enum values. match / match_phrase match whole words in any case (string fields only); use them for names and free text, but "repair" misses "Repairs". wildcard matches the whole value against a pattern and is case-sensitive, so for part of a word use {"wildcard": {"<field>": {"value": "*repair*", "case_insensitive": true}}}. term also accepts "case_insensitive": true in that object form. Use field names exactly as returned in `fields` by `POST /actions/rpc/synced/queryable_fields` for the same account.
    */
   filter?: { [k: string]: any } | null | undefined;
   /**
@@ -43,7 +44,7 @@ export type ActionsRpcSyncedRequestDto = {
    */
   query?: { [k: string]: any } | null | undefined;
   /**
-   * Free-text search over the record's text fields, ranked by relevance. Supports "quoted phrases", +required / -excluded terms, and prefix* — lenient (never errors). Combine with `filter` to narrow; results are relevance-ranked unless an explicit sort is given.
+   * Free-text search over the record's text fields, ranked by relevance. Matches whole words in any case, so "repair" misses "Repairs": add * to match a word prefix (repair*). A record matching any word is returned; mark words +required or -excluded to narrow. Supports "quoted phrases" and is lenient (never errors). Combine with `filter` to narrow; results are relevance-ranked unless an explicit sort is given.
    */
   search?: string | null | undefined;
   /**
@@ -58,6 +59,10 @@ export type ActionsRpcSyncedRequestDto = {
    * Which sync to read, when the account has more than one sync of this action. Omit when there is only one. A named sync is never substituted if it is gone. Naming one that no longer exists is rejected with a `400`.
    */
   syncId?: string | null | undefined;
+  /**
+   * Several syncs of this action to read as one page, in place of `sync_id` (up to 5; repeats are ignored). Each record then carries `_stackone_sync_ids`, the syncs it came from. A record held by several of them comes back once, listing each; if they hold different versions of it, each version comes back, and aggregations count it once per version. Rejected with a `400` together with `sync_id`, above 5 syncs, or when a named sync is unknown; a named sync still syncing returns the `200` refusal payload.
+   */
+  syncIds?: Array<string> | null | undefined;
 };
 
 /** @internal */
@@ -73,6 +78,7 @@ export type ActionsRpcSyncedRequestDto$Outbound = {
   sort?: Array<any> | null | undefined;
   source?: Array<string> | null | undefined;
   sync_id?: string | null | undefined;
+  sync_ids?: Array<string> | null | undefined;
 };
 
 /** @internal */
@@ -80,23 +86,27 @@ export const ActionsRpcSyncedRequestDto$outboundSchema: z.ZodType<
   ActionsRpcSyncedRequestDto$Outbound,
   z.ZodTypeDef,
   ActionsRpcSyncedRequestDto
-> = z.object({
-  action: z.string(),
-  aggs: z.nullable(z.record(z.any())).optional(),
-  body: z.nullable(z.record(z.any())).optional(),
-  filter: z.nullable(z.record(z.any())).optional(),
-  headers: z.nullable(z.record(z.any())).optional(),
-  path: z.nullable(z.record(z.any())).optional(),
-  query: z.nullable(z.record(z.any())).optional(),
-  search: z.nullable(z.string()).optional(),
-  sort: z.nullable(z.array(z.any())).optional(),
-  source: z.nullable(z.array(z.string())).optional(),
-  syncId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    syncId: "sync_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: z.string(),
+    aggs: z.nullable(z.record(z.any())).optional(),
+    body: z.nullable(z.record(z.any())).optional(),
+    filter: z.nullable(z.record(z.any())).optional(),
+    headers: z.nullable(z.record(z.any())).optional(),
+    path: z.nullable(z.record(z.any())).optional(),
+    query: z.nullable(z.record(z.any())).optional(),
+    search: z.nullable(z.string()).optional(),
+    sort: z.nullable(z.array(z.any())).optional(),
+    source: z.nullable(z.array(z.string())).optional(),
+    syncId: z.nullable(z.string()).optional(),
+    syncIds: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      syncId: "sync_id",
+      syncIds: "sync_ids",
+    });
+  })
+);
 
 export function actionsRpcSyncedRequestDtoToJSON(
   actionsRpcSyncedRequestDto: ActionsRpcSyncedRequestDto,

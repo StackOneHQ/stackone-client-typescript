@@ -1,6 +1,6 @@
 # StackoneRpcActionSyncedResponseBody
 
-Synced action data, or a refusal payload explaining why none was returned.
+Synced action data (grouped when `sync_ids` is set), or a refusal payload explaining why none was returned.
 
 
 ## Supported Types
@@ -18,6 +18,16 @@ const value: shared.ActionsSyncedResponse = {
     syncId: "<id>",
     syncName: "<value>",
     syncedAt: "<value>",
+  },
+};
+```
+
+### `shared.ActionsSyncedGroupedResponse`
+
+```typescript
+const value: shared.ActionsSyncedGroupedResponse = {
+  datasync: {
+    syncs: [],
   },
 };
 ```

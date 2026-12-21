@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -604,14 +604,16 @@ export type EntitySkills = {
 /** @internal */
 export const EntitySkills2$inboundSchema: z.ZodNativeEnum<
   typeof EntitySkills2
-> = z.nativeEnum(EntitySkills2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EntitySkills2));
 
 /** @internal */
 export const EntitySkillsActive$inboundSchema: z.ZodType<
   EntitySkillsActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), EntitySkills2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), EntitySkills2$inboundSchema])
+);
 
 export function entitySkillsActiveFromJSON(
   jsonString: string,
@@ -628,7 +630,7 @@ export const EntitySkills4$inboundSchema: z.ZodType<
   EntitySkills4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function entitySkills4FromJSON(
   jsonString: string,
@@ -645,13 +647,15 @@ export const EntitySkillsSourceValue$inboundSchema: z.ZodType<
   EntitySkillsSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EntitySkills4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EntitySkills4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function entitySkillsSourceValueFromJSON(
   jsonString: string,
@@ -668,29 +672,33 @@ export const EntitySkillsValue$inboundSchema: z.ZodType<
   EntitySkillsValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EntitySkillsValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EntitySkillsValue)
+);
 
 /** @internal */
 export const EntitySkillsLanguage$inboundSchema: z.ZodType<
   EntitySkillsLanguage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EntitySkills4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EntitySkillsValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EntitySkills4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EntitySkillsValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function entitySkillsLanguageFromJSON(
   jsonString: string,
@@ -707,7 +715,7 @@ export const EntitySkillsSchemas4$inboundSchema: z.ZodType<
   EntitySkillsSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function entitySkillsSchemas4FromJSON(
   jsonString: string,
@@ -724,13 +732,15 @@ export const EntitySkillsSchemasSourceValue$inboundSchema: z.ZodType<
   EntitySkillsSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EntitySkillsSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EntitySkillsSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function entitySkillsSchemasSourceValueFromJSON(
   jsonString: string,
@@ -747,33 +757,37 @@ export const EntitySkillsSchemasValue$inboundSchema: z.ZodType<
   EntitySkillsSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EntitySkillsSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EntitySkillsSchemasValue)
+);
 
 /** @internal */
 export const MaximumProficiency$inboundSchema: z.ZodType<
   MaximumProficiency,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EntitySkillsSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EntitySkillsSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EntitySkillsSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EntitySkillsSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function maximumProficiencyFromJSON(
   jsonString: string,
@@ -790,7 +804,7 @@ export const EntitySkillsSchemasMinimumProficiency4$inboundSchema: z.ZodType<
   EntitySkillsSchemasMinimumProficiency4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function entitySkillsSchemasMinimumProficiency4FromJSON(
   jsonString: string,
@@ -809,13 +823,15 @@ export const EntitySkillsSchemasMinimumProficiencySourceValue$inboundSchema:
     EntitySkillsSchemasMinimumProficiencySourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => EntitySkillsSchemasMinimumProficiency4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => EntitySkillsSchemasMinimumProficiency4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function entitySkillsSchemasMinimumProficiencySourceValueFromJSON(
   jsonString: string,
@@ -839,34 +855,38 @@ export const EntitySkillsSchemasMinimumProficiencyValue$inboundSchema:
     EntitySkillsSchemasMinimumProficiencyValueOpen,
     z.ZodTypeDef,
     unknown
-  > = openEnums.inboundSchema(EntitySkillsSchemasMinimumProficiencyValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(EntitySkillsSchemasMinimumProficiencyValue)
+  );
 
 /** @internal */
 export const MinimumProficiency$inboundSchema: z.ZodType<
   MinimumProficiency,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EntitySkillsSchemasMinimumProficiency4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EntitySkillsSchemasMinimumProficiencyValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EntitySkillsSchemasMinimumProficiency4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EntitySkillsSchemasMinimumProficiencyValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function minimumProficiencyFromJSON(
   jsonString: string,
@@ -883,27 +903,29 @@ export const EntitySkills$inboundSchema: z.ZodType<
   EntitySkills,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), EntitySkills2$inboundSchema]))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  language: z.nullable(z.lazy(() => EntitySkillsLanguage$inboundSchema))
-    .optional(),
-  maximum_proficiency: z.nullable(
-    z.lazy(() => MaximumProficiency$inboundSchema),
-  ).optional(),
-  minimum_proficiency: z.nullable(
-    z.lazy(() => MinimumProficiency$inboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "maximum_proficiency": "maximumProficiency",
-    "minimum_proficiency": "minimumProficiency",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), EntitySkills2$inboundSchema]))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    language: z.nullable(z.lazy(() => EntitySkillsLanguage$inboundSchema))
+      .optional(),
+    maximum_proficiency: z.nullable(
+      z.lazy(() => MaximumProficiency$inboundSchema),
+    ).optional(),
+    minimum_proficiency: z.nullable(
+      z.lazy(() => MinimumProficiency$inboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "maximum_proficiency": "maximumProficiency",
+      "minimum_proficiency": "minimumProficiency",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function entitySkillsFromJSON(
   jsonString: string,

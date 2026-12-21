@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -89,19 +89,23 @@ export const ConnectorsMetaCategory$inboundSchema: z.ZodType<
   ConnectorsMetaCategoryOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ConnectorsMetaCategory);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ConnectorsMetaCategory)
+);
 
 /** @internal */
-export const Images$inboundSchema: z.ZodType<Images, z.ZodTypeDef, unknown> = z
-  .object({
-    logo_url: z.nullable(z.string()).optional(),
-    original_logo_horizontal_url: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "logo_url": "logoUrl",
-      "original_logo_horizontal_url": "originalLogoHorizontalUrl",
-    });
-  });
+export const Images$inboundSchema: z.ZodType<Images, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      logo_url: z.nullable(z.string()).optional(),
+      original_logo_horizontal_url: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "logo_url": "logoUrl",
+        "original_logo_horizontal_url": "originalLogoHorizontalUrl",
+      });
+    })
+  );
 
 export function imagesFromJSON(
   jsonString: string,
@@ -118,9 +122,11 @@ export const Resources$inboundSchema: z.ZodType<
   Resources,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  images: z.nullable(z.lazy(() => Images$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    images: z.nullable(z.lazy(() => Images$inboundSchema)).optional(),
+  })
+);
 
 export function resourcesFromJSON(
   jsonString: string,
@@ -137,18 +143,20 @@ export const ConnectorsMeta$inboundSchema: z.ZodType<
   ConnectorsMeta,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.boolean()).optional(),
-  category: ConnectorsMetaCategory$inboundSchema,
-  models: z.record(z.any()),
-  provider: z.string(),
-  provider_name: z.string(),
-  resources: z.nullable(z.lazy(() => Resources$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "provider_name": "providerName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.boolean()).optional(),
+    category: ConnectorsMetaCategory$inboundSchema,
+    models: z.record(z.any()),
+    provider: z.string(),
+    provider_name: z.string(),
+    resources: z.nullable(z.lazy(() => Resources$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "provider_name": "providerName",
+    });
+  })
+);
 
 export function connectorsMetaFromJSON(
   jsonString: string,

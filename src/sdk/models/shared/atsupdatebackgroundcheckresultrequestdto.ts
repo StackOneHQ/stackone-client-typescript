@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -134,14 +135,16 @@ export const AtsUpdateBackgroundCheckResultRequestDtoCandidate$outboundSchema:
     AtsUpdateBackgroundCheckResultRequestDtoCandidate$Outbound,
     z.ZodTypeDef,
     AtsUpdateBackgroundCheckResultRequestDtoCandidate
-  > = z.object({
-    id: z.nullable(z.string()).optional(),
-    profileUrl: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      profileUrl: "profile_url",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      profileUrl: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        profileUrl: "profile_url",
+      });
+    })
+  );
 
 export function atsUpdateBackgroundCheckResultRequestDtoCandidateToJSON(
   atsUpdateBackgroundCheckResultRequestDtoCandidate:
@@ -163,7 +166,7 @@ export const AtsUpdateBackgroundCheckResultRequestDto4$outboundSchema:
     AtsUpdateBackgroundCheckResultRequestDto4$Outbound,
     z.ZodTypeDef,
     AtsUpdateBackgroundCheckResultRequestDto4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsUpdateBackgroundCheckResultRequestDto4ToJSON(
   atsUpdateBackgroundCheckResultRequestDto4:
@@ -190,13 +193,15 @@ export const AtsUpdateBackgroundCheckResultRequestDtoSourceValue$outboundSchema:
     AtsUpdateBackgroundCheckResultRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     AtsUpdateBackgroundCheckResultRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => AtsUpdateBackgroundCheckResultRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => AtsUpdateBackgroundCheckResultRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function atsUpdateBackgroundCheckResultRequestDtoSourceValueToJSON(
   atsUpdateBackgroundCheckResultRequestDtoSourceValue:
@@ -215,7 +220,9 @@ export const AtsUpdateBackgroundCheckResultRequestDtoValue$outboundSchema:
     string,
     z.ZodTypeDef,
     AtsUpdateBackgroundCheckResultRequestDtoValueOpen
-  > = openEnums.outboundSchema(AtsUpdateBackgroundCheckResultRequestDtoValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(AtsUpdateBackgroundCheckResultRequestDtoValue)
+  );
 
 /** @internal */
 export type AtsUpdateBackgroundCheckResultRequestDtoResult$Outbound = {
@@ -236,24 +243,28 @@ export const AtsUpdateBackgroundCheckResultRequestDtoResult$outboundSchema:
     AtsUpdateBackgroundCheckResultRequestDtoResult$Outbound,
     z.ZodTypeDef,
     AtsUpdateBackgroundCheckResultRequestDtoResult
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => AtsUpdateBackgroundCheckResultRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      AtsUpdateBackgroundCheckResultRequestDtoValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            AtsUpdateBackgroundCheckResultRequestDto4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        AtsUpdateBackgroundCheckResultRequestDtoValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function atsUpdateBackgroundCheckResultRequestDtoResultToJSON(
   atsUpdateBackgroundCheckResultRequestDtoResult:
@@ -279,12 +290,14 @@ export const Score$outboundSchema: z.ZodType<
   Score$Outbound,
   z.ZodTypeDef,
   Score
-> = z.object({
-  label: z.nullable(z.string()).optional(),
-  max: z.nullable(z.string()).optional(),
-  min: z.nullable(z.string()).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    label: z.nullable(z.string()).optional(),
+    max: z.nullable(z.string()).optional(),
+    min: z.nullable(z.string()).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 
 export function scoreToJSON(score: Score): string {
   return JSON.stringify(Score$outboundSchema.parse(score));
@@ -314,30 +327,32 @@ export const AtsUpdateBackgroundCheckResultRequestDto$outboundSchema: z.ZodType<
   AtsUpdateBackgroundCheckResultRequestDto$Outbound,
   z.ZodTypeDef,
   AtsUpdateBackgroundCheckResultRequestDto
-> = z.object({
-  attachments: z.nullable(z.array(Attachment$outboundSchema)).optional(),
-  candidate: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attachments: z.nullable(z.array(Attachment$outboundSchema)).optional(),
+    candidate: z.nullable(z.lazy(() =>
       AtsUpdateBackgroundCheckResultRequestDtoCandidate$outboundSchema
-    ),
-  ).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  result: z.nullable(
-    z.lazy(() => AtsUpdateBackgroundCheckResultRequestDtoResult$outboundSchema),
-  ).optional(),
-  resultUrl: z.nullable(z.string()).optional(),
-  score: z.nullable(z.lazy(() => Score$outboundSchema)).optional(),
-  startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  submissionDate: z.nullable(z.date().transform(v => v.toISOString()))
-    .optional(),
-  summary: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    resultUrl: "result_url",
-    startDate: "start_date",
-    submissionDate: "submission_date",
-  });
-});
+    )).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    result: z.nullable(z.lazy(() =>
+      AtsUpdateBackgroundCheckResultRequestDtoResult$outboundSchema
+    )).optional(),
+    resultUrl: z.nullable(z.string()).optional(),
+    score: z.nullable(z.lazy(() =>
+      Score$outboundSchema
+    )).optional(),
+    startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    submissionDate: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    summary: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      resultUrl: "result_url",
+      startDate: "start_date",
+      submissionDate: "submission_date",
+    });
+  })
+);
 
 export function atsUpdateBackgroundCheckResultRequestDtoToJSON(
   atsUpdateBackgroundCheckResultRequestDto:

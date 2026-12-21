@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { CustomFields, CustomFields$inboundSchema } from "./customfields.js";
@@ -74,43 +74,45 @@ export type Contact = {
 
 /** @internal */
 export const Contact$inboundSchema: z.ZodType<Contact, z.ZodTypeDef, unknown> =
-  z.object({
-    account_ids: z.nullable(z.array(z.string())).optional(),
-    company_name: z.nullable(z.string()).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
-    deal_ids: z.nullable(z.array(z.string())).optional(),
-    emails: z.nullable(z.array(z.string())).optional(),
-    first_name: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    last_name: z.nullable(z.string()).optional(),
-    phone_numbers: z.nullable(z.array(z.string())).optional(),
-    remote_account_ids: z.nullable(z.array(z.string())).optional(),
-    remote_deal_ids: z.nullable(z.array(z.string())).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "account_ids": "accountIds",
-      "company_name": "companyName",
-      "created_at": "createdAt",
-      "custom_fields": "customFields",
-      "deal_ids": "dealIds",
-      "first_name": "firstName",
-      "last_name": "lastName",
-      "phone_numbers": "phoneNumbers",
-      "remote_account_ids": "remoteAccountIds",
-      "remote_deal_ids": "remoteDealIds",
-      "remote_id": "remoteId",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      account_ids: z.nullable(z.array(z.string())).optional(),
+      company_name: z.nullable(z.string()).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
+      deal_ids: z.nullable(z.array(z.string())).optional(),
+      emails: z.nullable(z.array(z.string())).optional(),
+      first_name: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      last_name: z.nullable(z.string()).optional(),
+      phone_numbers: z.nullable(z.array(z.string())).optional(),
+      remote_account_ids: z.nullable(z.array(z.string())).optional(),
+      remote_deal_ids: z.nullable(z.array(z.string())).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "account_ids": "accountIds",
+        "company_name": "companyName",
+        "created_at": "createdAt",
+        "custom_fields": "customFields",
+        "deal_ids": "dealIds",
+        "first_name": "firstName",
+        "last_name": "lastName",
+        "phone_numbers": "phoneNumbers",
+        "remote_account_ids": "remoteAccountIds",
+        "remote_deal_ids": "remoteDealIds",
+        "remote_id": "remoteId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function contactFromJSON(
   jsonString: string,

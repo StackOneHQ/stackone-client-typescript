@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -89,8 +89,8 @@ export type StackoneListActionsMetaResponse = {
 };
 
 /** @internal */
-export const ExcludeT$outboundSchema: z.ZodNativeEnum<typeof ExcludeT> = z
-  .nativeEnum(ExcludeT);
+export const ExcludeT$outboundSchema: z.ZodNativeEnum<typeof ExcludeT> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ExcludeT));
 
 /** @internal */
 export type Filter$Outbound = {
@@ -104,24 +104,26 @@ export const Filter$outboundSchema: z.ZodType<
   Filter$Outbound,
   z.ZodTypeDef,
   Filter
-> = z.object({
-  accountIds: z.nullable(z.string()).optional(),
-  actionKey: z.nullable(z.string()).optional(),
-  connectors: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountIds: "account_ids",
-    actionKey: "action_key",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountIds: z.nullable(z.string()).optional(),
+    actionKey: z.nullable(z.string()).optional(),
+    connectors: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountIds: "account_ids",
+      actionKey: "action_key",
+    });
+  })
+);
 
 export function filterToJSON(filter: Filter): string {
   return JSON.stringify(Filter$outboundSchema.parse(filter));
 }
 
 /** @internal */
-export const Include$outboundSchema: z.ZodNativeEnum<typeof Include> = z
-  .nativeEnum(Include);
+export const Include$outboundSchema: z.ZodNativeEnum<typeof Include> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Include));
 
 /** @internal */
 export type StackoneListActionsMetaRequest$Outbound = {
@@ -139,20 +141,22 @@ export const StackoneListActionsMetaRequest$outboundSchema: z.ZodType<
   StackoneListActionsMetaRequest$Outbound,
   z.ZodTypeDef,
   StackoneListActionsMetaRequest
-> = z.object({
-  exclude: z.nullable(z.array(ExcludeT$outboundSchema)).optional(),
-  filter: z.nullable(z.lazy(() => Filter$outboundSchema)).optional(),
-  groupBy: z.nullable(z.string().default("connector")),
-  include: z.nullable(z.array(Include$outboundSchema)).optional(),
-  next: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  search: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    groupBy: "group_by",
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    exclude: z.nullable(z.array(ExcludeT$outboundSchema)).optional(),
+    filter: z.nullable(z.lazy(() => Filter$outboundSchema)).optional(),
+    groupBy: z.nullable(z.string().default("connector")),
+    include: z.nullable(z.array(Include$outboundSchema)).optional(),
+    next: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    search: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      groupBy: "group_by",
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function stackoneListActionsMetaRequestToJSON(
   stackoneListActionsMetaRequest: StackoneListActionsMetaRequest,
@@ -169,21 +173,23 @@ export const StackoneListActionsMetaResponse$inboundSchema: z.ZodType<
   StackoneListActionsMetaResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ActionsMetaPaginated: shared.ActionsMetaPaginated$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ActionsMetaPaginated": "actionsMetaPaginated",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ActionsMetaPaginated: shared.ActionsMetaPaginated$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ActionsMetaPaginated": "actionsMetaPaginated",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneListActionsMetaResponseFromJSON(
   jsonString: string,

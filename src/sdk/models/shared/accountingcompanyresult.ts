@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -245,7 +245,7 @@ export const AccountingCompanyResult4$inboundSchema: z.ZodType<
   AccountingCompanyResult4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function accountingCompanyResult4FromJSON(
   jsonString: string,
@@ -262,13 +262,15 @@ export const AccountingCompanyResultSourceValue$inboundSchema: z.ZodType<
   AccountingCompanyResultSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AccountingCompanyResult4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AccountingCompanyResult4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function accountingCompanyResultSourceValueFromJSON(
   jsonString: string,
@@ -286,29 +288,33 @@ export const AccountingCompanyResultValue$inboundSchema: z.ZodType<
   AccountingCompanyResultValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AccountingCompanyResultValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AccountingCompanyResultValue)
+);
 
 /** @internal */
 export const AccountingCompanyResultBaseCurrency$inboundSchema: z.ZodType<
   AccountingCompanyResultBaseCurrency,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AccountingCompanyResult4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AccountingCompanyResultValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AccountingCompanyResult4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AccountingCompanyResultValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function accountingCompanyResultBaseCurrencyFromJSON(
   jsonString: string,
@@ -326,23 +332,25 @@ export const AccountingCompanyResultData$inboundSchema: z.ZodType<
   AccountingCompanyResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  base_currency: z.nullable(
-    z.lazy(() => AccountingCompanyResultBaseCurrency$inboundSchema),
-  ).optional(),
-  fiscal_year_start_day: z.nullable(z.number()).optional(),
-  fiscal_year_start_month: z.nullable(z.number()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "base_currency": "baseCurrency",
-    "fiscal_year_start_day": "fiscalYearStartDay",
-    "fiscal_year_start_month": "fiscalYearStartMonth",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    base_currency: z.nullable(
+      z.lazy(() => AccountingCompanyResultBaseCurrency$inboundSchema),
+    ).optional(),
+    fiscal_year_start_day: z.nullable(z.number()).optional(),
+    fiscal_year_start_month: z.nullable(z.number()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "base_currency": "baseCurrency",
+      "fiscal_year_start_day": "fiscalYearStartDay",
+      "fiscal_year_start_month": "fiscalYearStartMonth",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function accountingCompanyResultDataFromJSON(
   jsonString: string,
@@ -359,11 +367,13 @@ export const AccountingCompanyResult$inboundSchema: z.ZodType<
   AccountingCompanyResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => AccountingCompanyResultData$inboundSchema))
-    .optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => AccountingCompanyResultData$inboundSchema))
+      .optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function accountingCompanyResultFromJSON(
   jsonString: string,
