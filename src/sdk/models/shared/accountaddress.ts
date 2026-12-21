@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -371,7 +371,7 @@ export const AccountAddress4$inboundSchema: z.ZodType<
   AccountAddress4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function accountAddress4FromJSON(
   jsonString: string,
@@ -388,13 +388,15 @@ export const AccountAddressSourceValue$inboundSchema: z.ZodType<
   AccountAddressSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AccountAddress4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AccountAddress4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function accountAddressSourceValueFromJSON(
   jsonString: string,
@@ -411,26 +413,30 @@ export const AccountAddressValue$inboundSchema: z.ZodType<
   AccountAddressValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AccountAddressValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AccountAddressValue)
+);
 
 /** @internal */
 export const Country$inboundSchema: z.ZodType<Country, z.ZodTypeDef, unknown> =
-  z.object({
-    source_value: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => AccountAddress4$inboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(AccountAddressValue$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "source_value": "sourceValue",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      source_value: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => AccountAddress4$inboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(AccountAddressValue$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "source_value": "sourceValue",
+      });
+    })
+  );
 
 export function countryFromJSON(
   jsonString: string,
@@ -447,7 +453,7 @@ export const AccountAddressSchemas4$inboundSchema: z.ZodType<
   AccountAddressSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function accountAddressSchemas4FromJSON(
   jsonString: string,
@@ -464,13 +470,15 @@ export const AccountAddressSchemasSourceValue$inboundSchema: z.ZodType<
   AccountAddressSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AccountAddressSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AccountAddressSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function accountAddressSchemasSourceValueFromJSON(
   jsonString: string,
@@ -487,29 +495,33 @@ export const AccountAddressSchemasValue$inboundSchema: z.ZodType<
   AccountAddressSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AccountAddressSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AccountAddressSchemasValue)
+);
 
 /** @internal */
 export const LocationType$inboundSchema: z.ZodType<
   LocationType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AccountAddressSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AccountAddressSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AccountAddressSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AccountAddressSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function locationTypeFromJSON(
   jsonString: string,
@@ -526,23 +538,25 @@ export const AccountAddress$inboundSchema: z.ZodType<
   AccountAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  city: z.nullable(z.string()).optional(),
-  country: z.nullable(z.lazy(() => Country$inboundSchema)).optional(),
-  location_type: z.nullable(z.lazy(() => LocationType$inboundSchema))
-    .optional(),
-  state: z.nullable(z.string()).optional(),
-  street_1: z.nullable(z.string()).optional(),
-  street_2: z.nullable(z.string()).optional(),
-  zip_code: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "location_type": "locationType",
-    "street_1": "street1",
-    "street_2": "street2",
-    "zip_code": "zipCode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    city: z.nullable(z.string()).optional(),
+    country: z.nullable(z.lazy(() => Country$inboundSchema)).optional(),
+    location_type: z.nullable(z.lazy(() => LocationType$inboundSchema))
+      .optional(),
+    state: z.nullable(z.string()).optional(),
+    street_1: z.nullable(z.string()).optional(),
+    street_2: z.nullable(z.string()).optional(),
+    zip_code: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "location_type": "locationType",
+      "street_1": "street1",
+      "street_2": "street2",
+      "zip_code": "zipCode",
+    });
+  })
+);
 
 export function accountAddressFromJSON(
   jsonString: string,

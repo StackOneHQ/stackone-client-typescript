@@ -1,6 +1,6 @@
 # Setup
 
-Account linking guide
+Connector profile setup guide
 
 ## Example Usage
 

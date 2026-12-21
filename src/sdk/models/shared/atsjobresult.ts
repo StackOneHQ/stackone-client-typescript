@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AtsJob, AtsJob$inboundSchema } from "./atsjob.js";
@@ -19,10 +19,12 @@ export const AtsJobResult$inboundSchema: z.ZodType<
   AtsJobResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: AtsJob$inboundSchema,
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: AtsJob$inboundSchema,
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function atsJobResultFromJSON(
   jsonString: string,

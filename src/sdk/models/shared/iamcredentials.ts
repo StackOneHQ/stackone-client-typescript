@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -217,7 +217,7 @@ export const IamCredentials4$inboundSchema: z.ZodType<
   IamCredentials4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function iamCredentials4FromJSON(
   jsonString: string,
@@ -234,13 +234,15 @@ export const IamCredentialsSourceValue$inboundSchema: z.ZodType<
   IamCredentialsSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => IamCredentials4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => IamCredentials4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function iamCredentialsSourceValueFromJSON(
   jsonString: string,
@@ -257,29 +259,33 @@ export const IamCredentialsValue$inboundSchema: z.ZodType<
   IamCredentialsValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(IamCredentialsValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(IamCredentialsValue)
+);
 
 /** @internal */
 export const AuthType$inboundSchema: z.ZodType<
   AuthType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => IamCredentials4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(IamCredentialsValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => IamCredentials4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(IamCredentialsValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function authTypeFromJSON(
   jsonString: string,
@@ -296,7 +302,9 @@ export const IamCredentialsAvatar$inboundSchema: z.ZodType<
   IamCredentialsAvatar,
   z.ZodTypeDef,
   unknown
-> = z.union([FileSchemas$inboundSchema, z.array(FileT$inboundSchema)]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([FileSchemas$inboundSchema, z.array(FileT$inboundSchema)])
+);
 
 export function iamCredentialsAvatarFromJSON(
   jsonString: string,
@@ -311,14 +319,16 @@ export function iamCredentialsAvatarFromJSON(
 /** @internal */
 export const IamCredentials2$inboundSchema: z.ZodNativeEnum<
   typeof IamCredentials2
-> = z.nativeEnum(IamCredentials2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(IamCredentials2));
 
 /** @internal */
 export const IamCredentialsIsBotUser$inboundSchema: z.ZodType<
   IamCredentialsIsBotUser,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), IamCredentials2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), IamCredentials2$inboundSchema])
+);
 
 export function iamCredentialsIsBotUserFromJSON(
   jsonString: string,
@@ -335,7 +345,7 @@ export const IamCredentialsSchemas4$inboundSchema: z.ZodType<
   IamCredentialsSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function iamCredentialsSchemas4FromJSON(
   jsonString: string,
@@ -352,13 +362,15 @@ export const IamCredentialsSchemasSourceValue$inboundSchema: z.ZodType<
   IamCredentialsSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => IamCredentialsSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => IamCredentialsSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function iamCredentialsSchemasSourceValueFromJSON(
   jsonString: string,
@@ -375,29 +387,33 @@ export const IamCredentialsSchemasValue$inboundSchema: z.ZodType<
   IamCredentialsSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(IamCredentialsSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(IamCredentialsSchemasValue)
+);
 
 /** @internal */
 export const IamCredentialsStatus$inboundSchema: z.ZodType<
   IamCredentialsStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => IamCredentialsSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(IamCredentialsSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => IamCredentialsSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(IamCredentialsSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function iamCredentialsStatusFromJSON(
   jsonString: string,
@@ -414,54 +430,57 @@ export const IamCredentialsUser$inboundSchema: z.ZodType<
   IamCredentialsUser,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  avatar: z.nullable(
-    z.union([FileSchemas$inboundSchema, z.array(FileT$inboundSchema)]),
-  ).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  groups: z.nullable(z.array(IamGroupInput$inboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-  is_bot_user: z.nullable(z.union([z.boolean(), IamCredentials2$inboundSchema]))
-    .optional(),
-  last_active_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  last_login_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  multi_factor_enabled: z.nullable(z.array(IamMfaTypeEnum$inboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-  permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
-  primary_email_address: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  roles: z.nullable(z.array(IamRole$inboundSchema)).optional(),
-  status: z.nullable(z.lazy(() => IamCredentialsStatus$inboundSchema))
-    .optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  username: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "first_name": "firstName",
-    "is_bot_user": "isBotUser",
-    "last_active_at": "lastActiveAt",
-    "last_login_at": "lastLoginAt",
-    "last_name": "lastName",
-    "multi_factor_enabled": "multiFactorEnabled",
-    "primary_email_address": "primaryEmailAddress",
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: z.nullable(
+      z.union([FileSchemas$inboundSchema, z.array(FileT$inboundSchema)]),
+    ).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    groups: z.nullable(z.array(IamGroupInput$inboundSchema)).optional(),
+    id: z.nullable(z.string()).optional(),
+    is_bot_user: z.nullable(
+      z.union([z.boolean(), IamCredentials2$inboundSchema]),
+    ).optional(),
+    last_active_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    last_login_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    multi_factor_enabled: z.nullable(z.array(IamMfaTypeEnum$inboundSchema))
+      .optional(),
+    name: z.nullable(z.string()).optional(),
+    permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
+    primary_email_address: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    roles: z.nullable(z.array(IamRole$inboundSchema)).optional(),
+    status: z.nullable(z.lazy(() => IamCredentialsStatus$inboundSchema))
+      .optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    username: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "first_name": "firstName",
+      "is_bot_user": "isBotUser",
+      "last_active_at": "lastActiveAt",
+      "last_login_at": "lastLoginAt",
+      "last_name": "lastName",
+      "multi_factor_enabled": "multiFactorEnabled",
+      "primary_email_address": "primaryEmailAddress",
+      "remote_id": "remoteId",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function iamCredentialsUserFromJSON(
   jsonString: string,
@@ -478,21 +497,23 @@ export const IamCredentials$inboundSchema: z.ZodType<
   IamCredentials,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auth_type: z.nullable(z.lazy(() => AuthType$inboundSchema)).optional(),
-  last_accessed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
-  scopes: z.nullable(z.array(z.string())).optional(),
-  user: z.nullable(z.lazy(() => IamCredentialsUser$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "auth_type": "authType",
-    "last_accessed_at": "lastAccessedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auth_type: z.nullable(z.lazy(() => AuthType$inboundSchema)).optional(),
+    last_accessed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    permissions: z.nullable(z.array(IamPermission$inboundSchema)).optional(),
+    scopes: z.nullable(z.array(z.string())).optional(),
+    user: z.nullable(z.lazy(() => IamCredentialsUser$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auth_type": "authType",
+      "last_accessed_at": "lastAccessedAt",
+    });
+  })
+);
 
 export function iamCredentialsFromJSON(
   jsonString: string,

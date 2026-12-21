@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -68,19 +68,21 @@ export const ScreeningGetScreeningPackageRequest$outboundSchema: z.ZodType<
   ScreeningGetScreeningPackageRequest$Outbound,
   z.ZodTypeDef,
   ScreeningGetScreeningPackageRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  id: z.string(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    id: z.string(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function screeningGetScreeningPackageRequestToJSON(
   screeningGetScreeningPackageRequest: ScreeningGetScreeningPackageRequest,
@@ -97,22 +99,24 @@ export const ScreeningGetScreeningPackageResponse$inboundSchema: z.ZodType<
   ScreeningGetScreeningPackageResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  ScreeningPackageResult: shared.ScreeningPackageResult$inboundSchema
-    .optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "ScreeningPackageResult": "screeningPackageResult",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    ScreeningPackageResult: shared.ScreeningPackageResult$inboundSchema
+      .optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "ScreeningPackageResult": "screeningPackageResult",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function screeningGetScreeningPackageResponseFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -68,7 +69,7 @@ export const PatchAccountExternalDtoCredentials$outboundSchema: z.ZodType<
   PatchAccountExternalDtoCredentials$Outbound,
   z.ZodTypeDef,
   PatchAccountExternalDtoCredentials
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function patchAccountExternalDtoCredentialsToJSON(
   patchAccountExternalDtoCredentials: PatchAccountExternalDtoCredentials,
@@ -88,7 +89,7 @@ export const Label$outboundSchema: z.ZodType<
   Label$Outbound,
   z.ZodTypeDef,
   Label
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function labelToJSON(label: Label): string {
   return JSON.stringify(Label$outboundSchema.parse(label));
@@ -102,7 +103,7 @@ export const PatchAccountExternalDtoMetadata$outboundSchema: z.ZodType<
   PatchAccountExternalDtoMetadata$Outbound,
   z.ZodTypeDef,
   PatchAccountExternalDtoMetadata
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function patchAccountExternalDtoMetadataToJSON(
   patchAccountExternalDtoMetadata: PatchAccountExternalDtoMetadata,
@@ -122,7 +123,7 @@ export const Secrets$outboundSchema: z.ZodType<
   Secrets$Outbound,
   z.ZodTypeDef,
   Secrets
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function secretsToJSON(secrets: Secrets): string {
   return JSON.stringify(Secrets$outboundSchema.parse(secrets));
@@ -136,7 +137,7 @@ export const SetupInformation$outboundSchema: z.ZodType<
   SetupInformation$Outbound,
   z.ZodTypeDef,
   SetupInformation
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function setupInformationToJSON(
   setupInformation: SetupInformation,
@@ -151,7 +152,9 @@ export const PatchAccountExternalDtoType$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   PatchAccountExternalDtoTypeOpen
-> = openEnums.outboundSchema(PatchAccountExternalDtoType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(PatchAccountExternalDtoType)
+);
 
 /** @internal */
 export type PatchAccountExternalDto$Outbound = {
@@ -177,38 +180,40 @@ export const PatchAccountExternalDto$outboundSchema: z.ZodType<
   PatchAccountExternalDto$Outbound,
   z.ZodTypeDef,
   PatchAccountExternalDto
-> = z.object({
-  authenticationConfigKey: z.nullable(z.string()).optional(),
-  connectorProfileId: z.nullable(z.string()).optional(),
-  credentials: z.nullable(
-    z.lazy(() => PatchAccountExternalDtoCredentials$outboundSchema),
-  ).optional(),
-  environment: z.nullable(z.string()).optional(),
-  integrationId: z.nullable(z.string()).optional(),
-  label: z.nullable(z.lazy(() => Label$outboundSchema)).optional(),
-  metadata: z.nullable(
-    z.lazy(() => PatchAccountExternalDtoMetadata$outboundSchema),
-  ).optional(),
-  originOwnerId: z.nullable(z.string()).optional(),
-  originOwnerName: z.nullable(z.string()).optional(),
-  originUsername: z.nullable(z.string()).optional(),
-  provider: z.nullable(z.string()).optional(),
-  secrets: z.nullable(z.lazy(() => Secrets$outboundSchema)).optional(),
-  setupInformation: z.nullable(z.lazy(() => SetupInformation$outboundSchema))
-    .optional(),
-  shared: z.nullable(z.boolean()).optional(),
-  type: z.nullable(PatchAccountExternalDtoType$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    authenticationConfigKey: "authentication_config_key",
-    connectorProfileId: "connector_profile_id",
-    integrationId: "integration_id",
-    originOwnerId: "origin_owner_id",
-    originOwnerName: "origin_owner_name",
-    originUsername: "origin_username",
-    setupInformation: "setup_information",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authenticationConfigKey: z.nullable(z.string()).optional(),
+    connectorProfileId: z.nullable(z.string()).optional(),
+    credentials: z.nullable(
+      z.lazy(() => PatchAccountExternalDtoCredentials$outboundSchema),
+    ).optional(),
+    environment: z.nullable(z.string()).optional(),
+    integrationId: z.nullable(z.string()).optional(),
+    label: z.nullable(z.lazy(() => Label$outboundSchema)).optional(),
+    metadata: z.nullable(
+      z.lazy(() => PatchAccountExternalDtoMetadata$outboundSchema),
+    ).optional(),
+    originOwnerId: z.nullable(z.string()).optional(),
+    originOwnerName: z.nullable(z.string()).optional(),
+    originUsername: z.nullable(z.string()).optional(),
+    provider: z.nullable(z.string()).optional(),
+    secrets: z.nullable(z.lazy(() => Secrets$outboundSchema)).optional(),
+    setupInformation: z.nullable(z.lazy(() => SetupInformation$outboundSchema))
+      .optional(),
+    shared: z.nullable(z.boolean()).optional(),
+    type: z.nullable(PatchAccountExternalDtoType$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      authenticationConfigKey: "authentication_config_key",
+      connectorProfileId: "connector_profile_id",
+      integrationId: "integration_id",
+      originOwnerId: "origin_owner_id",
+      originOwnerName: "origin_owner_name",
+      originUsername: "origin_username",
+      setupInformation: "setup_information",
+    });
+  })
+);
 
 export function patchAccountExternalDtoToJSON(
   patchAccountExternalDto: PatchAccountExternalDto,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -143,22 +144,22 @@ export type ActionLogsPostDto = {
 };
 
 /** @internal */
-export const HttpMethod$outboundSchema: z.ZodNativeEnum<typeof HttpMethod> = z
-  .nativeEnum(HttpMethod);
+export const HttpMethod$outboundSchema: z.ZodNativeEnum<typeof HttpMethod> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(HttpMethod));
 
 /** @internal */
 export const OrderBy$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   OrderByOpen
-> = openEnums.outboundSchema(OrderBy);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(OrderBy));
 
 /** @internal */
 export const OrderDirection$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   OrderDirectionOpen
-> = openEnums.outboundSchema(OrderDirection);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(OrderDirection));
 
 /** @internal */
 export type Filters$Outbound = {
@@ -189,48 +190,50 @@ export const Filters$outboundSchema: z.ZodType<
   Filters$Outbound,
   z.ZodTypeDef,
   Filters
-> = z.object({
-  accountSecureId: z.nullable(z.array(z.string())).optional(),
-  actionId: z.nullable(z.array(z.string())).optional(),
-  actionRunId: z.nullable(z.array(z.string())).optional(),
-  actionType: z.nullable(z.array(z.string())).optional(),
-  category: z.nullable(z.array(z.string())).optional(),
-  connectorKey: z.nullable(z.array(z.string())).optional(),
-  connectorProfileId: z.nullable(z.array(z.string())).optional(),
-  connectorVersion: z.nullable(z.array(z.string())).optional(),
-  endTime: z.nullable(z.string()).optional(),
-  httpMethod: z.nullable(z.array(HttpMethod$outboundSchema)).optional(),
-  mode: z.nullable(z.array(z.string())).optional(),
-  orderBy: z.nullable(OrderBy$outboundSchema).optional(),
-  orderDirection: z.nullable(OrderDirection$outboundSchema).optional(),
-  originOwnerId: z.nullable(z.array(z.string())).optional(),
-  originOwnerName: z.nullable(z.array(z.string())).optional(),
-  sourceId: z.nullable(z.array(z.string())).optional(),
-  sourceType: z.nullable(z.array(z.string())).optional(),
-  startTime: z.nullable(z.string()).optional(),
-  statusCode: z.nullable(z.array(z.string())).optional(),
-  success: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountSecureId: "account_secure_id",
-    actionId: "action_id",
-    actionRunId: "action_run_id",
-    actionType: "action_type",
-    connectorKey: "connector_key",
-    connectorProfileId: "connector_profile_id",
-    connectorVersion: "connector_version",
-    endTime: "end_time",
-    httpMethod: "http_method",
-    orderBy: "order_by",
-    orderDirection: "order_direction",
-    originOwnerId: "origin_owner_id",
-    originOwnerName: "origin_owner_name",
-    sourceId: "source_id",
-    sourceType: "source_type",
-    startTime: "start_time",
-    statusCode: "status_code",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountSecureId: z.nullable(z.array(z.string())).optional(),
+    actionId: z.nullable(z.array(z.string())).optional(),
+    actionRunId: z.nullable(z.array(z.string())).optional(),
+    actionType: z.nullable(z.array(z.string())).optional(),
+    category: z.nullable(z.array(z.string())).optional(),
+    connectorKey: z.nullable(z.array(z.string())).optional(),
+    connectorProfileId: z.nullable(z.array(z.string())).optional(),
+    connectorVersion: z.nullable(z.array(z.string())).optional(),
+    endTime: z.nullable(z.string()).optional(),
+    httpMethod: z.nullable(z.array(HttpMethod$outboundSchema)).optional(),
+    mode: z.nullable(z.array(z.string())).optional(),
+    orderBy: z.nullable(OrderBy$outboundSchema).optional(),
+    orderDirection: z.nullable(OrderDirection$outboundSchema).optional(),
+    originOwnerId: z.nullable(z.array(z.string())).optional(),
+    originOwnerName: z.nullable(z.array(z.string())).optional(),
+    sourceId: z.nullable(z.array(z.string())).optional(),
+    sourceType: z.nullable(z.array(z.string())).optional(),
+    startTime: z.nullable(z.string()).optional(),
+    statusCode: z.nullable(z.array(z.string())).optional(),
+    success: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountSecureId: "account_secure_id",
+      actionId: "action_id",
+      actionRunId: "action_run_id",
+      actionType: "action_type",
+      connectorKey: "connector_key",
+      connectorProfileId: "connector_profile_id",
+      connectorVersion: "connector_version",
+      endTime: "end_time",
+      httpMethod: "http_method",
+      orderBy: "order_by",
+      orderDirection: "order_direction",
+      originOwnerId: "origin_owner_id",
+      originOwnerName: "origin_owner_name",
+      sourceId: "source_id",
+      sourceType: "source_type",
+      startTime: "start_time",
+      statusCode: "status_code",
+    });
+  })
+);
 
 export function filtersToJSON(filters: Filters): string {
   return JSON.stringify(Filters$outboundSchema.parse(filters));
@@ -248,15 +251,17 @@ export const ActionLogsPostDto$outboundSchema: z.ZodType<
   ActionLogsPostDto$Outbound,
   z.ZodTypeDef,
   ActionLogsPostDto
-> = z.object({
-  filters: z.nullable(z.lazy(() => Filters$outboundSchema)).optional(),
-  page: z.nullable(z.number()).optional(),
-  pageSize: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filters: z.nullable(z.lazy(() => Filters$outboundSchema)).optional(),
+    page: z.nullable(z.number()).optional(),
+    pageSize: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function actionLogsPostDtoToJSON(
   actionLogsPostDto: ActionLogsPostDto,

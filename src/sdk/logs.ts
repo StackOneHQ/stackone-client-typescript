@@ -84,7 +84,7 @@ export class Logs extends ClientSDK {
    * Get Action Policy Log
    *
    * @remarks
-   * Returns the runtime policy decision recorded for an action run: the rules that decided, the version each was at when it decided, the level that decided, the acting principal, and anything a monitored rule observed. Available when the policy layer decided the call; a log row whose `policy_result` is `not_evaluated` has none.
+   * Returns the runtime policy decision recorded for an action run: the rules that decided, the version each was at when it decided, the level that decided, the acting principal, and anything an observing rule recorded. Available when the policy layer decided the call; a log row whose `policy_result` is `not_evaluated` has none.
    */
   async getActionPolicyLog(
     request: operations.StackoneGetActionPolicyLogRequest,
@@ -118,7 +118,7 @@ export class Logs extends ClientSDK {
    * Get Logs Stats Dimensions
    *
    * @remarks
-   * Returns the distinct values available for the requested dimensions (for example connector, account, or status code). Use to populate filter controls and build breakdowns. Values of the `connector_key` dimension also carry a `label` holding the connector display name.
+   * Returns the distinct values available for the requested dimensions (for example connector, account, or status code). Use to populate filter controls and build breakdowns. Values of the `connector_key` dimension also carry a `label` holding the connector display name, and values of the `account_secure_id` dimension carry a `label` holding the account name (the account ID when the account has no name).
    */
   async getLogsStatsDimensions(
     request: shared.DimensionsPostDto,
@@ -257,7 +257,7 @@ export class Logs extends ClientSDK {
    * Returns a paginated list of action logs. Each row summarises a single action or RPC execution and includes an `action_run_id` for drilling into its detail, steps, and advanced payloads.
    */
   async listActionLogs(
-    request: shared.ActionLogsPostDto,
+    request: operations.StackoneListActionLogsRequest,
     options?: RequestOptions,
   ): Promise<operations.StackoneListActionLogsResponse> {
     return unwrapAsync(logsListActionLogs(
@@ -359,7 +359,7 @@ export class Logs extends ClientSDK {
    * Returns a paginated list of unified request logs — StackOne-normalized API requests.
    */
   async listUnifiedLogs(
-    request: shared.UnifiedLogsPostDto,
+    request: operations.StackoneListUnifiedLogsRequest,
     options?: RequestOptions,
   ): Promise<operations.StackoneListUnifiedLogsResponse> {
     return unwrapAsync(logsListUnifiedLogs(

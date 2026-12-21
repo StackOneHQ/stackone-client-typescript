@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { LmsUser, LmsUser$inboundSchema } from "./lmsuser.js";
@@ -19,10 +19,12 @@ export const UserResult$inboundSchema: z.ZodType<
   UserResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: LmsUser$inboundSchema,
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: LmsUser$inboundSchema,
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function userResultFromJSON(
   jsonString: string,

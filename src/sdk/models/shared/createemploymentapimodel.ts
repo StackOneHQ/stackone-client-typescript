@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -510,7 +511,7 @@ export const CreateEmploymentApiModelSchemasContractType4$outboundSchema:
     CreateEmploymentApiModelSchemasContractType4$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasContractType4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createEmploymentApiModelSchemasContractType4ToJSON(
   createEmploymentApiModelSchemasContractType4:
@@ -537,13 +538,15 @@ export const CreateEmploymentApiModelSchemasContractTypeSourceValue$outboundSche
     CreateEmploymentApiModelSchemasContractTypeSourceValue$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasContractTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateEmploymentApiModelSchemasContractType4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateEmploymentApiModelSchemasContractType4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createEmploymentApiModelSchemasContractTypeSourceValueToJSON(
   createEmploymentApiModelSchemasContractTypeSourceValue:
@@ -562,8 +565,8 @@ export const CreateEmploymentApiModelSchemasContractTypeValue$outboundSchema:
     string,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasContractTypeValueOpen
-  > = openEnums.outboundSchema(
-    CreateEmploymentApiModelSchemasContractTypeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(CreateEmploymentApiModelSchemasContractTypeValue)
   );
 
 /** @internal */
@@ -584,24 +587,28 @@ export const CreateEmploymentApiModelContractType$outboundSchema: z.ZodType<
   CreateEmploymentApiModelContractType$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModelContractType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateEmploymentApiModelSchemasContractType4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    CreateEmploymentApiModelSchemasContractTypeValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          CreateEmploymentApiModelSchemasContractType4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      CreateEmploymentApiModelSchemasContractTypeValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createEmploymentApiModelContractTypeToJSON(
   createEmploymentApiModelContractType: CreateEmploymentApiModelContractType,
@@ -629,19 +636,21 @@ export const ContractType$outboundSchema: z.ZodType<
   ContractType$Outbound,
   z.ZodTypeDef,
   ContractType
-> = z.object({
-  contractType: z.nullable(
-    z.lazy(() => CreateEmploymentApiModelContractType$outboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contractType: "contract_type",
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractType: z.nullable(
+      z.lazy(() => CreateEmploymentApiModelContractType$outboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contractType: "contract_type",
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function contractTypeToJSON(contractType: ContractType): string {
   return JSON.stringify(ContractType$outboundSchema.parse(contractType));
@@ -655,7 +664,7 @@ export const CreateEmploymentApiModel4$outboundSchema: z.ZodType<
   CreateEmploymentApiModel4$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createEmploymentApiModel4ToJSON(
   createEmploymentApiModel4: CreateEmploymentApiModel4,
@@ -678,13 +687,15 @@ export const CreateEmploymentApiModelSourceValue$outboundSchema: z.ZodType<
   CreateEmploymentApiModelSourceValue$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModelSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CreateEmploymentApiModel4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CreateEmploymentApiModel4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function createEmploymentApiModelSourceValueToJSON(
   createEmploymentApiModelSourceValue: CreateEmploymentApiModelSourceValue,
@@ -701,7 +712,9 @@ export const CreateEmploymentApiModelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateEmploymentApiModelValueOpen
-> = openEnums.outboundSchema(CreateEmploymentApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateEmploymentApiModelValue)
+);
 
 /** @internal */
 export type EmploymentContractType$Outbound = {
@@ -721,22 +734,24 @@ export const EmploymentContractType$outboundSchema: z.ZodType<
   EmploymentContractType$Outbound,
   z.ZodTypeDef,
   EmploymentContractType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateEmploymentApiModel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateEmploymentApiModelValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateEmploymentApiModel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateEmploymentApiModelValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function employmentContractTypeToJSON(
   employmentContractType: EmploymentContractType,
@@ -754,7 +769,7 @@ export const CreateEmploymentApiModelSchemas4$outboundSchema: z.ZodType<
   CreateEmploymentApiModelSchemas4$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModelSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createEmploymentApiModelSchemas4ToJSON(
   createEmploymentApiModelSchemas4: CreateEmploymentApiModelSchemas4,
@@ -780,13 +795,15 @@ export const CreateEmploymentApiModelSchemasSourceValue$outboundSchema:
     CreateEmploymentApiModelSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateEmploymentApiModelSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateEmploymentApiModelSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createEmploymentApiModelSchemasSourceValueToJSON(
   createEmploymentApiModelSchemasSourceValue:
@@ -804,7 +821,9 @@ export const CreateEmploymentApiModelSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateEmploymentApiModelSchemasValueOpen
-> = openEnums.outboundSchema(CreateEmploymentApiModelSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateEmploymentApiModelSchemasValue)
+);
 
 /** @internal */
 export type EmploymentType$Outbound = {
@@ -824,23 +843,25 @@ export const EmploymentType$outboundSchema: z.ZodType<
   EmploymentType$Outbound,
   z.ZodTypeDef,
   EmploymentType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateEmploymentApiModelSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateEmploymentApiModelSchemasValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateEmploymentApiModelSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateEmploymentApiModelSchemasValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function employmentTypeToJSON(employmentType: EmploymentType): string {
   return JSON.stringify(EmploymentType$outboundSchema.parse(employmentType));
@@ -859,16 +880,18 @@ export const Grade$outboundSchema: z.ZodType<
   Grade$Outbound,
   z.ZodTypeDef,
   Grade
-> = z.object({
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function gradeToJSON(grade: Grade): string {
   return JSON.stringify(Grade$outboundSchema.parse(grade));
@@ -883,7 +906,7 @@ export const CreateEmploymentApiModelSchemasPayFrequency4$outboundSchema:
     CreateEmploymentApiModelSchemasPayFrequency4$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasPayFrequency4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createEmploymentApiModelSchemasPayFrequency4ToJSON(
   createEmploymentApiModelSchemasPayFrequency4:
@@ -910,13 +933,15 @@ export const CreateEmploymentApiModelSchemasPayFrequencySourceValue$outboundSche
     CreateEmploymentApiModelSchemasPayFrequencySourceValue$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasPayFrequencySourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateEmploymentApiModelSchemasPayFrequency4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateEmploymentApiModelSchemasPayFrequency4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createEmploymentApiModelSchemasPayFrequencySourceValueToJSON(
   createEmploymentApiModelSchemasPayFrequencySourceValue:
@@ -935,8 +960,8 @@ export const CreateEmploymentApiModelSchemasPayFrequencyValue$outboundSchema:
     string,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasPayFrequencyValueOpen
-  > = openEnums.outboundSchema(
-    CreateEmploymentApiModelSchemasPayFrequencyValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(CreateEmploymentApiModelSchemasPayFrequencyValue)
   );
 
 /** @internal */
@@ -957,24 +982,28 @@ export const PayFrequency$outboundSchema: z.ZodType<
   PayFrequency$Outbound,
   z.ZodTypeDef,
   PayFrequency
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateEmploymentApiModelSchemasPayFrequency4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    CreateEmploymentApiModelSchemasPayFrequencyValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          CreateEmploymentApiModelSchemasPayFrequency4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      CreateEmploymentApiModelSchemasPayFrequencyValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function payFrequencyToJSON(payFrequency: PayFrequency): string {
   return JSON.stringify(PayFrequency$outboundSchema.parse(payFrequency));
@@ -989,7 +1018,7 @@ export const CreateEmploymentApiModelSchemasPayPeriod4$outboundSchema:
     CreateEmploymentApiModelSchemasPayPeriod4$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasPayPeriod4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createEmploymentApiModelSchemasPayPeriod4ToJSON(
   createEmploymentApiModelSchemasPayPeriod4:
@@ -1016,13 +1045,15 @@ export const CreateEmploymentApiModelSchemasPayPeriodSourceValue$outboundSchema:
     CreateEmploymentApiModelSchemasPayPeriodSourceValue$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasPayPeriodSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateEmploymentApiModelSchemasPayPeriod4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateEmploymentApiModelSchemasPayPeriod4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createEmploymentApiModelSchemasPayPeriodSourceValueToJSON(
   createEmploymentApiModelSchemasPayPeriodSourceValue:
@@ -1041,7 +1072,9 @@ export const CreateEmploymentApiModelSchemasPayPeriodValue$outboundSchema:
     string,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasPayPeriodValueOpen
-  > = openEnums.outboundSchema(CreateEmploymentApiModelSchemasPayPeriodValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(CreateEmploymentApiModelSchemasPayPeriodValue)
+  );
 
 /** @internal */
 export type PayPeriod$Outbound = {
@@ -1061,24 +1094,26 @@ export const PayPeriod$outboundSchema: z.ZodType<
   PayPeriod$Outbound,
   z.ZodTypeDef,
   PayPeriod
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateEmploymentApiModelSchemasPayPeriod4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    CreateEmploymentApiModelSchemasPayPeriodValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateEmploymentApiModelSchemasPayPeriod4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      CreateEmploymentApiModelSchemasPayPeriodValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function payPeriodToJSON(payPeriod: PayPeriod): string {
   return JSON.stringify(PayPeriod$outboundSchema.parse(payPeriod));
@@ -1092,7 +1127,7 @@ export const CreateEmploymentApiModelSchemasType4$outboundSchema: z.ZodType<
   CreateEmploymentApiModelSchemasType4$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModelSchemasType4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createEmploymentApiModelSchemasType4ToJSON(
   createEmploymentApiModelSchemasType4: CreateEmploymentApiModelSchemasType4,
@@ -1118,13 +1153,15 @@ export const CreateEmploymentApiModelSchemasTypeSourceValue$outboundSchema:
     CreateEmploymentApiModelSchemasTypeSourceValue$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateEmploymentApiModelSchemasType4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateEmploymentApiModelSchemasType4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createEmploymentApiModelSchemasTypeSourceValueToJSON(
   createEmploymentApiModelSchemasTypeSourceValue:
@@ -1142,7 +1179,9 @@ export const CreateEmploymentApiModelSchemasTypeValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CreateEmploymentApiModelSchemasTypeValueOpen
-> = openEnums.outboundSchema(CreateEmploymentApiModelSchemasTypeValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CreateEmploymentApiModelSchemasTypeValue)
+);
 
 /** @internal */
 export type CreateEmploymentApiModelSchemasType$Outbound = {
@@ -1162,23 +1201,25 @@ export const CreateEmploymentApiModelSchemasType$outboundSchema: z.ZodType<
   CreateEmploymentApiModelSchemasType$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModelSchemasType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateEmploymentApiModelSchemasType4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateEmploymentApiModelSchemasTypeValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateEmploymentApiModelSchemasType4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CreateEmploymentApiModelSchemasTypeValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function createEmploymentApiModelSchemasTypeToJSON(
   createEmploymentApiModelSchemasType: CreateEmploymentApiModelSchemasType,
@@ -1203,18 +1244,20 @@ export const CreateEmploymentApiModelType$outboundSchema: z.ZodType<
   CreateEmploymentApiModelType$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModelType
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  type: z.nullable(
-    z.lazy(() => CreateEmploymentApiModelSchemasType$outboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    type: z.nullable(
+      z.lazy(() => CreateEmploymentApiModelSchemasType$outboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function createEmploymentApiModelTypeToJSON(
   createEmploymentApiModelType: CreateEmploymentApiModelType,
@@ -1234,7 +1277,7 @@ export const CreateEmploymentApiModelSchemasWorkTime4$outboundSchema: z.ZodType<
   CreateEmploymentApiModelSchemasWorkTime4$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModelSchemasWorkTime4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createEmploymentApiModelSchemasWorkTime4ToJSON(
   createEmploymentApiModelSchemasWorkTime4:
@@ -1261,13 +1304,15 @@ export const CreateEmploymentApiModelSchemasWorkTimeSourceValue$outboundSchema:
     CreateEmploymentApiModelSchemasWorkTimeSourceValue$Outbound,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasWorkTimeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => CreateEmploymentApiModelSchemasWorkTime4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => CreateEmploymentApiModelSchemasWorkTime4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function createEmploymentApiModelSchemasWorkTimeSourceValueToJSON(
   createEmploymentApiModelSchemasWorkTimeSourceValue:
@@ -1286,7 +1331,9 @@ export const CreateEmploymentApiModelSchemasWorkTimeValue$outboundSchema:
     string,
     z.ZodTypeDef,
     CreateEmploymentApiModelSchemasWorkTimeValueOpen
-  > = openEnums.outboundSchema(CreateEmploymentApiModelSchemasWorkTimeValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(CreateEmploymentApiModelSchemasWorkTimeValue)
+  );
 
 /** @internal */
 export type Period$Outbound = {
@@ -1306,23 +1353,26 @@ export const Period$outboundSchema: z.ZodType<
   Period$Outbound,
   z.ZodTypeDef,
   Period
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CreateEmploymentApiModelSchemasWorkTime4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CreateEmploymentApiModelSchemasWorkTimeValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CreateEmploymentApiModelSchemasWorkTime4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      CreateEmploymentApiModelSchemasWorkTimeValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function periodToJSON(period: Period): string {
   return JSON.stringify(Period$outboundSchema.parse(period));
@@ -1339,10 +1389,12 @@ export const WorkTime$outboundSchema: z.ZodType<
   WorkTime$Outbound,
   z.ZodTypeDef,
   WorkTime
-> = z.object({
-  duration: z.nullable(z.string()).optional(),
-  period: z.nullable(z.lazy(() => Period$outboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    duration: z.nullable(z.string()).optional(),
+    period: z.nullable(z.lazy(() => Period$outboundSchema)).optional(),
+  })
+);
 
 export function workTimeToJSON(workTime: WorkTime): string {
   return JSON.stringify(WorkTime$outboundSchema.parse(workTime));
@@ -1373,48 +1425,50 @@ export const CreateEmploymentApiModel$outboundSchema: z.ZodType<
   CreateEmploymentApiModel$Outbound,
   z.ZodTypeDef,
   CreateEmploymentApiModel
-> = z.object({
-  contractType: z.nullable(z.lazy(() => ContractType$outboundSchema))
-    .optional(),
-  effectiveDate: z.nullable(z.date().transform(v => v.toISOString()))
-    .optional(),
-  employmentContractType: z.nullable(
-    z.lazy(() => EmploymentContractType$outboundSchema),
-  ).optional(),
-  employmentType: z.nullable(z.lazy(() => EmploymentType$outboundSchema))
-    .optional(),
-  endDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  grade: z.nullable(z.lazy(() => Grade$outboundSchema)).optional(),
-  jobId: z.nullable(z.string()).optional(),
-  jobTitle: z.nullable(z.string()).optional(),
-  payCurrency: z.nullable(z.string()).optional(),
-  payFrequency: z.nullable(z.lazy(() => PayFrequency$outboundSchema))
-    .optional(),
-  payPeriod: z.nullable(z.lazy(() => PayPeriod$outboundSchema)).optional(),
-  payRate: z.nullable(z.string()).optional(),
-  payrollCode: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => CreateEmploymentApiModelType$outboundSchema))
-    .optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-  workTime: z.nullable(z.lazy(() => WorkTime$outboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contractType: "contract_type",
-    effectiveDate: "effective_date",
-    employmentContractType: "employment_contract_type",
-    employmentType: "employment_type",
-    endDate: "end_date",
-    jobId: "job_id",
-    jobTitle: "job_title",
-    payCurrency: "pay_currency",
-    payFrequency: "pay_frequency",
-    payPeriod: "pay_period",
-    payRate: "pay_rate",
-    payrollCode: "payroll_code",
-    unifiedCustomFields: "unified_custom_fields",
-    workTime: "work_time",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractType: z.nullable(z.lazy(() => ContractType$outboundSchema))
+      .optional(),
+    effectiveDate: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    employmentContractType: z.nullable(
+      z.lazy(() => EmploymentContractType$outboundSchema),
+    ).optional(),
+    employmentType: z.nullable(z.lazy(() => EmploymentType$outboundSchema))
+      .optional(),
+    endDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    grade: z.nullable(z.lazy(() => Grade$outboundSchema)).optional(),
+    jobId: z.nullable(z.string()).optional(),
+    jobTitle: z.nullable(z.string()).optional(),
+    payCurrency: z.nullable(z.string()).optional(),
+    payFrequency: z.nullable(z.lazy(() => PayFrequency$outboundSchema))
+      .optional(),
+    payPeriod: z.nullable(z.lazy(() => PayPeriod$outboundSchema)).optional(),
+    payRate: z.nullable(z.string()).optional(),
+    payrollCode: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => CreateEmploymentApiModelType$outboundSchema))
+      .optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+    workTime: z.nullable(z.lazy(() => WorkTime$outboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contractType: "contract_type",
+      effectiveDate: "effective_date",
+      employmentContractType: "employment_contract_type",
+      employmentType: "employment_type",
+      endDate: "end_date",
+      jobId: "job_id",
+      jobTitle: "job_title",
+      payCurrency: "pay_currency",
+      payFrequency: "pay_frequency",
+      payPeriod: "pay_period",
+      payRate: "pay_rate",
+      payrollCode: "payroll_code",
+      unifiedCustomFields: "unified_custom_fields",
+      workTime: "work_time",
+    });
+  })
+);
 
 export function createEmploymentApiModelToJSON(
   createEmploymentApiModel: CreateEmploymentApiModel,

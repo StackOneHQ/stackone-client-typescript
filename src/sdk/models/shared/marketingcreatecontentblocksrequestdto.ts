@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -79,7 +80,7 @@ export const MarketingCreateContentBlocksRequestDto4$outboundSchema: z.ZodType<
   MarketingCreateContentBlocksRequestDto4$Outbound,
   z.ZodTypeDef,
   MarketingCreateContentBlocksRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function marketingCreateContentBlocksRequestDto4ToJSON(
   marketingCreateContentBlocksRequestDto4:
@@ -106,13 +107,15 @@ export const MarketingCreateContentBlocksRequestDtoSourceValue$outboundSchema:
     MarketingCreateContentBlocksRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     MarketingCreateContentBlocksRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => MarketingCreateContentBlocksRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => MarketingCreateContentBlocksRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function marketingCreateContentBlocksRequestDtoSourceValueToJSON(
   marketingCreateContentBlocksRequestDtoSourceValue:
@@ -131,7 +134,9 @@ export const MarketingCreateContentBlocksRequestDtoValue$outboundSchema:
     string,
     z.ZodTypeDef,
     MarketingCreateContentBlocksRequestDtoValueOpen
-  > = openEnums.outboundSchema(MarketingCreateContentBlocksRequestDtoValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(MarketingCreateContentBlocksRequestDtoValue)
+  );
 
 /** @internal */
 export type MarketingCreateContentBlocksRequestDtoType$Outbound = {
@@ -152,24 +157,26 @@ export const MarketingCreateContentBlocksRequestDtoType$outboundSchema:
     MarketingCreateContentBlocksRequestDtoType$Outbound,
     z.ZodTypeDef,
     MarketingCreateContentBlocksRequestDtoType
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => MarketingCreateContentBlocksRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      MarketingCreateContentBlocksRequestDtoValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => MarketingCreateContentBlocksRequestDto4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        MarketingCreateContentBlocksRequestDtoValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function marketingCreateContentBlocksRequestDtoTypeToJSON(
   marketingCreateContentBlocksRequestDtoType:
@@ -196,15 +203,17 @@ export const MarketingCreateContentBlocksRequestDto$outboundSchema: z.ZodType<
   MarketingCreateContentBlocksRequestDto$Outbound,
   z.ZodTypeDef,
   MarketingCreateContentBlocksRequestDto
-> = z.object({
-  content: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  type: z.nullable(
-    z.lazy(() => MarketingCreateContentBlocksRequestDtoType$outboundSchema),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    content: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    type: z.nullable(
+      z.lazy(() => MarketingCreateContentBlocksRequestDtoType$outboundSchema),
+    ).optional(),
+  })
+);
 
 export function marketingCreateContentBlocksRequestDtoToJSON(
   marketingCreateContentBlocksRequestDto:

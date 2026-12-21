@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 /**
  * Request id (string or number). Echoed back in the response.
@@ -24,7 +25,7 @@ export type JsonRpcMessageDto = {
    */
   jsonrpc: string;
   /**
-   * JSON-RPC method name. Supported values: initialize, tools/list, tools/call.
+   * JSON-RPC method name, such as initialize (before 2026-07-28), server/discover (2026-07-28), tools/list or tools/call.
    */
   method: string;
   /**
@@ -37,8 +38,8 @@ export type JsonRpcMessageDto = {
 export type Id$Outbound = string | number;
 
 /** @internal */
-export const Id$outboundSchema: z.ZodType<Id$Outbound, z.ZodTypeDef, Id> = z
-  .union([z.string(), z.number()]);
+export const Id$outboundSchema: z.ZodType<Id$Outbound, z.ZodTypeDef, Id> =
+  /* @__PURE__ */ lazySchema$(() => z.union([z.string(), z.number()]));
 
 export function idToJSON(id: Id): string {
   return JSON.stringify(Id$outboundSchema.parse(id));
@@ -52,7 +53,7 @@ export const Params$outboundSchema: z.ZodType<
   Params$Outbound,
   z.ZodTypeDef,
   Params
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function paramsToJSON(params: Params): string {
   return JSON.stringify(Params$outboundSchema.parse(params));
@@ -71,12 +72,14 @@ export const JsonRpcMessageDto$outboundSchema: z.ZodType<
   JsonRpcMessageDto$Outbound,
   z.ZodTypeDef,
   JsonRpcMessageDto
-> = z.object({
-  id: z.nullable(z.union([z.string(), z.number()])).optional(),
-  jsonrpc: z.string(),
-  method: z.string(),
-  params: z.nullable(z.lazy(() => Params$outboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.union([z.string(), z.number()])).optional(),
+    jsonrpc: z.string(),
+    method: z.string(),
+    params: z.nullable(z.lazy(() => Params$outboundSchema)).optional(),
+  })
+);
 
 export function jsonRpcMessageDtoToJSON(
   jsonRpcMessageDto: JsonRpcMessageDto,

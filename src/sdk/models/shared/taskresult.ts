@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -193,7 +193,7 @@ export const TaskResult4$inboundSchema: z.ZodType<
   TaskResult4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function taskResult4FromJSON(
   jsonString: string,
@@ -210,13 +210,15 @@ export const TaskResultSourceValue$inboundSchema: z.ZodType<
   TaskResultSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TaskResult4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TaskResult4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function taskResultSourceValueFromJSON(
   jsonString: string,
@@ -233,29 +235,31 @@ export const TaskResultValue$inboundSchema: z.ZodType<
   TaskResultValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TaskResultValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TaskResultValue));
 
 /** @internal */
 export const TaskResultStatus$inboundSchema: z.ZodType<
   TaskResultStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TaskResult4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TaskResultValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TaskResult4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TaskResultValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function taskResultStatusFromJSON(
   jsonString: string,
@@ -272,7 +276,7 @@ export const TaskResultSchemas4$inboundSchema: z.ZodType<
   TaskResultSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function taskResultSchemas4FromJSON(
   jsonString: string,
@@ -289,13 +293,15 @@ export const TaskResultSchemasSourceValue$inboundSchema: z.ZodType<
   TaskResultSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TaskResultSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TaskResultSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function taskResultSchemasSourceValueFromJSON(
   jsonString: string,
@@ -312,29 +318,33 @@ export const TaskResultSchemasValue$inboundSchema: z.ZodType<
   TaskResultSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TaskResultSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TaskResultSchemasValue)
+);
 
 /** @internal */
 export const TaskResultType$inboundSchema: z.ZodType<
   TaskResultType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TaskResultSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TaskResultSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TaskResultSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TaskResultSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function taskResultTypeFromJSON(
   jsonString: string,
@@ -351,50 +361,52 @@ export const TaskResultData$inboundSchema: z.ZodType<
   TaskResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  assigned_by_employee_id: z.nullable(z.string()).optional(),
-  assigned_by_employee_name: z.nullable(z.string()).optional(),
-  attachments: z.nullable(z.array(FileT$inboundSchema)).optional(),
-  comments: z.nullable(z.array(TaskCommentApiModel$inboundSchema)).optional(),
-  completion_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.nullable(z.string()).optional(),
-  due_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  employee_id: z.nullable(z.string()).optional(),
-  extracted_links: z.nullable(z.array(z.string())).optional(),
-  id: z.nullable(z.string()).optional(),
-  link_to_task: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  next_task_id: z.nullable(z.string()).optional(),
-  parent_process_name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  status: z.nullable(z.lazy(() => TaskResultStatus$inboundSchema)).optional(),
-  type: z.nullable(z.lazy(() => TaskResultType$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "assigned_by_employee_id": "assignedByEmployeeId",
-    "assigned_by_employee_name": "assignedByEmployeeName",
-    "completion_date": "completionDate",
-    "created_at": "createdAt",
-    "due_date": "dueDate",
-    "employee_id": "employeeId",
-    "extracted_links": "extractedLinks",
-    "link_to_task": "linkToTask",
-    "next_task_id": "nextTaskId",
-    "parent_process_name": "parentProcessName",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assigned_by_employee_id: z.nullable(z.string()).optional(),
+    assigned_by_employee_name: z.nullable(z.string()).optional(),
+    attachments: z.nullable(z.array(FileT$inboundSchema)).optional(),
+    comments: z.nullable(z.array(TaskCommentApiModel$inboundSchema)).optional(),
+    completion_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    due_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    employee_id: z.nullable(z.string()).optional(),
+    extracted_links: z.nullable(z.array(z.string())).optional(),
+    id: z.nullable(z.string()).optional(),
+    link_to_task: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    next_task_id: z.nullable(z.string()).optional(),
+    parent_process_name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    status: z.nullable(z.lazy(() => TaskResultStatus$inboundSchema)).optional(),
+    type: z.nullable(z.lazy(() => TaskResultType$inboundSchema)).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "assigned_by_employee_id": "assignedByEmployeeId",
+      "assigned_by_employee_name": "assignedByEmployeeName",
+      "completion_date": "completionDate",
+      "created_at": "createdAt",
+      "due_date": "dueDate",
+      "employee_id": "employeeId",
+      "extracted_links": "extractedLinks",
+      "link_to_task": "linkToTask",
+      "next_task_id": "nextTaskId",
+      "parent_process_name": "parentProcessName",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function taskResultDataFromJSON(
   jsonString: string,
@@ -411,10 +423,12 @@ export const TaskResult$inboundSchema: z.ZodType<
   TaskResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => TaskResultData$inboundSchema)).optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => TaskResultData$inboundSchema)).optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function taskResultFromJSON(
   jsonString: string,

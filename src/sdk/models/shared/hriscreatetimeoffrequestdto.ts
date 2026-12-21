@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -184,7 +185,9 @@ export type HrisCreateTimeOffRequestDto = {
 /** @internal */
 export const HrisCreateTimeOffRequestDto2$outboundSchema: z.ZodNativeEnum<
   typeof HrisCreateTimeOffRequestDto2
-> = z.nativeEnum(HrisCreateTimeOffRequestDto2);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(HrisCreateTimeOffRequestDto2)
+);
 
 /** @internal */
 export type EndHalfDay$Outbound = boolean | string;
@@ -194,7 +197,9 @@ export const EndHalfDay$outboundSchema: z.ZodType<
   EndHalfDay$Outbound,
   z.ZodTypeDef,
   EndHalfDay
-> = z.union([z.boolean(), HrisCreateTimeOffRequestDto2$outboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), HrisCreateTimeOffRequestDto2$outboundSchema])
+);
 
 export function endHalfDayToJSON(endHalfDay: EndHalfDay): string {
   return JSON.stringify(EndHalfDay$outboundSchema.parse(endHalfDay));
@@ -212,15 +217,17 @@ export const HrisCreateTimeOffRequestDtoReason$outboundSchema: z.ZodType<
   HrisCreateTimeOffRequestDtoReason$Outbound,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDtoReason
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function hrisCreateTimeOffRequestDtoReasonToJSON(
   hrisCreateTimeOffRequestDtoReason: HrisCreateTimeOffRequestDtoReason,
@@ -234,9 +241,10 @@ export function hrisCreateTimeOffRequestDtoReasonToJSON(
 
 /** @internal */
 export const HrisCreateTimeOffRequestDtoSchemas2$outboundSchema:
-  z.ZodNativeEnum<typeof HrisCreateTimeOffRequestDtoSchemas2> = z.nativeEnum(
-    HrisCreateTimeOffRequestDtoSchemas2,
-  );
+  z.ZodNativeEnum<typeof HrisCreateTimeOffRequestDtoSchemas2> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(HrisCreateTimeOffRequestDtoSchemas2)
+    );
 
 /** @internal */
 export type StartHalfDay$Outbound = boolean | string;
@@ -246,7 +254,9 @@ export const StartHalfDay$outboundSchema: z.ZodType<
   StartHalfDay$Outbound,
   z.ZodTypeDef,
   StartHalfDay
-> = z.union([z.boolean(), HrisCreateTimeOffRequestDtoSchemas2$outboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), HrisCreateTimeOffRequestDtoSchemas2$outboundSchema])
+);
 
 export function startHalfDayToJSON(startHalfDay: StartHalfDay): string {
   return JSON.stringify(StartHalfDay$outboundSchema.parse(startHalfDay));
@@ -260,7 +270,7 @@ export const HrisCreateTimeOffRequestDto4$outboundSchema: z.ZodType<
   HrisCreateTimeOffRequestDto4$Outbound,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateTimeOffRequestDto4ToJSON(
   hrisCreateTimeOffRequestDto4: HrisCreateTimeOffRequestDto4,
@@ -285,13 +295,15 @@ export const HrisCreateTimeOffRequestDtoSourceValue$outboundSchema: z.ZodType<
   HrisCreateTimeOffRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HrisCreateTimeOffRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HrisCreateTimeOffRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisCreateTimeOffRequestDtoSourceValueToJSON(
   hrisCreateTimeOffRequestDtoSourceValue:
@@ -309,7 +321,9 @@ export const HrisCreateTimeOffRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDtoValueOpen
-> = openEnums.outboundSchema(HrisCreateTimeOffRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(HrisCreateTimeOffRequestDtoValue)
+);
 
 /** @internal */
 export type HrisCreateTimeOffRequestDtoStatus$Outbound = {
@@ -329,22 +343,25 @@ export const HrisCreateTimeOffRequestDtoStatus$outboundSchema: z.ZodType<
   HrisCreateTimeOffRequestDtoStatus$Outbound,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDtoStatus
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisCreateTimeOffRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisCreateTimeOffRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisCreateTimeOffRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisCreateTimeOffRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateTimeOffRequestDtoStatusToJSON(
   hrisCreateTimeOffRequestDtoStatus: HrisCreateTimeOffRequestDtoStatus,
@@ -364,7 +381,7 @@ export const HrisCreateTimeOffRequestDtoSchemas4$outboundSchema: z.ZodType<
   HrisCreateTimeOffRequestDtoSchemas4$Outbound,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDtoSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateTimeOffRequestDtoSchemas4ToJSON(
   hrisCreateTimeOffRequestDtoSchemas4: HrisCreateTimeOffRequestDtoSchemas4,
@@ -390,13 +407,15 @@ export const HrisCreateTimeOffRequestDtoSchemasSourceValue$outboundSchema:
     HrisCreateTimeOffRequestDtoSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateTimeOffRequestDtoSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisCreateTimeOffRequestDtoSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => HrisCreateTimeOffRequestDtoSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateTimeOffRequestDtoSchemasSourceValueToJSON(
   hrisCreateTimeOffRequestDtoSchemasSourceValue:
@@ -414,7 +433,9 @@ export const HrisCreateTimeOffRequestDtoSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDtoSchemasValueOpen
-> = openEnums.outboundSchema(HrisCreateTimeOffRequestDtoSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(HrisCreateTimeOffRequestDtoSchemasValue)
+);
 
 /** @internal */
 export type HrisCreateTimeOffRequestDtoType$Outbound = {
@@ -434,23 +455,25 @@ export const HrisCreateTimeOffRequestDtoType$outboundSchema: z.ZodType<
   HrisCreateTimeOffRequestDtoType$Outbound,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDtoType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisCreateTimeOffRequestDtoSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisCreateTimeOffRequestDtoSchemasValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisCreateTimeOffRequestDtoSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisCreateTimeOffRequestDtoSchemasValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateTimeOffRequestDtoTypeToJSON(
   hrisCreateTimeOffRequestDtoType: HrisCreateTimeOffRequestDtoType,
@@ -482,37 +505,43 @@ export const HrisCreateTimeOffRequestDto$outboundSchema: z.ZodType<
   HrisCreateTimeOffRequestDto$Outbound,
   z.ZodTypeDef,
   HrisCreateTimeOffRequestDto
-> = z.object({
-  approverId: z.nullable(z.string()).optional(),
-  comment: z.nullable(z.string()).optional(),
-  endDate: z.nullable(z.string()).optional(),
-  endHalfDay: z.nullable(
-    z.union([z.boolean(), HrisCreateTimeOffRequestDto2$outboundSchema]),
-  ).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  reason: z.nullable(
-    z.lazy(() => HrisCreateTimeOffRequestDtoReason$outboundSchema),
-  ).optional(),
-  startDate: z.nullable(z.string()).optional(),
-  startHalfDay: z.nullable(
-    z.union([z.boolean(), HrisCreateTimeOffRequestDtoSchemas2$outboundSchema]),
-  ).optional(),
-  status: z.nullable(
-    z.lazy(() => HrisCreateTimeOffRequestDtoStatus$outboundSchema),
-  ).optional(),
-  timeOffPolicyId: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => HrisCreateTimeOffRequestDtoType$outboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    approverId: "approver_id",
-    endDate: "end_date",
-    endHalfDay: "end_half_day",
-    startDate: "start_date",
-    startHalfDay: "start_half_day",
-    timeOffPolicyId: "time_off_policy_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    approverId: z.nullable(z.string()).optional(),
+    comment: z.nullable(z.string()).optional(),
+    endDate: z.nullable(z.string()).optional(),
+    endHalfDay: z.nullable(
+      z.union([z.boolean(), HrisCreateTimeOffRequestDto2$outboundSchema]),
+    ).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    reason: z.nullable(
+      z.lazy(() => HrisCreateTimeOffRequestDtoReason$outboundSchema),
+    ).optional(),
+    startDate: z.nullable(z.string()).optional(),
+    startHalfDay: z.nullable(
+      z.union([
+        z.boolean(),
+        HrisCreateTimeOffRequestDtoSchemas2$outboundSchema,
+      ]),
+    ).optional(),
+    status: z.nullable(
+      z.lazy(() => HrisCreateTimeOffRequestDtoStatus$outboundSchema),
+    ).optional(),
+    timeOffPolicyId: z.nullable(z.string()).optional(),
+    type: z.nullable(
+      z.lazy(() => HrisCreateTimeOffRequestDtoType$outboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      approverId: "approver_id",
+      endDate: "end_date",
+      endHalfDay: "end_half_day",
+      startDate: "start_date",
+      startHalfDay: "start_half_day",
+      timeOffPolicyId: "time_off_policy_id",
+    });
+  })
+);
 
 export function hrisCreateTimeOffRequestDtoToJSON(
   hrisCreateTimeOffRequestDto: HrisCreateTimeOffRequestDto,

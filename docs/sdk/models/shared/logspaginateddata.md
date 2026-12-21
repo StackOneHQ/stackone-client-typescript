@@ -8,6 +8,12 @@
 ```typescript
 const value: shared.ActionLog = {
   accountId: "45355976281015164504",
+  actingUser: {
+    email: "jane.doe@example.com",
+    id: "user_2bc4d6e8",
+    name: "Jane Doe",
+  },
+  actingUserId: "user_2bc4d6e8",
   actionId: "get_employees",
   actionRunId: "adbf752f-6457-4ddd-89b3-98ae2252b83b",
   actionType: "sync",
@@ -30,6 +36,9 @@ const value: shared.ActionLog = {
   connectorProfileId: "profile-123",
   connectorVersion: "1.0.0",
   durationMs: 356,
+  effects: [
+    Effects.Read,
+  ],
   endTime: new Date("2021-01-01T00:00:00Z"),
   eventTime: new Date("2021-01-01T00:00:00Z"),
   httpMethod: "GET",
@@ -62,6 +71,12 @@ const value: shared.ActionLog = {
 ```typescript
 const value: shared.UnifiedLog = {
   accountId: "45355976281015164504",
+  actingUser: {
+    email: "jane.doe@example.com",
+    id: "user_2bc4d6e8",
+    name: "Jane Doe",
+  },
+  actingUserId: "user_2bc4d6e8",
   action: "list",
   agentId: "agent-123",
   authId: "auth-123",

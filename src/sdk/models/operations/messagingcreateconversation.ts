@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -55,19 +55,21 @@ export const MessagingCreateConversationRequest$outboundSchema: z.ZodType<
   MessagingCreateConversationRequest$Outbound,
   z.ZodTypeDef,
   MessagingCreateConversationRequest
-> = z.object({
-  messagingCreateConversationRequestDto:
-    shared.MessagingCreateConversationRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
     messagingCreateConversationRequestDto:
-      "MessagingCreateConversationRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+      shared.MessagingCreateConversationRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      messagingCreateConversationRequestDto:
+        "MessagingCreateConversationRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function messagingCreateConversationRequestToJSON(
   messagingCreateConversationRequest: MessagingCreateConversationRequest,
@@ -84,21 +86,23 @@ export const MessagingCreateConversationResponse$inboundSchema: z.ZodType<
   MessagingCreateConversationResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  CreateResult: shared.CreateResult$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "CreateResult": "createResult",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    CreateResult: shared.CreateResult$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "CreateResult": "createResult",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function messagingCreateConversationResponseFromJSON(
   jsonString: string,

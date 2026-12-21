@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -57,19 +57,21 @@ export const AtsOrderBackgroundCheckRequestRequest$outboundSchema: z.ZodType<
   AtsOrderBackgroundCheckRequestRequest$Outbound,
   z.ZodTypeDef,
   AtsOrderBackgroundCheckRequestRequest
-> = z.object({
-  atsCreateBackgroundCheckOrderRequestDto:
-    shared.AtsCreateBackgroundCheckOrderRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
     atsCreateBackgroundCheckOrderRequestDto:
-      "AtsCreateBackgroundCheckOrderRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+      shared.AtsCreateBackgroundCheckOrderRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      atsCreateBackgroundCheckOrderRequestDto:
+        "AtsCreateBackgroundCheckOrderRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function atsOrderBackgroundCheckRequestRequestToJSON(
   atsOrderBackgroundCheckRequestRequest: AtsOrderBackgroundCheckRequestRequest,
@@ -86,22 +88,24 @@ export const AtsOrderBackgroundCheckRequestResponse$inboundSchema: z.ZodType<
   AtsOrderBackgroundCheckRequestResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  CreateBackgroundCheckOrderResult: shared
-    .CreateBackgroundCheckOrderResult$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "CreateBackgroundCheckOrderResult": "createBackgroundCheckOrderResult",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    CreateBackgroundCheckOrderResult: shared
+      .CreateBackgroundCheckOrderResult$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "CreateBackgroundCheckOrderResult": "createBackgroundCheckOrderResult",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function atsOrderBackgroundCheckRequestResponseFromJSON(
   jsonString: string,

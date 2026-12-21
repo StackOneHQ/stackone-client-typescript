@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -31,12 +31,14 @@ export const ConnectorProfileVersion$inboundSchema: z.ZodType<
   ConnectorProfileVersion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  builtin: z.boolean(),
-  owner: z.string(),
-  pinned: z.boolean(),
-  version: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    builtin: z.boolean(),
+    owner: z.string(),
+    pinned: z.boolean(),
+    version: z.string(),
+  })
+);
 
 export function connectorProfileVersionFromJSON(
   jsonString: string,

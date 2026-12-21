@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 /**
  * The value of the additional data
@@ -33,7 +34,9 @@ export const AdditionalDataValue$outboundSchema: z.ZodType<
   AdditionalDataValue$Outbound,
   z.ZodTypeDef,
   AdditionalDataValue
-> = z.union([z.string(), z.array(z.string())]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.string(), z.array(z.string())])
+);
 
 export function additionalDataValueToJSON(
   additionalDataValue: AdditionalDataValue,
@@ -55,15 +58,17 @@ export const AdditionalData$outboundSchema: z.ZodType<
   AdditionalData$Outbound,
   z.ZodTypeDef,
   AdditionalData
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  value: z.nullable(z.union([z.string(), z.array(z.string())])).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    value: z.nullable(z.union([z.string(), z.array(z.string())])).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function additionalDataToJSON(additionalData: AdditionalData): string {
   return JSON.stringify(AdditionalData$outboundSchema.parse(additionalData));

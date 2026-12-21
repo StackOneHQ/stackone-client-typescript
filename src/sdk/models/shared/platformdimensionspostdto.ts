@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -142,7 +143,7 @@ export type PlatformDimensionsPostDtoFilters = {
    */
   transportType?: Array<string> | null | undefined;
   /**
-   * Filter by the actor's email. Recorded when the request carried a dashboard user session, whose identity the IDP authenticated; absent for api keys and for signed internal calls, which carry a user id alone. On an event with no resolved user at all — a failed sign-in, which has neither a user id nor an organization — it is the only thing identifying who acted.
+   * Filter by the actor's email. Recorded when the request carried a dashboard user session, whose identity the IDP authenticated; recorded too for a personal api key, as the email stored on the key when it was created; absent for project api keys and for signed internal calls, which carry a user id alone. On an event with no resolved user at all — a failed sign-in, which has neither a user id nor an organization — it is the only thing identifying who acted.
    */
   userEmail?: Array<string> | null | undefined;
   /**
@@ -168,23 +169,28 @@ export type PlatformDimensionsPostDto = {
 
 /** @internal */
 export const PlatformDimensionsPostDtoDimensions$outboundSchema:
-  z.ZodNativeEnum<typeof PlatformDimensionsPostDtoDimensions> = z.nativeEnum(
-    PlatformDimensionsPostDtoDimensions,
-  );
+  z.ZodNativeEnum<typeof PlatformDimensionsPostDtoDimensions> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PlatformDimensionsPostDtoDimensions)
+    );
 
 /** @internal */
 export const PlatformDimensionsPostDtoOrderBy$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   PlatformDimensionsPostDtoOrderByOpen
-> = openEnums.outboundSchema(PlatformDimensionsPostDtoOrderBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(PlatformDimensionsPostDtoOrderBy)
+);
 
 /** @internal */
 export const PlatformDimensionsPostDtoOrderDirection$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   PlatformDimensionsPostDtoOrderDirectionOpen
-> = openEnums.outboundSchema(PlatformDimensionsPostDtoOrderDirection);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(PlatformDimensionsPostDtoOrderDirection)
+);
 
 /** @internal */
 export type PlatformDimensionsPostDtoFilters$Outbound = {
@@ -217,55 +223,57 @@ export const PlatformDimensionsPostDtoFilters$outboundSchema: z.ZodType<
   PlatformDimensionsPostDtoFilters$Outbound,
   z.ZodTypeDef,
   PlatformDimensionsPostDtoFilters
-> = z.object({
-  action: z.nullable(z.array(z.string())).optional(),
-  agentId: z.nullable(z.array(z.string())).optional(),
-  authId: z.nullable(z.array(z.string())).optional(),
-  authType: z.nullable(z.array(z.string())).optional(),
-  endTime: z.nullable(z.string()).optional(),
-  eventId: z.nullable(z.array(z.string())).optional(),
-  eventType: z.nullable(z.array(z.string())).optional(),
-  ipAddress: z.nullable(z.array(z.string())).optional(),
-  isRead: z.nullable(z.boolean()).optional(),
-  orderBy: z.nullable(PlatformDimensionsPostDtoOrderBy$outboundSchema)
-    .optional(),
-  orderDirection: z.nullable(
-    PlatformDimensionsPostDtoOrderDirection$outboundSchema,
-  ).optional(),
-  resource: z.nullable(z.array(z.string())).optional(),
-  resourceId: z.nullable(z.array(z.string())).optional(),
-  sessionId: z.nullable(z.array(z.string())).optional(),
-  sourceId: z.nullable(z.array(z.string())).optional(),
-  sourceType: z.nullable(z.array(z.string())).optional(),
-  startTime: z.nullable(z.string()).optional(),
-  statusCode: z.nullable(z.array(z.string())).optional(),
-  success: z.nullable(z.boolean()).optional(),
-  transportType: z.nullable(z.array(z.string())).optional(),
-  userEmail: z.nullable(z.array(z.string())).optional(),
-  userId: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    agentId: "agent_id",
-    authId: "auth_id",
-    authType: "auth_type",
-    endTime: "end_time",
-    eventId: "event_id",
-    eventType: "event_type",
-    ipAddress: "ip_address",
-    isRead: "is_read",
-    orderBy: "order_by",
-    orderDirection: "order_direction",
-    resourceId: "resource_id",
-    sessionId: "session_id",
-    sourceId: "source_id",
-    sourceType: "source_type",
-    startTime: "start_time",
-    statusCode: "status_code",
-    transportType: "transport_type",
-    userEmail: "user_email",
-    userId: "user_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action: z.nullable(z.array(z.string())).optional(),
+    agentId: z.nullable(z.array(z.string())).optional(),
+    authId: z.nullable(z.array(z.string())).optional(),
+    authType: z.nullable(z.array(z.string())).optional(),
+    endTime: z.nullable(z.string()).optional(),
+    eventId: z.nullable(z.array(z.string())).optional(),
+    eventType: z.nullable(z.array(z.string())).optional(),
+    ipAddress: z.nullable(z.array(z.string())).optional(),
+    isRead: z.nullable(z.boolean()).optional(),
+    orderBy: z.nullable(PlatformDimensionsPostDtoOrderBy$outboundSchema)
+      .optional(),
+    orderDirection: z.nullable(
+      PlatformDimensionsPostDtoOrderDirection$outboundSchema,
+    ).optional(),
+    resource: z.nullable(z.array(z.string())).optional(),
+    resourceId: z.nullable(z.array(z.string())).optional(),
+    sessionId: z.nullable(z.array(z.string())).optional(),
+    sourceId: z.nullable(z.array(z.string())).optional(),
+    sourceType: z.nullable(z.array(z.string())).optional(),
+    startTime: z.nullable(z.string()).optional(),
+    statusCode: z.nullable(z.array(z.string())).optional(),
+    success: z.nullable(z.boolean()).optional(),
+    transportType: z.nullable(z.array(z.string())).optional(),
+    userEmail: z.nullable(z.array(z.string())).optional(),
+    userId: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      agentId: "agent_id",
+      authId: "auth_id",
+      authType: "auth_type",
+      endTime: "end_time",
+      eventId: "event_id",
+      eventType: "event_type",
+      ipAddress: "ip_address",
+      isRead: "is_read",
+      orderBy: "order_by",
+      orderDirection: "order_direction",
+      resourceId: "resource_id",
+      sessionId: "session_id",
+      sourceId: "source_id",
+      sourceType: "source_type",
+      startTime: "start_time",
+      statusCode: "status_code",
+      transportType: "transport_type",
+      userEmail: "user_email",
+      userId: "user_id",
+    });
+  })
+);
 
 export function platformDimensionsPostDtoFiltersToJSON(
   platformDimensionsPostDtoFilters: PlatformDimensionsPostDtoFilters,
@@ -289,17 +297,19 @@ export const PlatformDimensionsPostDto$outboundSchema: z.ZodType<
   PlatformDimensionsPostDto$Outbound,
   z.ZodTypeDef,
   PlatformDimensionsPostDto
-> = z.object({
-  dimensions: z.array(PlatformDimensionsPostDtoDimensions$outboundSchema),
-  filters: z.nullable(
-    z.lazy(() => PlatformDimensionsPostDtoFilters$outboundSchema),
-  ).optional(),
-  maxValues: z.nullable(z.number().default(100)),
-}).transform((v) => {
-  return remap$(v, {
-    maxValues: "max_values",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dimensions: z.array(PlatformDimensionsPostDtoDimensions$outboundSchema),
+    filters: z.nullable(
+      z.lazy(() => PlatformDimensionsPostDtoFilters$outboundSchema),
+    ).optional(),
+    maxValues: z.nullable(z.number().default(100)),
+  }).transform((v) => {
+    return remap$(v, {
+      maxValues: "max_values",
+    });
+  })
+);
 
 export function platformDimensionsPostDtoToJSON(
   platformDimensionsPostDto: PlatformDimensionsPostDto,

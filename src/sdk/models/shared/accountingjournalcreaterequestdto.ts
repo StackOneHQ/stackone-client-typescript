@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -244,7 +245,7 @@ export const AccountingJournalCreateRequestDto4$outboundSchema: z.ZodType<
   AccountingJournalCreateRequestDto4$Outbound,
   z.ZodTypeDef,
   AccountingJournalCreateRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function accountingJournalCreateRequestDto4ToJSON(
   accountingJournalCreateRequestDto4: AccountingJournalCreateRequestDto4,
@@ -270,13 +271,15 @@ export const AccountingJournalCreateRequestDtoSourceValue$outboundSchema:
     AccountingJournalCreateRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     AccountingJournalCreateRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => AccountingJournalCreateRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => AccountingJournalCreateRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function accountingJournalCreateRequestDtoSourceValueToJSON(
   accountingJournalCreateRequestDtoSourceValue:
@@ -294,7 +297,9 @@ export const AccountingJournalCreateRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AccountingJournalCreateRequestDtoValueOpen
-> = openEnums.outboundSchema(AccountingJournalCreateRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AccountingJournalCreateRequestDtoValue)
+);
 
 /** @internal */
 export type CurrencyCode$Outbound = {
@@ -314,23 +319,25 @@ export const CurrencyCode$outboundSchema: z.ZodType<
   CurrencyCode$Outbound,
   z.ZodTypeDef,
   CurrencyCode
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AccountingJournalCreateRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AccountingJournalCreateRequestDtoValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AccountingJournalCreateRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AccountingJournalCreateRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function currencyCodeToJSON(currencyCode: CurrencyCode): string {
   return JSON.stringify(CurrencyCode$outboundSchema.parse(currencyCode));
@@ -351,22 +358,24 @@ export const AccountingJournalCreateRequestDto$outboundSchema: z.ZodType<
   AccountingJournalCreateRequestDto$Outbound,
   z.ZodTypeDef,
   AccountingJournalCreateRequestDto
-> = z.object({
-  currencyCode: z.nullable(z.lazy(() => CurrencyCode$outboundSchema))
-    .optional(),
-  exchangeRate: z.nullable(z.number()).optional(),
-  lines: z.nullable(z.array(CreateJournalLine$outboundSchema)).optional(),
-  memo: z.nullable(z.string()).optional(),
-  reference: z.nullable(z.string()).optional(),
-  transactionDate: z.nullable(z.date().transform(v => v.toISOString()))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    currencyCode: "currency_code",
-    exchangeRate: "exchange_rate",
-    transactionDate: "transaction_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    currencyCode: z.nullable(z.lazy(() => CurrencyCode$outboundSchema))
+      .optional(),
+    exchangeRate: z.nullable(z.number()).optional(),
+    lines: z.nullable(z.array(CreateJournalLine$outboundSchema)).optional(),
+    memo: z.nullable(z.string()).optional(),
+    reference: z.nullable(z.string()).optional(),
+    transactionDate: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      currencyCode: "currency_code",
+      exchangeRate: "exchange_rate",
+      transactionDate: "transaction_date",
+    });
+  })
+);
 
 export function accountingJournalCreateRequestDtoToJSON(
   accountingJournalCreateRequestDto: AccountingJournalCreateRequestDto,

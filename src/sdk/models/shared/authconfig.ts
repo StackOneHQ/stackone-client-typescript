@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -84,39 +84,45 @@ export const AuthConfig$inboundSchema: z.ZodType<
   AuthConfig,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.boolean(),
-  authentication_config_key: z.nullable(z.string()).optional(),
-  authentication_config_label: z.nullable(z.string()).optional(),
-  categories: z.array(z.string()),
-  connector_key: z.string(),
-  connector_label: z.string(),
-  connector_owner: z.nullable(z.string()).optional(),
-  connector_pinned_version: z.nullable(z.string()).optional(),
-  connector_version: z.nullable(z.string()).optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  default: z.boolean(),
-  environment: z.nullable(z.string()).optional(),
-  id: z.string(),
-  logo_url: z.string(),
-  name: z.string(),
-  release_stage: z.string(),
-  updated_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-}).transform((v) => {
-  return remap$(v, {
-    "authentication_config_key": "authenticationConfigKey",
-    "authentication_config_label": "authenticationConfigLabel",
-    "connector_key": "connectorKey",
-    "connector_label": "connectorLabel",
-    "connector_owner": "connectorOwner",
-    "connector_pinned_version": "connectorPinnedVersion",
-    "connector_version": "connectorVersion",
-    "created_at": "createdAt",
-    "logo_url": "logoUrl",
-    "release_stage": "releaseStage",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.boolean(),
+    authentication_config_key: z.nullable(z.string()).optional(),
+    authentication_config_label: z.nullable(z.string()).optional(),
+    categories: z.array(z.string()),
+    connector_key: z.string(),
+    connector_label: z.string(),
+    connector_owner: z.nullable(z.string()).optional(),
+    connector_pinned_version: z.nullable(z.string()).optional(),
+    connector_version: z.nullable(z.string()).optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    default: z.boolean(),
+    environment: z.nullable(z.string()).optional(),
+    id: z.string(),
+    logo_url: z.string(),
+    name: z.string(),
+    release_stage: z.string(),
+    updated_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "authentication_config_key": "authenticationConfigKey",
+      "authentication_config_label": "authenticationConfigLabel",
+      "connector_key": "connectorKey",
+      "connector_label": "connectorLabel",
+      "connector_owner": "connectorOwner",
+      "connector_pinned_version": "connectorPinnedVersion",
+      "connector_version": "connectorVersion",
+      "created_at": "createdAt",
+      "logo_url": "logoUrl",
+      "release_stage": "releaseStage",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function authConfigFromJSON(
   jsonString: string,

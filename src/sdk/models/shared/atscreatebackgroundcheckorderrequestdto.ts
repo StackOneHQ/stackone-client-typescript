@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -245,7 +246,7 @@ export const AtsCreateBackgroundCheckOrderRequestDto4$outboundSchema: z.ZodType<
   AtsCreateBackgroundCheckOrderRequestDto4$Outbound,
   z.ZodTypeDef,
   AtsCreateBackgroundCheckOrderRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsCreateBackgroundCheckOrderRequestDto4ToJSON(
   atsCreateBackgroundCheckOrderRequestDto4:
@@ -272,13 +273,15 @@ export const AtsCreateBackgroundCheckOrderRequestDtoSourceValue$outboundSchema:
     AtsCreateBackgroundCheckOrderRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     AtsCreateBackgroundCheckOrderRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => AtsCreateBackgroundCheckOrderRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => AtsCreateBackgroundCheckOrderRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function atsCreateBackgroundCheckOrderRequestDtoSourceValueToJSON(
   atsCreateBackgroundCheckOrderRequestDtoSourceValue:
@@ -297,7 +300,9 @@ export const AtsCreateBackgroundCheckOrderRequestDtoValue$outboundSchema:
     string,
     z.ZodTypeDef,
     AtsCreateBackgroundCheckOrderRequestDtoValueOpen
-  > = openEnums.outboundSchema(AtsCreateBackgroundCheckOrderRequestDtoValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(AtsCreateBackgroundCheckOrderRequestDtoValue)
+  );
 
 /** @internal */
 export type AtsCreateBackgroundCheckOrderRequestDtoApplicationStatus$Outbound =
@@ -319,24 +324,26 @@ export const AtsCreateBackgroundCheckOrderRequestDtoApplicationStatus$outboundSc
     AtsCreateBackgroundCheckOrderRequestDtoApplicationStatus$Outbound,
     z.ZodTypeDef,
     AtsCreateBackgroundCheckOrderRequestDtoApplicationStatus
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => AtsCreateBackgroundCheckOrderRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      AtsCreateBackgroundCheckOrderRequestDtoValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => AtsCreateBackgroundCheckOrderRequestDto4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        AtsCreateBackgroundCheckOrderRequestDtoValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function atsCreateBackgroundCheckOrderRequestDtoApplicationStatusToJSON(
   atsCreateBackgroundCheckOrderRequestDtoApplicationStatus:
@@ -365,21 +372,21 @@ export const AtsCreateBackgroundCheckOrderRequestDtoApplication$outboundSchema:
     AtsCreateBackgroundCheckOrderRequestDtoApplication$Outbound,
     z.ZodTypeDef,
     AtsCreateBackgroundCheckOrderRequestDtoApplication
-  > = z.object({
-    applicationStatus: z.nullable(
-      z.lazy(() =>
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      applicationStatus: z.nullable(z.lazy(() =>
         AtsCreateBackgroundCheckOrderRequestDtoApplicationStatus$outboundSchema
-      ),
-    ).optional(),
-    id: z.nullable(z.string()).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      applicationStatus: "application_status",
-      remoteId: "remote_id",
-    });
-  });
+      )).optional(),
+      id: z.nullable(z.string()).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        applicationStatus: "application_status",
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function atsCreateBackgroundCheckOrderRequestDtoApplicationToJSON(
   atsCreateBackgroundCheckOrderRequestDtoApplication:
@@ -409,22 +416,24 @@ export const AtsCreateBackgroundCheckOrderRequestDtoCandidate$outboundSchema:
     AtsCreateBackgroundCheckOrderRequestDtoCandidate$Outbound,
     z.ZodTypeDef,
     AtsCreateBackgroundCheckOrderRequestDtoCandidate
-  > = z.object({
-    emails: z.nullable(z.array(CandidateEmail$outboundSchema)).optional(),
-    firstName: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    lastName: z.nullable(z.string()).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    profileUrl: z.nullable(z.string()).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      firstName: "first_name",
-      lastName: "last_name",
-      profileUrl: "profile_url",
-      remoteId: "remote_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      emails: z.nullable(z.array(CandidateEmail$outboundSchema)).optional(),
+      firstName: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      lastName: z.nullable(z.string()).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      profileUrl: z.nullable(z.string()).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        firstName: "first_name",
+        lastName: "last_name",
+        profileUrl: "profile_url",
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function atsCreateBackgroundCheckOrderRequestDtoCandidateToJSON(
   atsCreateBackgroundCheckOrderRequestDtoCandidate:
@@ -447,19 +456,22 @@ export type Job$Outbound = {
 };
 
 /** @internal */
-export const Job$outboundSchema: z.ZodType<Job$Outbound, z.ZodTypeDef, Job> = z
-  .object({
-    hiringTeam: z.nullable(z.array(AtsJobHiringTeam$outboundSchema)).optional(),
-    id: z.nullable(z.string()).optional(),
-    passthrough: z.nullable(z.record(z.any())).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-    title: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      hiringTeam: "hiring_team",
-      remoteId: "remote_id",
-    });
-  });
+export const Job$outboundSchema: z.ZodType<Job$Outbound, z.ZodTypeDef, Job> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      hiringTeam: z.nullable(z.array(AtsJobHiringTeam$outboundSchema))
+        .optional(),
+      id: z.nullable(z.string()).optional(),
+      passthrough: z.nullable(z.record(z.any())).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+      title: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        hiringTeam: "hiring_team",
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function jobToJSON(job: Job): string {
   return JSON.stringify(Job$outboundSchema.parse(job));
@@ -480,17 +492,19 @@ export const AtsCreateBackgroundCheckOrderRequestDtoPackage$outboundSchema:
     AtsCreateBackgroundCheckOrderRequestDtoPackage$Outbound,
     z.ZodTypeDef,
     AtsCreateBackgroundCheckOrderRequestDtoPackage
-  > = z.object({
-    description: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remoteId: z.nullable(z.string()).optional(),
-    tests: z.nullable(z.array(Package$outboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      remoteId: "remote_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      description: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remoteId: z.nullable(z.string()).optional(),
+      tests: z.nullable(z.array(Package$outboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        remoteId: "remote_id",
+      });
+    })
+  );
 
 export function atsCreateBackgroundCheckOrderRequestDtoPackageToJSON(
   atsCreateBackgroundCheckOrderRequestDtoPackage:
@@ -518,21 +532,23 @@ export const Requester$outboundSchema: z.ZodType<
   Requester$Outbound,
   z.ZodTypeDef,
   Requester
-> = z.object({
-  email: z.nullable(z.string()).optional(),
-  firstName: z.nullable(z.string()).optional(),
-  lastName: z.nullable(z.string()).optional(),
-  remoteUserId: z.nullable(z.string()).optional(),
-  role: z.nullable(z.string()).optional(),
-  userId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    lastName: "last_name",
-    remoteUserId: "remote_user_id",
-    userId: "user_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.nullable(z.string()).optional(),
+    firstName: z.nullable(z.string()).optional(),
+    lastName: z.nullable(z.string()).optional(),
+    remoteUserId: z.nullable(z.string()).optional(),
+    role: z.nullable(z.string()).optional(),
+    userId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      lastName: "last_name",
+      remoteUserId: "remote_user_id",
+      userId: "user_id",
+    });
+  })
+);
 
 export function requesterToJSON(requester: Requester): string {
   return JSON.stringify(Requester$outboundSchema.parse(requester));
@@ -565,32 +581,34 @@ export const AtsCreateBackgroundCheckOrderRequestDto$outboundSchema: z.ZodType<
   AtsCreateBackgroundCheckOrderRequestDto$Outbound,
   z.ZodTypeDef,
   AtsCreateBackgroundCheckOrderRequestDto
-> = z.object({
-  application: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application: z.nullable(z.lazy(() =>
       AtsCreateBackgroundCheckOrderRequestDtoApplication$outboundSchema
-    ),
-  ).optional(),
-  candidate: z.nullable(
-    z.lazy(() =>
+    )).optional(),
+    candidate: z.nullable(z.lazy(() =>
       AtsCreateBackgroundCheckOrderRequestDtoCandidate$outboundSchema
-    ),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  job: z.nullable(z.lazy(() => Job$outboundSchema)).optional(),
-  package: z.nullable(
-    z.lazy(() => AtsCreateBackgroundCheckOrderRequestDtoPackage$outboundSchema),
-  ).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  requester: z.nullable(z.lazy(() => Requester$outboundSchema)).optional(),
-  resultsUpdateUrl: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-    resultsUpdateUrl: "results_update_url",
-  });
-});
+    )).optional(),
+    id: z.nullable(z.string()).optional(),
+    job: z.nullable(z.lazy(() =>
+      Job$outboundSchema
+    )).optional(),
+    package: z.nullable(z.lazy(() =>
+      AtsCreateBackgroundCheckOrderRequestDtoPackage$outboundSchema
+    )).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    requester: z.nullable(z.lazy(() =>
+      Requester$outboundSchema
+    )).optional(),
+    resultsUpdateUrl: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+      resultsUpdateUrl: "results_update_url",
+    });
+  })
+);
 
 export function atsCreateBackgroundCheckOrderRequestDtoToJSON(
   atsCreateBackgroundCheckOrderRequestDto:

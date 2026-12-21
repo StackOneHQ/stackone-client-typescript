@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type ActionSearchDto = {
   /**
@@ -42,19 +43,21 @@ export const ActionSearchDto$outboundSchema: z.ZodType<
   ActionSearchDto$Outbound,
   z.ZodTypeDef,
   ActionSearchDto
-> = z.object({
-  connector: z.string().optional(),
-  connectorVersions: z.record(z.array(z.string())).optional(),
-  minSimilarity: z.number().default(0.2),
-  query: z.string(),
-  topK: z.number().default(100),
-}).transform((v) => {
-  return remap$(v, {
-    connectorVersions: "connector_versions",
-    minSimilarity: "min_similarity",
-    topK: "top_k",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connector: z.string().optional(),
+    connectorVersions: z.record(z.array(z.string())).optional(),
+    minSimilarity: z.number().default(0.2),
+    query: z.string(),
+    topK: z.number().default(100),
+  }).transform((v) => {
+    return remap$(v, {
+      connectorVersions: "connector_versions",
+      minSimilarity: "min_similarity",
+      topK: "top_k",
+    });
+  })
+);
 
 export function actionSearchDtoToJSON(
   actionSearchDto: ActionSearchDto,

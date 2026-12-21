@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -1327,8 +1327,8 @@ export type FileT = {
 };
 
 /** @internal */
-export const File4$inboundSchema: z.ZodType<File4, z.ZodTypeDef, unknown> = z
-  .object({});
+export const File4$inboundSchema: z.ZodType<File4, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function file4FromJSON(
   jsonString: string,
@@ -1345,13 +1345,15 @@ export const FileSourceValue$inboundSchema: z.ZodType<
   FileSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => File4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => File4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function fileSourceValueFromJSON(
   jsonString: string,
@@ -1368,22 +1370,24 @@ export const FileCategory$inboundSchema: z.ZodType<
   FileCategory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => File4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => File4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function fileCategoryFromJSON(
   jsonString: string,
@@ -1400,7 +1404,7 @@ export const FileSchemas4$inboundSchema: z.ZodType<
   FileSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function fileSchemas4FromJSON(
   jsonString: string,
@@ -1417,13 +1421,15 @@ export const FileSchemasSourceValue$inboundSchema: z.ZodType<
   FileSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => FileSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => FileSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function fileSchemasSourceValueFromJSON(
   jsonString: string,
@@ -1440,29 +1446,31 @@ export const FileValue$inboundSchema: z.ZodType<
   FileValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(FileValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(FileValue));
 
 /** @internal */
 export const FileFileFormat$inboundSchema: z.ZodType<
   FileFileFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => FileSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(FileValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => FileSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(FileValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function fileFileFormatFromJSON(
   jsonString: string,
@@ -1475,33 +1483,35 @@ export function fileFileFormatFromJSON(
 }
 
 /** @internal */
-export const FileT$inboundSchema: z.ZodType<FileT, z.ZodTypeDef, unknown> = z
-  .object({
-    category: z.nullable(z.lazy(() => FileCategory$inboundSchema)).optional(),
-    category_id: z.nullable(z.string()).optional(),
-    contents: z.nullable(z.array(Content$inboundSchema)).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    file_format: z.nullable(z.lazy(() => FileFileFormat$inboundSchema))
-      .optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    remote_url: z.nullable(z.string()).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "category_id": "categoryId",
-      "created_at": "createdAt",
-      "file_format": "fileFormat",
-      "remote_id": "remoteId",
-      "remote_url": "remoteUrl",
-      "updated_at": "updatedAt",
-    });
-  });
+export const FileT$inboundSchema: z.ZodType<FileT, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      category: z.nullable(z.lazy(() => FileCategory$inboundSchema)).optional(),
+      category_id: z.nullable(z.string()).optional(),
+      contents: z.nullable(z.array(Content$inboundSchema)).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      file_format: z.nullable(z.lazy(() => FileFileFormat$inboundSchema))
+        .optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      remote_url: z.nullable(z.string()).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "category_id": "categoryId",
+        "created_at": "createdAt",
+        "file_format": "fileFormat",
+        "remote_id": "remoteId",
+        "remote_url": "remoteUrl",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function fileFromJSON(
   jsonString: string,

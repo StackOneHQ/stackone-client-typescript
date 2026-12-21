@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -98,50 +98,54 @@ export const OverallRecommendation$inboundSchema: z.ZodType<
   OverallRecommendationOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(OverallRecommendation);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(OverallRecommendation)
+);
 
 /** @internal */
 export const Scorecard$inboundSchema: z.ZodType<
   Scorecard,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  application_id: z.nullable(z.string()).optional(),
-  author_id: z.nullable(z.string()).optional(),
-  candidate_id: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  interview_id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  overall_recommendation: z.nullable(OverallRecommendation$inboundSchema)
-    .optional(),
-  remote_application_id: z.nullable(z.string()).optional(),
-  remote_author_id: z.nullable(z.string()).optional(),
-  remote_candidate_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_interview_id: z.nullable(z.string()).optional(),
-  sections: z.nullable(z.array(ScorecardSection$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "application_id": "applicationId",
-    "author_id": "authorId",
-    "candidate_id": "candidateId",
-    "created_at": "createdAt",
-    "interview_id": "interviewId",
-    "overall_recommendation": "overallRecommendation",
-    "remote_application_id": "remoteApplicationId",
-    "remote_author_id": "remoteAuthorId",
-    "remote_candidate_id": "remoteCandidateId",
-    "remote_id": "remoteId",
-    "remote_interview_id": "remoteInterviewId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application_id: z.nullable(z.string()).optional(),
+    author_id: z.nullable(z.string()).optional(),
+    candidate_id: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    interview_id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    overall_recommendation: z.nullable(OverallRecommendation$inboundSchema)
+      .optional(),
+    remote_application_id: z.nullable(z.string()).optional(),
+    remote_author_id: z.nullable(z.string()).optional(),
+    remote_candidate_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_interview_id: z.nullable(z.string()).optional(),
+    sections: z.nullable(z.array(ScorecardSection$inboundSchema)).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "application_id": "applicationId",
+      "author_id": "authorId",
+      "candidate_id": "candidateId",
+      "created_at": "createdAt",
+      "interview_id": "interviewId",
+      "overall_recommendation": "overallRecommendation",
+      "remote_application_id": "remoteApplicationId",
+      "remote_author_id": "remoteAuthorId",
+      "remote_candidate_id": "remoteCandidateId",
+      "remote_id": "remoteId",
+      "remote_interview_id": "remoteInterviewId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function scorecardFromJSON(
   jsonString: string,

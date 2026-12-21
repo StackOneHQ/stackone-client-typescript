@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -29,22 +29,24 @@ export const WriteResultApiModel$inboundSchema: z.ZodType<
   WriteResultApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  message: z.nullable(z.string()).optional(),
-  provider_errors: z.nullable(z.array(ProviderErrorApiModel$inboundSchema))
-    .optional(),
-  statusCode: z.nullable(z.number()).optional(),
-  timestamp: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  unified_warnings: z.nullable(z.array(UnifiedWarningApiModel$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "provider_errors": "providerErrors",
-    "unified_warnings": "unifiedWarnings",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    message: z.nullable(z.string()).optional(),
+    provider_errors: z.nullable(z.array(ProviderErrorApiModel$inboundSchema))
+      .optional(),
+    statusCode: z.nullable(z.number()).optional(),
+    timestamp: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    unified_warnings: z.nullable(z.array(UnifiedWarningApiModel$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "provider_errors": "providerErrors",
+      "unified_warnings": "unifiedWarnings",
+    });
+  })
+);
 
 export function writeResultApiModelFromJSON(
   jsonString: string,

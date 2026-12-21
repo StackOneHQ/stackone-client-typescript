@@ -13,9 +13,9 @@ let value: RawResponse = {
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `body`             | *shared.Body*      | :heavy_minus_sign: | N/A                |
-| `method`           | *string*           | :heavy_check_mark: | N/A                |
-| `response`         | *shared.ResponseT* | :heavy_minus_sign: | N/A                |
-| `url`              | *string*           | :heavy_check_mark: | N/A                |
+| Field                    | Type                     | Required                 | Description              |
+| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| `body`                   | *shared.RawResponseBody* | :heavy_minus_sign:       | N/A                      |
+| `method`                 | *string*                 | :heavy_check_mark:       | N/A                      |
+| `response`               | *shared.ResponseT*       | :heavy_minus_sign:       | N/A                      |
+| `url`                    | *string*                 | :heavy_check_mark:       | N/A                      |

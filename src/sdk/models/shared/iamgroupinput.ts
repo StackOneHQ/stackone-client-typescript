@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { IamGroupType, IamGroupType$inboundSchema } from "./iamgroup.js";
@@ -53,35 +53,37 @@ export const IamGroupInput$inboundSchema: z.ZodType<
   IamGroupInput,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  child_group_ids: z.nullable(z.array(z.string())).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  organization_id: z.nullable(z.string()).optional(),
-  parent_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_parent_id: z.nullable(z.string()).optional(),
-  roles: z.nullable(z.array(IamRole$inboundSchema)).optional(),
-  type: z.nullable(IamGroupType$inboundSchema).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  users: z.nullable(z.array(IamUser$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "child_group_ids": "childGroupIds",
-    "created_at": "createdAt",
-    "organization_id": "organizationId",
-    "parent_id": "parentId",
-    "remote_id": "remoteId",
-    "remote_parent_id": "remoteParentId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    child_group_ids: z.nullable(z.array(z.string())).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    organization_id: z.nullable(z.string()).optional(),
+    parent_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_parent_id: z.nullable(z.string()).optional(),
+    roles: z.nullable(z.array(IamRole$inboundSchema)).optional(),
+    type: z.nullable(IamGroupType$inboundSchema).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    users: z.nullable(z.array(IamUser$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "child_group_ids": "childGroupIds",
+      "created_at": "createdAt",
+      "organization_id": "organizationId",
+      "parent_id": "parentId",
+      "remote_id": "remoteId",
+      "remote_parent_id": "remoteParentId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function iamGroupInputFromJSON(
   jsonString: string,

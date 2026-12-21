@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Question, Question$inboundSchema } from "./question.js";
@@ -35,14 +35,16 @@ export type JobPostingQuestionnaire = {
 /** @internal */
 export const JobPostingQuestionnaire2$inboundSchema: z.ZodNativeEnum<
   typeof JobPostingQuestionnaire2
-> = z.nativeEnum(JobPostingQuestionnaire2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(JobPostingQuestionnaire2));
 
 /** @internal */
 export const JobPostingQuestionnaireInternal$inboundSchema: z.ZodType<
   JobPostingQuestionnaireInternal,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), JobPostingQuestionnaire2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), JobPostingQuestionnaire2$inboundSchema])
+);
 
 export function jobPostingQuestionnaireInternalFromJSON(
   jsonString: string,
@@ -59,19 +61,21 @@ export const JobPostingQuestionnaire$inboundSchema: z.ZodType<
   JobPostingQuestionnaire,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  internal: z.nullable(
-    z.union([z.boolean(), JobPostingQuestionnaire2$inboundSchema]),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  questions: z.nullable(z.array(Question$inboundSchema)).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    internal: z.nullable(
+      z.union([z.boolean(), JobPostingQuestionnaire2$inboundSchema]),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    questions: z.nullable(z.array(Question$inboundSchema)).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function jobPostingQuestionnaireFromJSON(
   jsonString: string,

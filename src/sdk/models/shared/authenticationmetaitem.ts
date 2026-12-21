@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -13,7 +13,21 @@ import {
 } from "./guidesectionmeta.js";
 
 /**
- * Configuration guide
+ * Provider access, such as an admin role or permission, needed to set up or link with this method
+ */
+export type Requirements = {
+  /**
+   * Provider access needed by the end-user to link an account, in Markdown
+   */
+  config?: string | null | undefined;
+  /**
+   * Provider access needed to set up the connector profile (e.g., creating an OAuth app), in Markdown
+   */
+  setup?: string | null | undefined;
+};
+
+/**
+ * Account linking guide
  */
 export type Config = {
   /**
@@ -27,7 +41,7 @@ export type Config = {
 };
 
 /**
- * Account linking guide
+ * Connector profile setup guide
  */
 export type Setup = {
   /**
@@ -45,13 +59,27 @@ export type Setup = {
  */
 export type Guides = {
   /**
-   * Configuration guide
+   * Account linking guide
    */
   config?: Config | null | undefined;
   /**
-   * Account linking guide
+   * Connector profile setup guide
    */
   setup?: Setup | null | undefined;
+};
+
+/**
+ * Provider access, such as an admin role or permission, needed to set up or link with this method
+ */
+export type AuthenticationMetaItemRequirements = {
+  /**
+   * Provider access needed by the end-user to link an account, in Markdown
+   */
+  config?: string | null | undefined;
+  /**
+   * Provider access needed to set up the connector profile (e.g., creating an OAuth app), in Markdown
+   */
+  setup?: string | null | undefined;
 };
 
 /**
@@ -70,9 +98,17 @@ export type Support = {
    * Link to support documentation
    */
   link?: string | null | undefined;
+  /**
+   * Provider access, such as an admin role or permission, needed to set up or link with this method
+   */
+  requirements?: AuthenticationMetaItemRequirements | null | undefined;
 };
 
 export type AuthenticationMetaItem = {
+  /**
+   * Present, and `true`, when this authentication method can link accounts at SSO sign-in (Cross App Access) in at least one of its environments. Set only on the entries of the connector's own `authentication` list: the entries listed under an action or an event action never carry it, whatever the method supports.
+   */
+  crossAppAccess?: boolean | null | undefined;
   /**
    * The authentication key
    */
@@ -82,9 +118,17 @@ export type AuthenticationMetaItem = {
    */
   label?: string | null | undefined;
   /**
+   * The release stage of this authentication method (e.g., ga, beta, preview)
+   */
+  releaseStage?: string | null | undefined;
+  /**
    * The required scopes for this authentication method
    */
   requiredScopes?: Array<string> | null | undefined;
+  /**
+   * Provider access, such as an admin role or permission, needed to set up or link with this method
+   */
+  requirements?: Requirements | null | undefined;
   /**
    * The support information for this authentication method, including configuration and account linking guides
    */
@@ -96,11 +140,35 @@ export type AuthenticationMetaItem = {
 };
 
 /** @internal */
-export const Config$inboundSchema: z.ZodType<Config, z.ZodTypeDef, unknown> = z
-  .object({
-    sections: z.array(GuideSectionMeta$inboundSchema),
-    warning: z.nullable(z.string()).optional(),
-  });
+export const Requirements$inboundSchema: z.ZodType<
+  Requirements,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    config: z.nullable(z.string()).optional(),
+    setup: z.nullable(z.string()).optional(),
+  })
+);
+
+export function requirementsFromJSON(
+  jsonString: string,
+): SafeParseResult<Requirements, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Requirements$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Requirements' from JSON`,
+  );
+}
+
+/** @internal */
+export const Config$inboundSchema: z.ZodType<Config, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sections: z.array(GuideSectionMeta$inboundSchema),
+      warning: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function configFromJSON(
   jsonString: string,
@@ -113,11 +181,13 @@ export function configFromJSON(
 }
 
 /** @internal */
-export const Setup$inboundSchema: z.ZodType<Setup, z.ZodTypeDef, unknown> = z
-  .object({
-    sections: z.array(GuideSectionMeta$inboundSchema),
-    warning: z.nullable(z.string()).optional(),
-  });
+export const Setup$inboundSchema: z.ZodType<Setup, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sections: z.array(GuideSectionMeta$inboundSchema),
+      warning: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function setupFromJSON(
   jsonString: string,
@@ -130,11 +200,13 @@ export function setupFromJSON(
 }
 
 /** @internal */
-export const Guides$inboundSchema: z.ZodType<Guides, z.ZodTypeDef, unknown> = z
-  .object({
-    config: z.nullable(z.lazy(() => Config$inboundSchema)).optional(),
-    setup: z.nullable(z.lazy(() => Setup$inboundSchema)).optional(),
-  });
+export const Guides$inboundSchema: z.ZodType<Guides, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      config: z.nullable(z.lazy(() => Config$inboundSchema)).optional(),
+      setup: z.nullable(z.lazy(() => Setup$inboundSchema)).optional(),
+    })
+  );
 
 export function guidesFromJSON(
   jsonString: string,
@@ -147,12 +219,40 @@ export function guidesFromJSON(
 }
 
 /** @internal */
-export const Support$inboundSchema: z.ZodType<Support, z.ZodTypeDef, unknown> =
+export const AuthenticationMetaItemRequirements$inboundSchema: z.ZodType<
+  AuthenticationMetaItemRequirements,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    description: z.nullable(z.string()).optional(),
-    guides: z.nullable(z.lazy(() => Guides$inboundSchema)).optional(),
-    link: z.nullable(z.string()).optional(),
-  });
+    config: z.nullable(z.string()).optional(),
+    setup: z.nullable(z.string()).optional(),
+  })
+);
+
+export function authenticationMetaItemRequirementsFromJSON(
+  jsonString: string,
+): SafeParseResult<AuthenticationMetaItemRequirements, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      AuthenticationMetaItemRequirements$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AuthenticationMetaItemRequirements' from JSON`,
+  );
+}
+
+/** @internal */
+export const Support$inboundSchema: z.ZodType<Support, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      description: z.nullable(z.string()).optional(),
+      guides: z.nullable(z.lazy(() => Guides$inboundSchema)).optional(),
+      link: z.nullable(z.string()).optional(),
+      requirements: z.nullable(
+        z.lazy(() => AuthenticationMetaItemRequirements$inboundSchema),
+      ).optional(),
+    })
+  );
 
 export function supportFromJSON(
   jsonString: string,
@@ -169,17 +269,25 @@ export const AuthenticationMetaItem$inboundSchema: z.ZodType<
   AuthenticationMetaItem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  required_scopes: z.nullable(z.array(z.string())).optional(),
-  support: z.nullable(z.lazy(() => Support$inboundSchema)).optional(),
-  type: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "required_scopes": "requiredScopes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cross_app_access: z.nullable(z.boolean()).optional(),
+    key: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    release_stage: z.nullable(z.string()).optional(),
+    required_scopes: z.nullable(z.array(z.string())).optional(),
+    requirements: z.nullable(z.lazy(() => Requirements$inboundSchema))
+      .optional(),
+    support: z.nullable(z.lazy(() => Support$inboundSchema)).optional(),
+    type: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cross_app_access": "crossAppAccess",
+      "release_stage": "releaseStage",
+      "required_scopes": "requiredScopes",
+    });
+  })
+);
 
 export function authenticationMetaItemFromJSON(
   jsonString: string,

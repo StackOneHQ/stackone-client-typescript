@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -70,14 +70,16 @@ export type MessagingUser = {
 /** @internal */
 export const MessagingUser2$inboundSchema: z.ZodNativeEnum<
   typeof MessagingUser2
-> = z.nativeEnum(MessagingUser2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MessagingUser2));
 
 /** @internal */
 export const MessagingUserActive$inboundSchema: z.ZodType<
   MessagingUserActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), MessagingUser2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), MessagingUser2$inboundSchema])
+);
 
 export function messagingUserActiveFromJSON(
   jsonString: string,
@@ -92,12 +94,13 @@ export function messagingUserActiveFromJSON(
 /** @internal */
 export const MessagingUserSchemas2$inboundSchema: z.ZodNativeEnum<
   typeof MessagingUserSchemas2
-> = z.nativeEnum(MessagingUserSchemas2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MessagingUserSchemas2));
 
 /** @internal */
-export const Bot$inboundSchema: z.ZodType<Bot, z.ZodTypeDef, unknown> = z.union(
-  [z.boolean(), MessagingUserSchemas2$inboundSchema],
-);
+export const Bot$inboundSchema: z.ZodType<Bot, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([z.boolean(), MessagingUserSchemas2$inboundSchema])
+  );
 
 export function botFromJSON(
   jsonString: string,
@@ -114,25 +117,27 @@ export const MessagingUser$inboundSchema: z.ZodType<
   MessagingUser,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), MessagingUser2$inboundSchema]))
-    .optional(),
-  bot: z.nullable(z.union([z.boolean(), MessagingUserSchemas2$inboundSchema]))
-    .optional(),
-  email: z.nullable(z.string()).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  username: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), MessagingUser2$inboundSchema]))
+      .optional(),
+    bot: z.nullable(z.union([z.boolean(), MessagingUserSchemas2$inboundSchema]))
+      .optional(),
+    email: z.nullable(z.string()).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    username: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function messagingUserFromJSON(
   jsonString: string,

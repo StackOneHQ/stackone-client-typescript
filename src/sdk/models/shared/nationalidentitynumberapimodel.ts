@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -492,7 +492,7 @@ export const NationalIdentityNumberApiModel4$inboundSchema: z.ZodType<
   NationalIdentityNumberApiModel4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type NationalIdentityNumberApiModel4$Outbound = {};
 
@@ -501,7 +501,7 @@ export const NationalIdentityNumberApiModel4$outboundSchema: z.ZodType<
   NationalIdentityNumberApiModel4$Outbound,
   z.ZodTypeDef,
   NationalIdentityNumberApiModel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function nationalIdentityNumberApiModel4ToJSON(
   nationalIdentityNumberApiModel4: NationalIdentityNumberApiModel4,
@@ -527,13 +527,15 @@ export const NationalIdentityNumberApiModelSourceValue$inboundSchema: z.ZodType<
   NationalIdentityNumberApiModelSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => NationalIdentityNumberApiModel4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => NationalIdentityNumberApiModel4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type NationalIdentityNumberApiModelSourceValue$Outbound =
   | string
@@ -548,13 +550,15 @@ export const NationalIdentityNumberApiModelSourceValue$outboundSchema:
     NationalIdentityNumberApiModelSourceValue$Outbound,
     z.ZodTypeDef,
     NationalIdentityNumberApiModelSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => NationalIdentityNumberApiModel4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => NationalIdentityNumberApiModel4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function nationalIdentityNumberApiModelSourceValueToJSON(
   nationalIdentityNumberApiModelSourceValue:
@@ -587,36 +591,42 @@ export const NationalIdentityNumberApiModelValue$inboundSchema: z.ZodType<
   NationalIdentityNumberApiModelValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(NationalIdentityNumberApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NationalIdentityNumberApiModelValue)
+);
 /** @internal */
 export const NationalIdentityNumberApiModelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   NationalIdentityNumberApiModelValueOpen
-> = openEnums.outboundSchema(NationalIdentityNumberApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(NationalIdentityNumberApiModelValue)
+);
 
 /** @internal */
 export const NationalIdentityNumberApiModelCountry$inboundSchema: z.ZodType<
   NationalIdentityNumberApiModelCountry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => NationalIdentityNumberApiModel4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(NationalIdentityNumberApiModelValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => NationalIdentityNumberApiModel4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(NationalIdentityNumberApiModelValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type NationalIdentityNumberApiModelCountry$Outbound = {
   source_value?:
@@ -635,23 +645,25 @@ export const NationalIdentityNumberApiModelCountry$outboundSchema: z.ZodType<
   NationalIdentityNumberApiModelCountry$Outbound,
   z.ZodTypeDef,
   NationalIdentityNumberApiModelCountry
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => NationalIdentityNumberApiModel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(NationalIdentityNumberApiModelValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => NationalIdentityNumberApiModel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(NationalIdentityNumberApiModelValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function nationalIdentityNumberApiModelCountryToJSON(
   nationalIdentityNumberApiModelCountry: NationalIdentityNumberApiModelCountry,
@@ -678,7 +690,7 @@ export const NationalIdentityNumberApiModelSchemas4$inboundSchema: z.ZodType<
   NationalIdentityNumberApiModelSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type NationalIdentityNumberApiModelSchemas4$Outbound = {};
 
@@ -687,7 +699,7 @@ export const NationalIdentityNumberApiModelSchemas4$outboundSchema: z.ZodType<
   NationalIdentityNumberApiModelSchemas4$Outbound,
   z.ZodTypeDef,
   NationalIdentityNumberApiModelSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function nationalIdentityNumberApiModelSchemas4ToJSON(
   nationalIdentityNumberApiModelSchemas4:
@@ -716,13 +728,15 @@ export const NationalIdentityNumberApiModelSchemasSourceValue$inboundSchema:
     NationalIdentityNumberApiModelSchemasSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => NationalIdentityNumberApiModelSchemas4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => NationalIdentityNumberApiModelSchemas4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 /** @internal */
 export type NationalIdentityNumberApiModelSchemasSourceValue$Outbound =
   | string
@@ -737,13 +751,15 @@ export const NationalIdentityNumberApiModelSchemasSourceValue$outboundSchema:
     NationalIdentityNumberApiModelSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     NationalIdentityNumberApiModelSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => NationalIdentityNumberApiModelSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => NationalIdentityNumberApiModelSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function nationalIdentityNumberApiModelSchemasSourceValueToJSON(
   nationalIdentityNumberApiModelSchemasSourceValue:
@@ -777,37 +793,43 @@ export const NationalIdentityNumberApiModelSchemasValue$inboundSchema:
     NationalIdentityNumberApiModelSchemasValueOpen,
     z.ZodTypeDef,
     unknown
-  > = openEnums.inboundSchema(NationalIdentityNumberApiModelSchemasValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(NationalIdentityNumberApiModelSchemasValue)
+  );
 /** @internal */
 export const NationalIdentityNumberApiModelSchemasValue$outboundSchema:
   z.ZodType<
     string,
     z.ZodTypeDef,
     NationalIdentityNumberApiModelSchemasValueOpen
-  > = openEnums.outboundSchema(NationalIdentityNumberApiModelSchemasValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(NationalIdentityNumberApiModelSchemasValue)
+  );
 
 /** @internal */
 export const NationalIdentityNumberApiModelType$inboundSchema: z.ZodType<
   NationalIdentityNumberApiModelType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => NationalIdentityNumberApiModelSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(NationalIdentityNumberApiModelSchemasValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => NationalIdentityNumberApiModelSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(NationalIdentityNumberApiModelSchemasValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type NationalIdentityNumberApiModelType$Outbound = {
   source_value?:
@@ -826,23 +848,25 @@ export const NationalIdentityNumberApiModelType$outboundSchema: z.ZodType<
   NationalIdentityNumberApiModelType$Outbound,
   z.ZodTypeDef,
   NationalIdentityNumberApiModelType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => NationalIdentityNumberApiModelSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(NationalIdentityNumberApiModelSchemasValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => NationalIdentityNumberApiModelSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(NationalIdentityNumberApiModelSchemasValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function nationalIdentityNumberApiModelTypeToJSON(
   nationalIdentityNumberApiModelType: NationalIdentityNumberApiModelType,
@@ -869,15 +893,17 @@ export const NationalIdentityNumberApiModel$inboundSchema: z.ZodType<
   NationalIdentityNumberApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  country: z.nullable(
-    z.lazy(() => NationalIdentityNumberApiModelCountry$inboundSchema),
-  ).optional(),
-  type: z.nullable(
-    z.lazy(() => NationalIdentityNumberApiModelType$inboundSchema),
-  ).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    country: z.nullable(
+      z.lazy(() => NationalIdentityNumberApiModelCountry$inboundSchema),
+    ).optional(),
+    type: z.nullable(
+      z.lazy(() => NationalIdentityNumberApiModelType$inboundSchema),
+    ).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 /** @internal */
 export type NationalIdentityNumberApiModel$Outbound = {
   country?: NationalIdentityNumberApiModelCountry$Outbound | null | undefined;
@@ -890,15 +916,17 @@ export const NationalIdentityNumberApiModel$outboundSchema: z.ZodType<
   NationalIdentityNumberApiModel$Outbound,
   z.ZodTypeDef,
   NationalIdentityNumberApiModel
-> = z.object({
-  country: z.nullable(
-    z.lazy(() => NationalIdentityNumberApiModelCountry$outboundSchema),
-  ).optional(),
-  type: z.nullable(
-    z.lazy(() => NationalIdentityNumberApiModelType$outboundSchema),
-  ).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    country: z.nullable(
+      z.lazy(() => NationalIdentityNumberApiModelCountry$outboundSchema),
+    ).optional(),
+    type: z.nullable(
+      z.lazy(() => NationalIdentityNumberApiModelType$outboundSchema),
+    ).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 
 export function nationalIdentityNumberApiModelToJSON(
   nationalIdentityNumberApiModel: NationalIdentityNumberApiModel,

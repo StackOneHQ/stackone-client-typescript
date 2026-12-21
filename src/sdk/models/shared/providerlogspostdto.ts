@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -95,14 +96,18 @@ export const ProviderLogsPostDtoOrderBy$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   ProviderLogsPostDtoOrderByOpen
-> = openEnums.outboundSchema(ProviderLogsPostDtoOrderBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(ProviderLogsPostDtoOrderBy)
+);
 
 /** @internal */
 export const ProviderLogsPostDtoOrderDirection$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   ProviderLogsPostDtoOrderDirectionOpen
-> = openEnums.outboundSchema(ProviderLogsPostDtoOrderDirection);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(ProviderLogsPostDtoOrderDirection)
+);
 
 /** @internal */
 export type ProviderLogsPostDtoFilters$Outbound = {
@@ -121,26 +126,28 @@ export const ProviderLogsPostDtoFilters$outboundSchema: z.ZodType<
   ProviderLogsPostDtoFilters$Outbound,
   z.ZodTypeDef,
   ProviderLogsPostDtoFilters
-> = z.object({
-  accountSecureId: z.nullable(z.array(z.string())).optional(),
-  endTime: z.nullable(z.string()).optional(),
-  id: z.nullable(z.array(z.string())).optional(),
-  orderBy: z.nullable(ProviderLogsPostDtoOrderBy$outboundSchema).optional(),
-  orderDirection: z.nullable(ProviderLogsPostDtoOrderDirection$outboundSchema)
-    .optional(),
-  requestId: z.nullable(z.array(z.string())).optional(),
-  startTime: z.nullable(z.string()).optional(),
-  success: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountSecureId: "account_secure_id",
-    endTime: "end_time",
-    orderBy: "order_by",
-    orderDirection: "order_direction",
-    requestId: "request_id",
-    startTime: "start_time",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountSecureId: z.nullable(z.array(z.string())).optional(),
+    endTime: z.nullable(z.string()).optional(),
+    id: z.nullable(z.array(z.string())).optional(),
+    orderBy: z.nullable(ProviderLogsPostDtoOrderBy$outboundSchema).optional(),
+    orderDirection: z.nullable(ProviderLogsPostDtoOrderDirection$outboundSchema)
+      .optional(),
+    requestId: z.nullable(z.array(z.string())).optional(),
+    startTime: z.nullable(z.string()).optional(),
+    success: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountSecureId: "account_secure_id",
+      endTime: "end_time",
+      orderBy: "order_by",
+      orderDirection: "order_direction",
+      requestId: "request_id",
+      startTime: "start_time",
+    });
+  })
+);
 
 export function providerLogsPostDtoFiltersToJSON(
   providerLogsPostDtoFilters: ProviderLogsPostDtoFilters,
@@ -162,16 +169,18 @@ export const ProviderLogsPostDto$outboundSchema: z.ZodType<
   ProviderLogsPostDto$Outbound,
   z.ZodTypeDef,
   ProviderLogsPostDto
-> = z.object({
-  filters: z.nullable(z.lazy(() => ProviderLogsPostDtoFilters$outboundSchema))
-    .optional(),
-  page: z.nullable(z.number()).optional(),
-  pageSize: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filters: z.nullable(z.lazy(() => ProviderLogsPostDtoFilters$outboundSchema))
+      .optional(),
+    page: z.nullable(z.number()).optional(),
+    pageSize: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function providerLogsPostDtoToJSON(
   providerLogsPostDto: ProviderLogsPostDto,

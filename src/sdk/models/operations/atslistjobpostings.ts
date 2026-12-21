@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -111,15 +111,19 @@ export const AtsListJobPostingsQueryParamFilter$outboundSchema: z.ZodType<
   AtsListJobPostingsQueryParamFilter$Outbound,
   z.ZodTypeDef,
   AtsListJobPostingsQueryParamFilter
-> = z.object({
-  createdAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    createdAfter: "created_after",
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      createdAfter: "created_after",
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function atsListJobPostingsQueryParamFilterToJSON(
   atsListJobPostingsQueryParamFilter: AtsListJobPostingsQueryParamFilter,
@@ -152,30 +156,33 @@ export const AtsListJobPostingsRequest$outboundSchema: z.ZodType<
   AtsListJobPostingsRequest$Outbound,
   z.ZodTypeDef,
   AtsListJobPostingsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => AtsListJobPostingsQueryParamFilter$outboundSchema),
-  ).optional(),
-  include: z.nullable(z.string()).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  syncToken: z.nullable(z.string()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    syncToken: "sync_token",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => AtsListJobPostingsQueryParamFilter$outboundSchema),
+    ).optional(),
+    include: z.nullable(z.string()).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    syncToken: z.nullable(z.string()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      syncToken: "sync_token",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function atsListJobPostingsRequestToJSON(
   atsListJobPostingsRequest: AtsListJobPostingsRequest,
@@ -190,21 +197,23 @@ export const AtsListJobPostingsResponse$inboundSchema: z.ZodType<
   AtsListJobPostingsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  JobPostingsPaginated: shared.JobPostingsPaginated$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "JobPostingsPaginated": "jobPostingsPaginated",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    JobPostingsPaginated: shared.JobPostingsPaginated$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "JobPostingsPaginated": "jobPostingsPaginated",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function atsListJobPostingsResponseFromJSON(
   jsonString: string,

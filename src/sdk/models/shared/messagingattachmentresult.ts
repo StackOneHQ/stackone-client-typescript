@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { RawResponse, RawResponse$inboundSchema } from "./rawresponse.js";
@@ -42,20 +42,22 @@ export const MessagingAttachmentResultData$inboundSchema: z.ZodType<
   MessagingAttachmentResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  file_name: z.nullable(z.string()).optional(),
-  file_size: z.nullable(z.number()).optional(),
-  file_type: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "file_name": "fileName",
-    "file_size": "fileSize",
-    "file_type": "fileType",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    file_name: z.nullable(z.string()).optional(),
+    file_size: z.nullable(z.number()).optional(),
+    file_type: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "file_name": "fileName",
+      "file_size": "fileSize",
+      "file_type": "fileType",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function messagingAttachmentResultDataFromJSON(
   jsonString: string,
@@ -72,11 +74,13 @@ export const MessagingAttachmentResult$inboundSchema: z.ZodType<
   MessagingAttachmentResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => MessagingAttachmentResultData$inboundSchema))
-    .optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => MessagingAttachmentResultData$inboundSchema))
+      .optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function messagingAttachmentResultFromJSON(
   jsonString: string,

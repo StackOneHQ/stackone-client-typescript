@@ -12,9 +12,8 @@ let value: StackoneGetActionPolicyLogResponse = {
       "<value 1>",
       "<value 2>",
     ],
-    "key1": [],
   },
-  statusCode: 475551,
+  statusCode: 191500,
 };
 ```
 

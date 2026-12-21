@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -44,19 +44,21 @@ export const ActionsSyncedQueryableFieldsResponse$inboundSchema: z.ZodType<
   ActionsSyncedQueryableFieldsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  action_id: z.string(),
-  expires_at: z.nullable(z.string()).optional(),
-  fields: z.array(ActionsSyncedQueryableField$inboundSchema),
-  synced_at: z.nullable(z.string()).optional(),
-  syncs: z.array(ActionsSyncedQueryableFieldsSync$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "action_id": "actionId",
-    "expires_at": "expiresAt",
-    "synced_at": "syncedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action_id: z.string(),
+    expires_at: z.nullable(z.string()).optional(),
+    fields: z.array(ActionsSyncedQueryableField$inboundSchema),
+    synced_at: z.nullable(z.string()).optional(),
+    syncs: z.array(ActionsSyncedQueryableFieldsSync$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "action_id": "actionId",
+      "expires_at": "expiresAt",
+      "synced_at": "syncedAt",
+    });
+  })
+);
 
 export function actionsSyncedQueryableFieldsResponseFromJSON(
   jsonString: string,

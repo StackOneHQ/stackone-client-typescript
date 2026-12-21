@@ -469,7 +469,7 @@ run();
 
 ## rpcActionSynced
 
-Returns previously synced data for an action, read from the Data Sync index rather than the provider. Responds with a refusal when no sync can be selected to serve the read.
+Returns previously synced data for an action, read from the Data Sync index rather than the provider. Name several syncs in `sync_ids` to read them as one page. Responds with a refusal when no sync can be selected to serve the read.
 
 ### Example Usage
 
@@ -511,6 +511,10 @@ async function run() {
         "email",
       ],
       syncId: "sch_01J8Z3Q4",
+      syncIds: [
+        "sch_01J8Z3Q4",
+        "sch_01J8Z3Q5",
+      ],
     },
     pageSize: 25,
     skip: 0,
@@ -566,6 +570,10 @@ async function run() {
         "email",
       ],
       syncId: "sch_01J8Z3Q4",
+      syncIds: [
+        "sch_01J8Z3Q4",
+        "sch_01J8Z3Q5",
+      ],
     },
     pageSize: 25,
     skip: 0,

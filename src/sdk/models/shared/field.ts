@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -70,15 +70,17 @@ export type Field = {
 };
 
 /** @internal */
-export const Field2$inboundSchema: z.ZodNativeEnum<typeof Field2> = z
-  .nativeEnum(Field2);
+export const Field2$inboundSchema: z.ZodNativeEnum<typeof Field2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Field2));
 
 /** @internal */
 export const RequiredT$inboundSchema: z.ZodType<
   RequiredT,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Field2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Field2$inboundSchema])
+);
 
 export function requiredFromJSON(
   jsonString: string,
@@ -95,23 +97,25 @@ export const FieldType$inboundSchema: z.ZodType<
   FieldTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(FieldType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(FieldType));
 
 /** @internal */
-export const Field$inboundSchema: z.ZodType<Field, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.nullable(z.string()).optional(),
-    label: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    required: z.nullable(z.union([z.boolean(), Field2$inboundSchema]))
-      .optional(),
-    type: z.nullable(FieldType$inboundSchema).optional(),
-    values: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "remote_id": "remoteId",
-    });
-  });
+export const Field$inboundSchema: z.ZodType<Field, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      label: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      required: z.nullable(z.union([z.boolean(), Field2$inboundSchema]))
+        .optional(),
+      type: z.nullable(FieldType$inboundSchema).optional(),
+      values: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "remote_id": "remoteId",
+      });
+    })
+  );
 
 export function fieldFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -2026,11 +2026,13 @@ export type Employee = {
 };
 
 /** @internal */
-export const Avatar$inboundSchema: z.ZodType<Avatar, z.ZodTypeDef, unknown> = z
-  .object({
-    base64: z.nullable(z.string()).optional(),
-    url: z.nullable(z.string()).optional(),
-  });
+export const Avatar$inboundSchema: z.ZodType<Avatar, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      base64: z.nullable(z.string()).optional(),
+      url: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function avatarFromJSON(
   jsonString: string,
@@ -2047,29 +2049,31 @@ export const EmployeeCompany$inboundSchema: z.ZodType<
   EmployeeCompany,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  display_name: z.nullable(z.string()).optional(),
-  full_name: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "display_name": "displayName",
-    "full_name": "fullName",
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    display_name: z.nullable(z.string()).optional(),
+    full_name: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "display_name": "displayName",
+      "full_name": "fullName",
+      "remote_id": "remoteId",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function employeeCompanyFromJSON(
   jsonString: string,
@@ -2086,7 +2090,7 @@ export const Employee4$inboundSchema: z.ZodType<
   Employee4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employee4FromJSON(
   jsonString: string,
@@ -2103,13 +2107,15 @@ export const EmployeeSourceValue$inboundSchema: z.ZodType<
   EmployeeSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Employee4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Employee4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSourceValueFromJSON(
   jsonString: string,
@@ -2126,29 +2132,31 @@ export const EmployeeValue$inboundSchema: z.ZodType<
   EmployeeValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(EmployeeValue));
 
 /** @internal */
 export const EmployeeEmploymentContractType$inboundSchema: z.ZodType<
   EmployeeEmploymentContractType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Employee4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Employee4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeEmploymentContractTypeFromJSON(
   jsonString: string,
@@ -2165,7 +2173,7 @@ export const EmployeeSchemas4$inboundSchema: z.ZodType<
   EmployeeSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemas4FromJSON(
   jsonString: string,
@@ -2182,13 +2190,15 @@ export const EmployeeSchemasSourceValue$inboundSchema: z.ZodType<
   EmployeeSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmployeeSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmployeeSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSchemasSourceValueFromJSON(
   jsonString: string,
@@ -2205,29 +2215,33 @@ export const EmployeeSchemasValue$inboundSchema: z.ZodType<
   EmployeeSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasValue)
+);
 
 /** @internal */
 export const EmploymentStatus$inboundSchema: z.ZodType<
   EmploymentStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employmentStatusFromJSON(
   jsonString: string,
@@ -2244,7 +2258,7 @@ export const EmployeeSchemasEmploymentType4$inboundSchema: z.ZodType<
   EmployeeSchemasEmploymentType4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasEmploymentType4FromJSON(
   jsonString: string,
@@ -2261,13 +2275,15 @@ export const EmployeeSchemasEmploymentTypeSourceValue$inboundSchema: z.ZodType<
   EmployeeSchemasEmploymentTypeSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmployeeSchemasEmploymentType4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmployeeSchemasEmploymentType4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSchemasEmploymentTypeSourceValueFromJSON(
   jsonString: string,
@@ -2290,30 +2306,34 @@ export const EmployeeSchemasEmploymentTypeValue$inboundSchema: z.ZodType<
   EmployeeSchemasEmploymentTypeValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasEmploymentTypeValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasEmploymentTypeValue)
+);
 
 /** @internal */
 export const EmployeeEmploymentType$inboundSchema: z.ZodType<
   EmployeeEmploymentType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasEmploymentType4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasEmploymentTypeValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasEmploymentType4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasEmploymentTypeValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeEmploymentTypeFromJSON(
   jsonString: string,
@@ -2330,7 +2350,7 @@ export const EmployeeSchemasEthnicity4$inboundSchema: z.ZodType<
   EmployeeSchemasEthnicity4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasEthnicity4FromJSON(
   jsonString: string,
@@ -2347,13 +2367,15 @@ export const EmployeeSchemasEthnicitySourceValue$inboundSchema: z.ZodType<
   EmployeeSchemasEthnicitySourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmployeeSchemasEthnicity4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmployeeSchemasEthnicity4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSchemasEthnicitySourceValueFromJSON(
   jsonString: string,
@@ -2371,29 +2393,33 @@ export const EmployeeSchemasEthnicityValue$inboundSchema: z.ZodType<
   EmployeeSchemasEthnicityValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasEthnicityValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasEthnicityValue)
+);
 
 /** @internal */
 export const Ethnicity$inboundSchema: z.ZodType<
   Ethnicity,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasEthnicity4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasEthnicityValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasEthnicity4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasEthnicityValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function ethnicityFromJSON(
   jsonString: string,
@@ -2410,7 +2436,7 @@ export const EmployeeSchemasGender4$inboundSchema: z.ZodType<
   EmployeeSchemasGender4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasGender4FromJSON(
   jsonString: string,
@@ -2427,13 +2453,15 @@ export const EmployeeSchemasGenderSourceValue$inboundSchema: z.ZodType<
   EmployeeSchemasGenderSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmployeeSchemasGender4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmployeeSchemasGender4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSchemasGenderSourceValueFromJSON(
   jsonString: string,
@@ -2450,26 +2478,30 @@ export const EmployeeSchemasGenderValue$inboundSchema: z.ZodType<
   EmployeeSchemasGenderValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasGenderValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasGenderValue)
+);
 
 /** @internal */
-export const Gender$inboundSchema: z.ZodType<Gender, z.ZodTypeDef, unknown> = z
-  .object({
-    source_value: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => EmployeeSchemasGender4$inboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(EmployeeSchemasGenderValue$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "source_value": "sourceValue",
-    });
-  });
+export const Gender$inboundSchema: z.ZodType<Gender, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      source_value: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => EmployeeSchemasGender4$inboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(EmployeeSchemasGenderValue$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "source_value": "sourceValue",
+      });
+    })
+  );
 
 export function genderFromJSON(
   jsonString: string,
@@ -2486,7 +2518,7 @@ export const EmployeeSchemasHomeLocation4$inboundSchema: z.ZodType<
   EmployeeSchemasHomeLocation4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasHomeLocation4FromJSON(
   jsonString: string,
@@ -2503,13 +2535,15 @@ export const EmployeeSchemasHomeLocationSourceValue$inboundSchema: z.ZodType<
   EmployeeSchemasHomeLocationSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmployeeSchemasHomeLocation4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmployeeSchemasHomeLocation4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSchemasHomeLocationSourceValueFromJSON(
   jsonString: string,
@@ -2527,29 +2561,34 @@ export const EmployeeSchemasHomeLocationValue$inboundSchema: z.ZodType<
   EmployeeSchemasHomeLocationValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasHomeLocationValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasHomeLocationValue)
+);
 
 /** @internal */
 export const EmployeeCountry$inboundSchema: z.ZodType<
   EmployeeCountry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasHomeLocation4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasHomeLocationValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasHomeLocation4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasHomeLocationValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeCountryFromJSON(
   jsonString: string,
@@ -2566,7 +2605,7 @@ export const EmployeeSchemasHomeLocationLocationType4$inboundSchema: z.ZodType<
   EmployeeSchemasHomeLocationLocationType4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasHomeLocationLocationType4FromJSON(
   jsonString: string,
@@ -2590,13 +2629,15 @@ export const EmployeeSchemasHomeLocationLocationTypeSourceValue$inboundSchema:
     EmployeeSchemasHomeLocationLocationTypeSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => EmployeeSchemasHomeLocationLocationType4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => EmployeeSchemasHomeLocationLocationType4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function employeeSchemasHomeLocationLocationTypeSourceValueFromJSON(
   jsonString: string,
@@ -2620,30 +2661,35 @@ export const EmployeeSchemasHomeLocationLocationTypeValue$inboundSchema:
     EmployeeSchemasHomeLocationLocationTypeValueOpen,
     z.ZodTypeDef,
     unknown
-  > = openEnums.inboundSchema(EmployeeSchemasHomeLocationLocationTypeValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(EmployeeSchemasHomeLocationLocationTypeValue)
+  );
 
 /** @internal */
 export const EmployeeLocationType$inboundSchema: z.ZodType<
   EmployeeLocationType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasHomeLocationLocationType4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasHomeLocationLocationTypeValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasHomeLocationLocationType4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      EmployeeSchemasHomeLocationLocationTypeValue$inboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeLocationTypeFromJSON(
   jsonString: string,
@@ -2660,43 +2706,45 @@ export const HomeLocation$inboundSchema: z.ZodType<
   HomeLocation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  city: z.nullable(z.string()).optional(),
-  country: z.nullable(z.lazy(() => EmployeeCountry$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  employee_id: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  location_type: z.nullable(z.lazy(() => EmployeeLocationType$inboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-  phone_number: z.nullable(z.string()).optional(),
-  remote_employee_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  state: z.nullable(z.string()).optional(),
-  street_1: z.nullable(z.string()).optional(),
-  street_2: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  zip_code: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "employee_id": "employeeId",
-    "location_type": "locationType",
-    "phone_number": "phoneNumber",
-    "remote_employee_id": "remoteEmployeeId",
-    "remote_id": "remoteId",
-    "street_1": "street1",
-    "street_2": "street2",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-    "zip_code": "zipCode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    city: z.nullable(z.string()).optional(),
+    country: z.nullable(z.lazy(() => EmployeeCountry$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    employee_id: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    location_type: z.nullable(z.lazy(() => EmployeeLocationType$inboundSchema))
+      .optional(),
+    name: z.nullable(z.string()).optional(),
+    phone_number: z.nullable(z.string()).optional(),
+    remote_employee_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    state: z.nullable(z.string()).optional(),
+    street_1: z.nullable(z.string()).optional(),
+    street_2: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    zip_code: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "employee_id": "employeeId",
+      "location_type": "locationType",
+      "phone_number": "phoneNumber",
+      "remote_employee_id": "remoteEmployeeId",
+      "remote_id": "remoteId",
+      "street_1": "street1",
+      "street_2": "street2",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+      "zip_code": "zipCode",
+    });
+  })
+);
 
 export function homeLocationFromJSON(
   jsonString: string,
@@ -2713,9 +2761,11 @@ export const JobDescription$inboundSchema: z.ZodType<
   JobDescription,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  text: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    text: z.nullable(z.string()).optional(),
+  })
+);
 
 export function jobDescriptionFromJSON(
   jsonString: string,
@@ -2732,7 +2782,7 @@ export const EmployeeSchemasMaritalStatus4$inboundSchema: z.ZodType<
   EmployeeSchemasMaritalStatus4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasMaritalStatus4FromJSON(
   jsonString: string,
@@ -2749,13 +2799,15 @@ export const EmployeeSchemasMaritalStatusSourceValue$inboundSchema: z.ZodType<
   EmployeeSchemasMaritalStatusSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmployeeSchemasMaritalStatus4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmployeeSchemasMaritalStatus4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSchemasMaritalStatusSourceValueFromJSON(
   jsonString: string,
@@ -2778,29 +2830,34 @@ export const EmployeeSchemasMaritalStatusValue$inboundSchema: z.ZodType<
   EmployeeSchemasMaritalStatusValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasMaritalStatusValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasMaritalStatusValue)
+);
 
 /** @internal */
 export const MaritalStatus$inboundSchema: z.ZodType<
   MaritalStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasMaritalStatus4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasMaritalStatusValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasMaritalStatus4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasMaritalStatusValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function maritalStatusFromJSON(
   jsonString: string,
@@ -2817,7 +2874,7 @@ export const EmployeeSchemasNationalIdentityNumber4$inboundSchema: z.ZodType<
   EmployeeSchemasNationalIdentityNumber4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasNationalIdentityNumber4FromJSON(
   jsonString: string,
@@ -2836,13 +2893,15 @@ export const EmployeeSchemasNationalIdentityNumberSourceValue$inboundSchema:
     EmployeeSchemasNationalIdentityNumberSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => EmployeeSchemasNationalIdentityNumber4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => EmployeeSchemasNationalIdentityNumber4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function employeeSchemasNationalIdentityNumberSourceValueFromJSON(
   jsonString: string,
@@ -2866,30 +2925,34 @@ export const EmployeeSchemasNationalIdentityNumberValue$inboundSchema:
     EmployeeSchemasNationalIdentityNumberValueOpen,
     z.ZodTypeDef,
     unknown
-  > = openEnums.inboundSchema(EmployeeSchemasNationalIdentityNumberValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(EmployeeSchemasNationalIdentityNumberValue)
+  );
 
 /** @internal */
 export const EmployeeSchemasCountry$inboundSchema: z.ZodType<
   EmployeeSchemasCountry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasNationalIdentityNumber4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasNationalIdentityNumberValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasNationalIdentityNumber4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasNationalIdentityNumberValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeSchemasCountryFromJSON(
   jsonString: string,
@@ -2904,7 +2967,7 @@ export function employeeSchemasCountryFromJSON(
 /** @internal */
 export const EmployeeSchemasNationalIdentityNumberType4$inboundSchema:
   z.ZodType<EmployeeSchemasNationalIdentityNumberType4, z.ZodTypeDef, unknown> =
-    z.object({});
+    /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasNationalIdentityNumberType4FromJSON(
   jsonString: string,
@@ -2928,13 +2991,15 @@ export const EmployeeSchemasNationalIdentityNumberTypeSourceValue$inboundSchema:
     EmployeeSchemasNationalIdentityNumberTypeSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => EmployeeSchemasNationalIdentityNumberType4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => EmployeeSchemasNationalIdentityNumberType4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function employeeSchemasNationalIdentityNumberTypeSourceValueFromJSON(
   jsonString: string,
@@ -2958,31 +3023,35 @@ export const EmployeeSchemasNationalIdentityNumberTypeValue$inboundSchema:
     EmployeeSchemasNationalIdentityNumberTypeValueOpen,
     z.ZodTypeDef,
     unknown
-  > = openEnums.inboundSchema(EmployeeSchemasNationalIdentityNumberTypeValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(EmployeeSchemasNationalIdentityNumberTypeValue)
+  );
 
 /** @internal */
 export const EmployeeType$inboundSchema: z.ZodType<
   EmployeeType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasNationalIdentityNumberType4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    EmployeeSchemasNationalIdentityNumberTypeValue$inboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasNationalIdentityNumberType4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      EmployeeSchemasNationalIdentityNumberTypeValue$inboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeTypeFromJSON(
   jsonString: string,
@@ -2999,12 +3068,14 @@ export const NationalIdentityNumber$inboundSchema: z.ZodType<
   NationalIdentityNumber,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  country: z.nullable(z.lazy(() => EmployeeSchemasCountry$inboundSchema))
-    .optional(),
-  type: z.nullable(z.lazy(() => EmployeeType$inboundSchema)).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    country: z.nullable(z.lazy(() => EmployeeSchemasCountry$inboundSchema))
+      .optional(),
+    type: z.nullable(z.lazy(() => EmployeeType$inboundSchema)).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 
 export function nationalIdentityNumberFromJSON(
   jsonString: string,
@@ -3021,7 +3092,7 @@ export const EmployeeSchemasPreferredLanguage4$inboundSchema: z.ZodType<
   EmployeeSchemasPreferredLanguage4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasPreferredLanguage4FromJSON(
   jsonString: string,
@@ -3039,13 +3110,15 @@ export const EmployeeSchemasPreferredLanguageSourceValue$inboundSchema:
     EmployeeSchemasPreferredLanguageSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => EmployeeSchemasPreferredLanguage4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => EmployeeSchemasPreferredLanguage4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function employeeSchemasPreferredLanguageSourceValueFromJSON(
   jsonString: string,
@@ -3068,30 +3141,34 @@ export const EmployeeSchemasPreferredLanguageValue$inboundSchema: z.ZodType<
   EmployeeSchemasPreferredLanguageValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasPreferredLanguageValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasPreferredLanguageValue)
+);
 
 /** @internal */
 export const PreferredLanguage$inboundSchema: z.ZodType<
   PreferredLanguage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasPreferredLanguage4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasPreferredLanguageValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasPreferredLanguage4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasPreferredLanguageValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function preferredLanguageFromJSON(
   jsonString: string,
@@ -3108,7 +3185,7 @@ export const EmployeeSchemasWorkLocation4$inboundSchema: z.ZodType<
   EmployeeSchemasWorkLocation4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasWorkLocation4FromJSON(
   jsonString: string,
@@ -3125,13 +3202,15 @@ export const EmployeeSchemasWorkLocationSourceValue$inboundSchema: z.ZodType<
   EmployeeSchemasWorkLocationSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => EmployeeSchemasWorkLocation4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => EmployeeSchemasWorkLocation4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function employeeSchemasWorkLocationSourceValueFromJSON(
   jsonString: string,
@@ -3149,29 +3228,34 @@ export const EmployeeSchemasWorkLocationValue$inboundSchema: z.ZodType<
   EmployeeSchemasWorkLocationValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EmployeeSchemasWorkLocationValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EmployeeSchemasWorkLocationValue)
+);
 
 /** @internal */
 export const EmployeeSchemasWorkLocationCountry$inboundSchema: z.ZodType<
   EmployeeSchemasWorkLocationCountry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasWorkLocation4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasWorkLocationValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasWorkLocation4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(EmployeeSchemasWorkLocationValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeSchemasWorkLocationCountryFromJSON(
   jsonString: string,
@@ -3189,7 +3273,7 @@ export const EmployeeSchemasWorkLocationLocationType4$inboundSchema: z.ZodType<
   EmployeeSchemasWorkLocationLocationType4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function employeeSchemasWorkLocationLocationType4FromJSON(
   jsonString: string,
@@ -3213,13 +3297,15 @@ export const EmployeeSchemasWorkLocationLocationTypeSourceValue$inboundSchema:
     EmployeeSchemasWorkLocationLocationTypeSourceValue,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => EmployeeSchemasWorkLocationLocationType4$inboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => EmployeeSchemasWorkLocationLocationType4$inboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function employeeSchemasWorkLocationLocationTypeSourceValueFromJSON(
   jsonString: string,
@@ -3243,30 +3329,35 @@ export const EmployeeSchemasWorkLocationLocationTypeValue$inboundSchema:
     EmployeeSchemasWorkLocationLocationTypeValueOpen,
     z.ZodTypeDef,
     unknown
-  > = openEnums.inboundSchema(EmployeeSchemasWorkLocationLocationTypeValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(EmployeeSchemasWorkLocationLocationTypeValue)
+  );
 
 /** @internal */
 export const EmployeeSchemasLocationType$inboundSchema: z.ZodType<
   EmployeeSchemasLocationType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => EmployeeSchemasWorkLocationLocationType4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(EmployeeSchemasWorkLocationLocationTypeValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => EmployeeSchemasWorkLocationLocationType4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      EmployeeSchemasWorkLocationLocationTypeValue$inboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function employeeSchemasLocationTypeFromJSON(
   jsonString: string,
@@ -3283,46 +3374,48 @@ export const WorkLocation$inboundSchema: z.ZodType<
   WorkLocation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  city: z.nullable(z.string()).optional(),
-  country: z.nullable(
-    z.lazy(() => EmployeeSchemasWorkLocationCountry$inboundSchema),
-  ).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  employee_id: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  location_type: z.nullable(
-    z.lazy(() => EmployeeSchemasLocationType$inboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  phone_number: z.nullable(z.string()).optional(),
-  remote_employee_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  state: z.nullable(z.string()).optional(),
-  street_1: z.nullable(z.string()).optional(),
-  street_2: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  zip_code: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "employee_id": "employeeId",
-    "location_type": "locationType",
-    "phone_number": "phoneNumber",
-    "remote_employee_id": "remoteEmployeeId",
-    "remote_id": "remoteId",
-    "street_1": "street1",
-    "street_2": "street2",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-    "zip_code": "zipCode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    city: z.nullable(z.string()).optional(),
+    country: z.nullable(
+      z.lazy(() => EmployeeSchemasWorkLocationCountry$inboundSchema),
+    ).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    employee_id: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    location_type: z.nullable(
+      z.lazy(() => EmployeeSchemasLocationType$inboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    phone_number: z.nullable(z.string()).optional(),
+    remote_employee_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    state: z.nullable(z.string()).optional(),
+    street_1: z.nullable(z.string()).optional(),
+    street_2: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    zip_code: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "employee_id": "employeeId",
+      "location_type": "locationType",
+      "phone_number": "phoneNumber",
+      "remote_employee_id": "remoteEmployeeId",
+      "remote_id": "remoteId",
+      "street_1": "street1",
+      "street_2": "street2",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+      "zip_code": "zipCode",
+    });
+  })
+);
 
 export function workLocationFromJSON(
   jsonString: string,
@@ -3339,132 +3432,135 @@ export const Employee$inboundSchema: z.ZodType<
   Employee,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  avatar: z.nullable(z.lazy(() => Avatar$inboundSchema)).optional(),
-  avatar_url: z.nullable(z.string()).optional(),
-  bank_details: z.nullable(z.array(HRISBankDetails$inboundSchema)).optional(),
-  benefits: z.nullable(z.array(HRISBenefit$inboundSchema)).optional(),
-  birthday: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  citizenships: z.nullable(z.array(CountryCodeEnum$inboundSchema)).optional(),
-  company: z.nullable(z.lazy(() => EmployeeCompany$inboundSchema)).optional(),
-  company_id: z.nullable(z.string()).optional(),
-  company_name: z.nullable(z.string()).optional(),
-  cost_centers: z.nullable(z.array(CostCenters$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
-  date_of_birth: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  department: z.nullable(z.string()).optional(),
-  department_id: z.nullable(z.string()).optional(),
-  display_name: z.nullable(z.string()).optional(),
-  employee_number: z.nullable(z.string()).optional(),
-  employment_contract_type: z.nullable(
-    z.lazy(() => EmployeeEmploymentContractType$inboundSchema),
-  ).optional(),
-  employment_status: z.nullable(z.lazy(() => EmploymentStatus$inboundSchema))
-    .optional(),
-  employment_type: z.nullable(
-    z.lazy(() => EmployeeEmploymentType$inboundSchema),
-  ).optional(),
-  employments: z.nullable(z.array(Employment$inboundSchema)).optional(),
-  ethnicity: z.nullable(z.lazy(() => Ethnicity$inboundSchema)).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  gender: z.nullable(z.lazy(() => Gender$inboundSchema)).optional(),
-  groups: z.nullable(z.array(HRISGroup$inboundSchema)).optional(),
-  hire_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  home_location: z.nullable(z.lazy(() => HomeLocation$inboundSchema))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  job_description: z.nullable(z.lazy(() => JobDescription$inboundSchema))
-    .optional(),
-  job_id: z.nullable(z.string()).optional(),
-  job_title: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  manager_id: z.nullable(z.string()).optional(),
-  marital_status: z.nullable(z.lazy(() => MaritalStatus$inboundSchema))
-    .optional(),
-  name: z.nullable(z.string()).optional(),
-  national_identity_number: z.nullable(
-    z.lazy(() => NationalIdentityNumber$inboundSchema),
-  ).optional(),
-  national_identity_numbers: z.nullable(
-    z.array(NationalIdentityNumberApiModel$inboundSchema),
-  ).optional(),
-  personal_email: z.nullable(z.string()).optional(),
-  personal_phone_number: z.nullable(z.string()).optional(),
-  preferred_language: z.nullable(z.lazy(() => PreferredLanguage$inboundSchema))
-    .optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_manager_id: z.nullable(z.string()).optional(),
-  skills: z.nullable(z.array(EntitySkills$inboundSchema)).optional(),
-  start_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  tenure: z.nullable(z.number()).optional(),
-  termination_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  title: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  work_anniversary: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  work_email: z.nullable(z.string()).optional(),
-  work_location: z.nullable(z.lazy(() => WorkLocation$inboundSchema))
-    .optional(),
-  work_phone_number: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "avatar_url": "avatarUrl",
-    "bank_details": "bankDetails",
-    "company_id": "companyId",
-    "company_name": "companyName",
-    "cost_centers": "costCenters",
-    "created_at": "createdAt",
-    "custom_fields": "customFields",
-    "date_of_birth": "dateOfBirth",
-    "department_id": "departmentId",
-    "display_name": "displayName",
-    "employee_number": "employeeNumber",
-    "employment_contract_type": "employmentContractType",
-    "employment_status": "employmentStatus",
-    "employment_type": "employmentType",
-    "first_name": "firstName",
-    "hire_date": "hireDate",
-    "home_location": "homeLocation",
-    "job_description": "jobDescription",
-    "job_id": "jobId",
-    "job_title": "jobTitle",
-    "last_name": "lastName",
-    "manager_id": "managerId",
-    "marital_status": "maritalStatus",
-    "national_identity_number": "nationalIdentityNumber",
-    "national_identity_numbers": "nationalIdentityNumbers",
-    "personal_email": "personalEmail",
-    "personal_phone_number": "personalPhoneNumber",
-    "preferred_language": "preferredLanguage",
-    "remote_id": "remoteId",
-    "remote_manager_id": "remoteManagerId",
-    "start_date": "startDate",
-    "termination_date": "terminationDate",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-    "work_anniversary": "workAnniversary",
-    "work_email": "workEmail",
-    "work_location": "workLocation",
-    "work_phone_number": "workPhoneNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: z.nullable(z.lazy(() => Avatar$inboundSchema)).optional(),
+    avatar_url: z.nullable(z.string()).optional(),
+    bank_details: z.nullable(z.array(HRISBankDetails$inboundSchema)).optional(),
+    benefits: z.nullable(z.array(HRISBenefit$inboundSchema)).optional(),
+    birthday: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    citizenships: z.nullable(z.array(CountryCodeEnum$inboundSchema)).optional(),
+    company: z.nullable(z.lazy(() => EmployeeCompany$inboundSchema)).optional(),
+    company_id: z.nullable(z.string()).optional(),
+    company_name: z.nullable(z.string()).optional(),
+    cost_centers: z.nullable(z.array(CostCenters$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
+    date_of_birth: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    department: z.nullable(z.string()).optional(),
+    department_id: z.nullable(z.string()).optional(),
+    display_name: z.nullable(z.string()).optional(),
+    employee_number: z.nullable(z.string()).optional(),
+    employment_contract_type: z.nullable(
+      z.lazy(() => EmployeeEmploymentContractType$inboundSchema),
+    ).optional(),
+    employment_status: z.nullable(z.lazy(() => EmploymentStatus$inboundSchema))
+      .optional(),
+    employment_type: z.nullable(
+      z.lazy(() => EmployeeEmploymentType$inboundSchema),
+    ).optional(),
+    employments: z.nullable(z.array(Employment$inboundSchema)).optional(),
+    ethnicity: z.nullable(z.lazy(() => Ethnicity$inboundSchema)).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    gender: z.nullable(z.lazy(() => Gender$inboundSchema)).optional(),
+    groups: z.nullable(z.array(HRISGroup$inboundSchema)).optional(),
+    hire_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    home_location: z.nullable(z.lazy(() => HomeLocation$inboundSchema))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    job_description: z.nullable(z.lazy(() => JobDescription$inboundSchema))
+      .optional(),
+    job_id: z.nullable(z.string()).optional(),
+    job_title: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    manager_id: z.nullable(z.string()).optional(),
+    marital_status: z.nullable(z.lazy(() => MaritalStatus$inboundSchema))
+      .optional(),
+    name: z.nullable(z.string()).optional(),
+    national_identity_number: z.nullable(
+      z.lazy(() => NationalIdentityNumber$inboundSchema),
+    ).optional(),
+    national_identity_numbers: z.nullable(
+      z.array(NationalIdentityNumberApiModel$inboundSchema),
+    ).optional(),
+    personal_email: z.nullable(z.string()).optional(),
+    personal_phone_number: z.nullable(z.string()).optional(),
+    preferred_language: z.nullable(
+      z.lazy(() => PreferredLanguage$inboundSchema),
+    ).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_manager_id: z.nullable(z.string()).optional(),
+    skills: z.nullable(z.array(EntitySkills$inboundSchema)).optional(),
+    start_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    tenure: z.nullable(z.number()).optional(),
+    termination_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    title: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    work_anniversary: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    work_email: z.nullable(z.string()).optional(),
+    work_location: z.nullable(z.lazy(() => WorkLocation$inboundSchema))
+      .optional(),
+    work_phone_number: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "avatar_url": "avatarUrl",
+      "bank_details": "bankDetails",
+      "company_id": "companyId",
+      "company_name": "companyName",
+      "cost_centers": "costCenters",
+      "created_at": "createdAt",
+      "custom_fields": "customFields",
+      "date_of_birth": "dateOfBirth",
+      "department_id": "departmentId",
+      "display_name": "displayName",
+      "employee_number": "employeeNumber",
+      "employment_contract_type": "employmentContractType",
+      "employment_status": "employmentStatus",
+      "employment_type": "employmentType",
+      "first_name": "firstName",
+      "hire_date": "hireDate",
+      "home_location": "homeLocation",
+      "job_description": "jobDescription",
+      "job_id": "jobId",
+      "job_title": "jobTitle",
+      "last_name": "lastName",
+      "manager_id": "managerId",
+      "marital_status": "maritalStatus",
+      "national_identity_number": "nationalIdentityNumber",
+      "national_identity_numbers": "nationalIdentityNumbers",
+      "personal_email": "personalEmail",
+      "personal_phone_number": "personalPhoneNumber",
+      "preferred_language": "preferredLanguage",
+      "remote_id": "remoteId",
+      "remote_manager_id": "remoteManagerId",
+      "start_date": "startDate",
+      "termination_date": "terminationDate",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+      "work_anniversary": "workAnniversary",
+      "work_email": "workEmail",
+      "work_location": "workLocation",
+      "work_phone_number": "workPhoneNumber",
+    });
+  })
+);
 
 export function employeeFromJSON(
   jsonString: string,

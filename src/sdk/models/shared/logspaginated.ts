@@ -3,7 +3,8 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ActionLog, ActionLog$inboundSchema, LogType } from "./actionlog.js";
@@ -17,11 +18,6 @@ export type LogsPaginatedData =
   | (ActionLog & { logType: LogType.Action })
   | (UnifiedLog & { logType: UnifiedLogLogType.Unified });
 
-/**
- * Pagination metadata
- */
-export type LogsPaginatedQuery = {};
-
 export type LogsPaginated = {
   /**
    * The list of logs (ActionLog or UnifiedLog)
@@ -31,13 +27,17 @@ export type LogsPaginated = {
     | (UnifiedLog & { logType: UnifiedLogLogType.Unified })
   >;
   /**
-   * Pagination metadata
+   * The page number returned
    */
-  query?: LogsPaginatedQuery | null | undefined;
+  page: number;
   /**
-   * Total number of logs
+   * The number of results per page
    */
-  total?: number | null | undefined;
+  pageSize: number;
+  /**
+   * Total number of logs matching the filters
+   */
+  total: number;
 };
 
 /** @internal */
@@ -45,18 +45,20 @@ export const LogsPaginatedData$inboundSchema: z.ZodType<
   LogsPaginatedData,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  ActionLog$inboundSchema.and(
-    z.object({ log_type: z.literal(LogType.Action) }).transform((v) => ({
-      logType: v.log_type,
-    })),
-  ),
-  UnifiedLog$inboundSchema.and(
-    z.object({ log_type: z.literal(UnifiedLogLogType.Unified) }).transform((
-      v,
-    ) => ({ logType: v.log_type })),
-  ),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    ActionLog$inboundSchema.and(
+      z.object({ log_type: z.literal(LogType.Action) }).transform((v) => ({
+        logType: v.log_type,
+      })),
+    ),
+    UnifiedLog$inboundSchema.and(
+      z.object({ log_type: z.literal(UnifiedLogLogType.Unified) }).transform((
+        v,
+      ) => ({ logType: v.log_type })),
+    ),
+  ])
+);
 
 export function logsPaginatedDataFromJSON(
   jsonString: string,
@@ -69,45 +71,34 @@ export function logsPaginatedDataFromJSON(
 }
 
 /** @internal */
-export const LogsPaginatedQuery$inboundSchema: z.ZodType<
-  LogsPaginatedQuery,
-  z.ZodTypeDef,
-  unknown
-> = z.object({});
-
-export function logsPaginatedQueryFromJSON(
-  jsonString: string,
-): SafeParseResult<LogsPaginatedQuery, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => LogsPaginatedQuery$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'LogsPaginatedQuery' from JSON`,
-  );
-}
-
-/** @internal */
 export const LogsPaginated$inboundSchema: z.ZodType<
   LogsPaginated,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.array(
-    z.union([
-      ActionLog$inboundSchema.and(
-        z.object({ log_type: z.literal(LogType.Action) }).transform((v) => ({
-          logType: v.log_type,
-        })),
-      ),
-      UnifiedLog$inboundSchema.and(
-        z.object({ log_type: z.literal(UnifiedLogLogType.Unified) }).transform((
-          v,
-        ) => ({ logType: v.log_type })),
-      ),
-    ]),
-  ),
-  query: z.nullable(z.lazy(() => LogsPaginatedQuery$inboundSchema)).optional(),
-  total: z.nullable(z.number()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(
+      z.union([
+        ActionLog$inboundSchema.and(
+          z.object({ log_type: z.literal(LogType.Action) }).transform((v) => ({
+            logType: v.log_type,
+          })),
+        ),
+        UnifiedLog$inboundSchema.and(
+          z.object({ log_type: z.literal(UnifiedLogLogType.Unified) })
+            .transform((v) => ({ logType: v.log_type })),
+        ),
+      ]),
+    ),
+    page: z.number(),
+    page_size: z.number(),
+    total: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "page_size": "pageSize",
+    });
+  })
+);
 
 export function logsPaginatedFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -71,7 +72,7 @@ export const UpdateTaskRequestDto4$outboundSchema: z.ZodType<
   UpdateTaskRequestDto4$Outbound,
   z.ZodTypeDef,
   UpdateTaskRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function updateTaskRequestDto4ToJSON(
   updateTaskRequestDto4: UpdateTaskRequestDto4,
@@ -94,13 +95,15 @@ export const UpdateTaskRequestDtoSourceValue$outboundSchema: z.ZodType<
   UpdateTaskRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   UpdateTaskRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => UpdateTaskRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => UpdateTaskRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function updateTaskRequestDtoSourceValueToJSON(
   updateTaskRequestDtoSourceValue: UpdateTaskRequestDtoSourceValue,
@@ -117,7 +120,9 @@ export const UpdateTaskRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   UpdateTaskRequestDtoValueOpen
-> = openEnums.outboundSchema(UpdateTaskRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(UpdateTaskRequestDtoValue)
+);
 
 /** @internal */
 export type UpdateTaskRequestDtoStatus$Outbound = {
@@ -137,22 +142,24 @@ export const UpdateTaskRequestDtoStatus$outboundSchema: z.ZodType<
   UpdateTaskRequestDtoStatus$Outbound,
   z.ZodTypeDef,
   UpdateTaskRequestDtoStatus
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => UpdateTaskRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(UpdateTaskRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => UpdateTaskRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(UpdateTaskRequestDtoValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function updateTaskRequestDtoStatusToJSON(
   updateTaskRequestDtoStatus: UpdateTaskRequestDtoStatus,
@@ -173,11 +180,13 @@ export const UpdateTaskRequestDto$outboundSchema: z.ZodType<
   UpdateTaskRequestDto$Outbound,
   z.ZodTypeDef,
   UpdateTaskRequestDto
-> = z.object({
-  comment: z.nullable(z.string()).optional(),
-  status: z.nullable(z.lazy(() => UpdateTaskRequestDtoStatus$outboundSchema))
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    comment: z.nullable(z.string()).optional(),
+    status: z.nullable(z.lazy(() => UpdateTaskRequestDtoStatus$outboundSchema))
+      .optional(),
+  })
+);
 
 export function updateTaskRequestDtoToJSON(
   updateTaskRequestDto: UpdateTaskRequestDto,
