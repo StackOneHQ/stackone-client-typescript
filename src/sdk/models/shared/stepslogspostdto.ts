@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -99,14 +100,18 @@ export const StepsLogsPostDtoOrderBy$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   StepsLogsPostDtoOrderByOpen
-> = openEnums.outboundSchema(StepsLogsPostDtoOrderBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(StepsLogsPostDtoOrderBy)
+);
 
 /** @internal */
 export const StepsLogsPostDtoOrderDirection$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   StepsLogsPostDtoOrderDirectionOpen
-> = openEnums.outboundSchema(StepsLogsPostDtoOrderDirection);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(StepsLogsPostDtoOrderDirection)
+);
 
 /** @internal */
 export type StepsLogsPostDtoFilters$Outbound = {
@@ -126,29 +131,31 @@ export const StepsLogsPostDtoFilters$outboundSchema: z.ZodType<
   StepsLogsPostDtoFilters$Outbound,
   z.ZodTypeDef,
   StepsLogsPostDtoFilters
-> = z.object({
-  accountSecureId: z.nullable(z.array(z.string())).optional(),
-  actionRunId: z.nullable(z.array(z.string())).optional(),
-  endTime: z.nullable(z.string()).optional(),
-  orderBy: z.nullable(StepsLogsPostDtoOrderBy$outboundSchema).optional(),
-  orderDirection: z.nullable(StepsLogsPostDtoOrderDirection$outboundSchema)
-    .optional(),
-  startTime: z.nullable(z.string()).optional(),
-  stepId: z.nullable(z.array(z.string())).optional(),
-  stepIndex: z.nullable(z.array(z.number())).optional(),
-  success: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountSecureId: "account_secure_id",
-    actionRunId: "action_run_id",
-    endTime: "end_time",
-    orderBy: "order_by",
-    orderDirection: "order_direction",
-    startTime: "start_time",
-    stepId: "step_id",
-    stepIndex: "step_index",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountSecureId: z.nullable(z.array(z.string())).optional(),
+    actionRunId: z.nullable(z.array(z.string())).optional(),
+    endTime: z.nullable(z.string()).optional(),
+    orderBy: z.nullable(StepsLogsPostDtoOrderBy$outboundSchema).optional(),
+    orderDirection: z.nullable(StepsLogsPostDtoOrderDirection$outboundSchema)
+      .optional(),
+    startTime: z.nullable(z.string()).optional(),
+    stepId: z.nullable(z.array(z.string())).optional(),
+    stepIndex: z.nullable(z.array(z.number())).optional(),
+    success: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountSecureId: "account_secure_id",
+      actionRunId: "action_run_id",
+      endTime: "end_time",
+      orderBy: "order_by",
+      orderDirection: "order_direction",
+      startTime: "start_time",
+      stepId: "step_id",
+      stepIndex: "step_index",
+    });
+  })
+);
 
 export function stepsLogsPostDtoFiltersToJSON(
   stepsLogsPostDtoFilters: StepsLogsPostDtoFilters,
@@ -170,16 +177,18 @@ export const StepsLogsPostDto$outboundSchema: z.ZodType<
   StepsLogsPostDto$Outbound,
   z.ZodTypeDef,
   StepsLogsPostDto
-> = z.object({
-  filters: z.nullable(z.lazy(() => StepsLogsPostDtoFilters$outboundSchema))
-    .optional(),
-  page: z.nullable(z.number()).optional(),
-  pageSize: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filters: z.nullable(z.lazy(() => StepsLogsPostDtoFilters$outboundSchema))
+      .optional(),
+    page: z.nullable(z.number()).optional(),
+    pageSize: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function stepsLogsPostDtoToJSON(
   stepsLogsPostDto: StepsLogsPostDto,

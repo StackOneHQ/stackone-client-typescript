@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -1451,7 +1451,7 @@ export const HrisDocumentApiModel4$inboundSchema: z.ZodType<
   HrisDocumentApiModel4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisDocumentApiModel4FromJSON(
   jsonString: string,
@@ -1468,13 +1468,15 @@ export const HrisDocumentApiModelSourceValue$inboundSchema: z.ZodType<
   HrisDocumentApiModelSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HrisDocumentApiModel4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HrisDocumentApiModel4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisDocumentApiModelSourceValueFromJSON(
   jsonString: string,
@@ -1491,29 +1493,33 @@ export const HrisDocumentApiModelValue$inboundSchema: z.ZodType<
   HrisDocumentApiModelValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HrisDocumentApiModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HrisDocumentApiModelValue)
+);
 
 /** @internal */
 export const HrisDocumentApiModelCategory$inboundSchema: z.ZodType<
   HrisDocumentApiModelCategory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisDocumentApiModel4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisDocumentApiModelValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisDocumentApiModel4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisDocumentApiModelValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisDocumentApiModelCategoryFromJSON(
   jsonString: string,
@@ -1530,7 +1536,7 @@ export const HrisDocumentApiModelSchemas4$inboundSchema: z.ZodType<
   HrisDocumentApiModelSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisDocumentApiModelSchemas4FromJSON(
   jsonString: string,
@@ -1547,13 +1553,15 @@ export const HrisDocumentApiModelSchemasSourceValue$inboundSchema: z.ZodType<
   HrisDocumentApiModelSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HrisDocumentApiModelSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HrisDocumentApiModelSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisDocumentApiModelSchemasSourceValueFromJSON(
   jsonString: string,
@@ -1571,29 +1579,34 @@ export const HrisDocumentApiModelSchemasValue$inboundSchema: z.ZodType<
   HrisDocumentApiModelSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HrisDocumentApiModelSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HrisDocumentApiModelSchemasValue)
+);
 
 /** @internal */
 export const HrisDocumentApiModelFileFormat$inboundSchema: z.ZodType<
   HrisDocumentApiModelFileFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisDocumentApiModelSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisDocumentApiModelSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisDocumentApiModelSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisDocumentApiModelSchemasValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisDocumentApiModelFileFormatFromJSON(
   jsonString: string,
@@ -1610,7 +1623,7 @@ export const HrisDocumentApiModelSchemasType4$inboundSchema: z.ZodType<
   HrisDocumentApiModelSchemasType4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisDocumentApiModelSchemasType4FromJSON(
   jsonString: string,
@@ -1625,13 +1638,15 @@ export function hrisDocumentApiModelSchemasType4FromJSON(
 /** @internal */
 export const HrisDocumentApiModelSchemasTypeSourceValue$inboundSchema:
   z.ZodType<HrisDocumentApiModelSchemasTypeSourceValue, z.ZodTypeDef, unknown> =
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisDocumentApiModelSchemasType4$inboundSchema),
-      z.array(z.any()),
-    ]);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisDocumentApiModelSchemasType4$inboundSchema),
+        z.array(z.any()),
+      ])
+    );
 
 export function hrisDocumentApiModelSchemasTypeSourceValueFromJSON(
   jsonString: string,
@@ -1654,30 +1669,34 @@ export const HrisDocumentApiModelSchemasTypeValue$inboundSchema: z.ZodType<
   HrisDocumentApiModelSchemasTypeValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HrisDocumentApiModelSchemasTypeValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HrisDocumentApiModelSchemasTypeValue)
+);
 
 /** @internal */
 export const HrisDocumentApiModelType$inboundSchema: z.ZodType<
   HrisDocumentApiModelType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisDocumentApiModelSchemasType4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisDocumentApiModelSchemasTypeValue$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisDocumentApiModelSchemasType4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisDocumentApiModelSchemasTypeValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function hrisDocumentApiModelTypeFromJSON(
   jsonString: string,
@@ -1694,38 +1713,41 @@ export const HrisDocumentApiModel$inboundSchema: z.ZodType<
   HrisDocumentApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  category: z.nullable(z.lazy(() => HrisDocumentApiModelCategory$inboundSchema))
-    .optional(),
-  category_id: z.nullable(z.string()).optional(),
-  contents: z.nullable(z.array(Content$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  file_format: z.nullable(
-    z.lazy(() => HrisDocumentApiModelFileFormat$inboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_url: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => HrisDocumentApiModelType$inboundSchema))
-    .optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "category_id": "categoryId",
-    "created_at": "createdAt",
-    "file_format": "fileFormat",
-    "remote_id": "remoteId",
-    "remote_url": "remoteUrl",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(
+      z.lazy(() => HrisDocumentApiModelCategory$inboundSchema),
+    ).optional(),
+    category_id: z.nullable(z.string()).optional(),
+    contents: z.nullable(z.array(Content$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    file_format: z.nullable(
+      z.lazy(() => HrisDocumentApiModelFileFormat$inboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_url: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => HrisDocumentApiModelType$inboundSchema))
+      .optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "category_id": "categoryId",
+      "created_at": "createdAt",
+      "file_format": "fileFormat",
+      "remote_id": "remoteId",
+      "remote_url": "remoteUrl",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function hrisDocumentApiModelFromJSON(
   jsonString: string,

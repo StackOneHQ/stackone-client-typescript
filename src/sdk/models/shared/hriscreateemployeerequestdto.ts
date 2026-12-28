@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -2430,10 +2431,12 @@ export const HrisCreateEmployeeRequestDtoAvatar$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoAvatar$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoAvatar
-> = z.object({
-  base64: z.nullable(z.string()).optional(),
-  url: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    base64: z.nullable(z.string()).optional(),
+    url: z.nullable(z.string()).optional(),
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoAvatarToJSON(
   hrisCreateEmployeeRequestDtoAvatar: HrisCreateEmployeeRequestDtoAvatar,
@@ -2455,7 +2458,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentContractType4$outbound
     HrisCreateEmployeeRequestDtoSchemasEmploymentContractType4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentContractType4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentContractType4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentContractType4:
@@ -2481,15 +2484,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeSourceValu
     HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasEmploymentContractType4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmploymentContractType4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeSourceValue:
@@ -2509,8 +2514,10 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeValue$outb
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeValue,
+    )
   );
 
 /** @internal */
@@ -2532,26 +2539,28 @@ export const HrisCreateEmployeeRequestDtoSchemasContractType$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasContractType$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasContractType
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasEmploymentContractType4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasEmploymentContractType4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasContractTypeToJSON(
   hrisCreateEmployeeRequestDtoSchemasContractType:
@@ -2580,21 +2589,21 @@ export const HrisCreateEmployeeRequestDtoContractType$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoContractType$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoContractType
-> = z.object({
-  contractType: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractType: z.nullable(z.lazy(() =>
       HrisCreateEmployeeRequestDtoSchemasContractType$outboundSchema
-    ),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contractType: "contract_type",
-    remoteId: "remote_id",
-  });
-});
+    )).optional(),
+    id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contractType: "contract_type",
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoContractTypeToJSON(
   hrisCreateEmployeeRequestDtoContractType:
@@ -2617,7 +2626,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4:
@@ -2645,15 +2654,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeSourceValue:
@@ -2673,8 +2684,10 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeValue,
+    )
   );
 
 /** @internal */
@@ -2697,26 +2710,28 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentContractType$outboundS
     HrisCreateEmployeeRequestDtoSchemasEmploymentContractType$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentContractType
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractType4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentContractTypeValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentContractTypeToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentContractType:
@@ -2738,7 +2753,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4$outbou
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4:
@@ -2764,15 +2779,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeSourceVa
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeSourceValue:
@@ -2792,8 +2809,10 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeValue$ou
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeValue,
+    )
   );
 
 /** @internal */
@@ -2815,26 +2834,28 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentType$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasEmploymentType$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentType
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentType4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasEmploymentEmploymentTypeValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentTypeToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentType:
@@ -2860,16 +2881,18 @@ export const HrisCreateEmployeeRequestDtoGrade$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoGrade$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoGrade
-> = z.object({
-  description: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoGradeToJSON(
   hrisCreateEmployeeRequestDtoGrade: HrisCreateEmployeeRequestDtoGrade,
@@ -2890,7 +2913,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmployment4$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasEmployment4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmployment4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmployment4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmployment4:
@@ -2917,13 +2940,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentSourceValue$outboundSc
     HrisCreateEmployeeRequestDtoSchemasEmploymentSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisCreateEmployeeRequestDtoSchemasEmployment4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmployment4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentSourceValue:
@@ -2941,8 +2968,8 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentValue$outboundSchema:
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(HrisCreateEmployeeRequestDtoSchemasEmploymentValue)
   );
 
 /** @internal */
@@ -2963,26 +2990,28 @@ export const HrisCreateEmployeeRequestDtoPayFrequency$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoPayFrequency$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoPayFrequency
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasEmployment4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasEmployment4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoPayFrequencyToJSON(
   hrisCreateEmployeeRequestDtoPayFrequency:
@@ -3005,7 +3034,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4$outboundSch
     HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4:
@@ -3031,15 +3060,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodSourceValue$o
     HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodSourceValue:
@@ -3057,8 +3088,10 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodValue$outboun
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodValue,
+    )
   );
 
 /** @internal */
@@ -3079,26 +3112,28 @@ export const HrisCreateEmployeeRequestDtoPayPeriod$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoPayPeriod$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoPayPeriod
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriod4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentPayPeriodValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoPayPeriodToJSON(
   hrisCreateEmployeeRequestDtoPayPeriod: HrisCreateEmployeeRequestDtoPayPeriod,
@@ -3120,7 +3155,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4$outboundSche
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4:
@@ -3147,15 +3182,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeSourceValue$ou
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeSourceValue:
@@ -3173,8 +3210,10 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeValue$outbound
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeValue,
+    )
   );
 
 /** @internal */
@@ -3196,26 +3235,28 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType$outboundSchem
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentTypeTypeToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentTypeType:
@@ -3244,20 +3285,20 @@ export const HrisCreateEmployeeRequestDtoType$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoType$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoType
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  type: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() =>
       HrisCreateEmployeeRequestDtoSchemasEmploymentTypeType$outboundSchema
-    ),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-  });
-});
+    )).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoTypeToJSON(
   hrisCreateEmployeeRequestDtoType: HrisCreateEmployeeRequestDtoType,
@@ -3279,7 +3320,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4$outboundSche
     HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4:
@@ -3306,15 +3347,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeSourceValue$ou
     HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeSourceValue:
@@ -3332,8 +3375,10 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeValue$outbound
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeValue,
+    )
   );
 
 /** @internal */
@@ -3354,26 +3399,28 @@ export const HrisCreateEmployeeRequestDtoPeriod$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoPeriod$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoPeriod
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTime4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentWorkTimeValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoPeriodToJSON(
   hrisCreateEmployeeRequestDtoPeriod: HrisCreateEmployeeRequestDtoPeriod,
@@ -3396,12 +3443,14 @@ export const HrisCreateEmployeeRequestDtoWorkTime$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoWorkTime$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoWorkTime
-> = z.object({
-  duration: z.nullable(z.string()).optional(),
-  period: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoPeriod$outboundSchema),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    duration: z.nullable(z.string()).optional(),
+    period: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoPeriod$outboundSchema),
+    ).optional(),
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoWorkTimeToJSON(
   hrisCreateEmployeeRequestDtoWorkTime: HrisCreateEmployeeRequestDtoWorkTime,
@@ -3453,61 +3502,61 @@ export const HrisCreateEmployeeRequestDtoEmployment$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoEmployment$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoEmployment
-> = z.object({
-  contractType: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoContractType$outboundSchema),
-  ).optional(),
-  effectiveDate: z.nullable(z.date().transform(v => v.toISOString()))
-    .optional(),
-  employmentContractType: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractType: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoContractType$outboundSchema),
+    ).optional(),
+    effectiveDate: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    employmentContractType: z.nullable(z.lazy(() =>
       HrisCreateEmployeeRequestDtoSchemasEmploymentContractType$outboundSchema
-    ),
-  ).optional(),
-  employmentType: z.nullable(
-    z.lazy(() =>
+    )).optional(),
+    employmentType: z.nullable(z.lazy(() =>
       HrisCreateEmployeeRequestDtoSchemasEmploymentType$outboundSchema
-    ),
-  ).optional(),
-  endDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  grade: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoGrade$outboundSchema),
-  ).optional(),
-  jobTitle: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  payCurrency: z.nullable(z.string()).optional(),
-  payFrequency: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoPayFrequency$outboundSchema),
-  ).optional(),
-  payPeriod: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoPayPeriod$outboundSchema),
-  ).optional(),
-  payRate: z.nullable(z.string()).optional(),
-  payrollCode: z.nullable(z.string()).optional(),
-  type: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoType$outboundSchema),
-  ).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-  workTime: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoWorkTime$outboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contractType: "contract_type",
-    effectiveDate: "effective_date",
-    employmentContractType: "employment_contract_type",
-    employmentType: "employment_type",
-    endDate: "end_date",
-    jobTitle: "job_title",
-    payCurrency: "pay_currency",
-    payFrequency: "pay_frequency",
-    payPeriod: "pay_period",
-    payRate: "pay_rate",
-    payrollCode: "payroll_code",
-    unifiedCustomFields: "unified_custom_fields",
-    workTime: "work_time",
-  });
-});
+    )).optional(),
+    endDate: z.nullable(
+      z.date().transform(v => v.toISOString()),
+    ).optional(),
+    grade: z.nullable(z.lazy(() =>
+      HrisCreateEmployeeRequestDtoGrade$outboundSchema
+    )).optional(),
+    jobTitle: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    payCurrency: z.nullable(z.string()).optional(),
+    payFrequency: z.nullable(z.lazy(() =>
+      HrisCreateEmployeeRequestDtoPayFrequency$outboundSchema
+    )).optional(),
+    payPeriod: z.nullable(z.lazy(() =>
+      HrisCreateEmployeeRequestDtoPayPeriod$outboundSchema
+    )).optional(),
+    payRate: z.nullable(z.string()).optional(),
+    payrollCode: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() =>
+      HrisCreateEmployeeRequestDtoType$outboundSchema
+    )).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+    workTime: z.nullable(z.lazy(() =>
+      HrisCreateEmployeeRequestDtoWorkTime$outboundSchema
+    )).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contractType: "contract_type",
+      effectiveDate: "effective_date",
+      employmentContractType: "employment_contract_type",
+      employmentType: "employment_type",
+      endDate: "end_date",
+      jobTitle: "job_title",
+      payCurrency: "pay_currency",
+      payFrequency: "pay_frequency",
+      payPeriod: "pay_period",
+      payRate: "pay_rate",
+      payrollCode: "payroll_code",
+      unifiedCustomFields: "unified_custom_fields",
+      workTime: "work_time",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoEmploymentToJSON(
   hrisCreateEmployeeRequestDtoEmployment:
@@ -3528,7 +3577,7 @@ export const HrisCreateEmployeeRequestDto4$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDto4$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDto4ToJSON(
   hrisCreateEmployeeRequestDto4: HrisCreateEmployeeRequestDto4,
@@ -3553,13 +3602,15 @@ export const HrisCreateEmployeeRequestDtoSourceValue$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => HrisCreateEmployeeRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => HrisCreateEmployeeRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function hrisCreateEmployeeRequestDtoSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSourceValue:
@@ -3577,7 +3628,9 @@ export const HrisCreateEmployeeRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoValueOpen
-> = openEnums.outboundSchema(HrisCreateEmployeeRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(HrisCreateEmployeeRequestDtoValue)
+);
 
 /** @internal */
 export type HrisCreateEmployeeRequestDtoEmploymentContractType$Outbound = {
@@ -3598,23 +3651,25 @@ export const HrisCreateEmployeeRequestDtoEmploymentContractType$outboundSchema:
     HrisCreateEmployeeRequestDtoEmploymentContractType$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoEmploymentContractType
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => HrisCreateEmployeeRequestDto4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(HrisCreateEmployeeRequestDtoValue$outboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => HrisCreateEmployeeRequestDto4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(HrisCreateEmployeeRequestDtoValue$outboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoEmploymentContractTypeToJSON(
   hrisCreateEmployeeRequestDtoEmploymentContractType:
@@ -3635,7 +3690,7 @@ export const HrisCreateEmployeeRequestDtoSchemas4$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoSchemas4$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemas4ToJSON(
   hrisCreateEmployeeRequestDtoSchemas4: HrisCreateEmployeeRequestDtoSchemas4,
@@ -3661,13 +3716,15 @@ export const HrisCreateEmployeeRequestDtoSchemasSourceValue$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisCreateEmployeeRequestDtoSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => HrisCreateEmployeeRequestDtoSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasSourceValue:
@@ -3685,7 +3742,9 @@ export const HrisCreateEmployeeRequestDtoSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoSchemasValueOpen
-> = openEnums.outboundSchema(HrisCreateEmployeeRequestDtoSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(HrisCreateEmployeeRequestDtoSchemasValue)
+);
 
 /** @internal */
 export type HrisCreateEmployeeRequestDtoEmploymentStatus$Outbound = {
@@ -3706,23 +3765,25 @@ export const HrisCreateEmployeeRequestDtoEmploymentStatus$outboundSchema:
     HrisCreateEmployeeRequestDtoEmploymentStatus$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoEmploymentStatus
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => HrisCreateEmployeeRequestDtoSchemas4$outboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(HrisCreateEmployeeRequestDtoSchemasValue$outboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => HrisCreateEmployeeRequestDtoSchemas4$outboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(HrisCreateEmployeeRequestDtoSchemasValue$outboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoEmploymentStatusToJSON(
   hrisCreateEmployeeRequestDtoEmploymentStatus:
@@ -3744,7 +3805,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentType4$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasEmploymentType4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentType4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentType4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentType4:
@@ -3771,15 +3832,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentTypeSourceValue$outbou
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasEmploymentType4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEmploymentType4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEmploymentTypeSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEmploymentTypeSourceValue:
@@ -3797,8 +3860,10 @@ export const HrisCreateEmployeeRequestDtoSchemasEmploymentTypeValue$outboundSche
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEmploymentTypeValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEmploymentTypeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasEmploymentTypeValue,
+    )
   );
 
 /** @internal */
@@ -3820,26 +3885,28 @@ export const HrisCreateEmployeeRequestDtoEmploymentType$outboundSchema:
     HrisCreateEmployeeRequestDtoEmploymentType$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoEmploymentType
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasEmploymentType4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasEmploymentTypeValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasEmploymentType4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasEmploymentTypeValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoEmploymentTypeToJSON(
   hrisCreateEmployeeRequestDtoEmploymentType:
@@ -3861,7 +3928,7 @@ export const HrisCreateEmployeeRequestDtoSchemasEthnicity4$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasEthnicity4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEthnicity4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasEthnicity4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasEthnicity4:
@@ -3888,13 +3955,17 @@ export const HrisCreateEmployeeRequestDtoSchemasEthnicitySourceValue$outboundSch
     HrisCreateEmployeeRequestDtoSchemasEthnicitySourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEthnicitySourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisCreateEmployeeRequestDtoSchemasEthnicity4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasEthnicity4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasEthnicitySourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasEthnicitySourceValue:
@@ -3912,8 +3983,8 @@ export const HrisCreateEmployeeRequestDtoSchemasEthnicityValue$outboundSchema:
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasEthnicityValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasEthnicityValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(HrisCreateEmployeeRequestDtoSchemasEthnicityValue)
   );
 
 /** @internal */
@@ -3934,26 +4005,28 @@ export const HrisCreateEmployeeRequestDtoEthnicity$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoEthnicity$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoEthnicity
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasEthnicity4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateEmployeeRequestDtoSchemasEthnicityValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasEthnicity4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateEmployeeRequestDtoSchemasEthnicityValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoEthnicityToJSON(
   hrisCreateEmployeeRequestDtoEthnicity: HrisCreateEmployeeRequestDtoEthnicity,
@@ -3974,7 +4047,7 @@ export const HrisCreateEmployeeRequestDtoSchemasGender4$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasGender4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasGender4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasGender4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasGender4:
@@ -4001,13 +4074,15 @@ export const HrisCreateEmployeeRequestDtoSchemasGenderSourceValue$outboundSchema
     HrisCreateEmployeeRequestDtoSchemasGenderSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasGenderSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisCreateEmployeeRequestDtoSchemasGender4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => HrisCreateEmployeeRequestDtoSchemasGender4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasGenderSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasGenderSourceValue:
@@ -4026,7 +4101,9 @@ export const HrisCreateEmployeeRequestDtoSchemasGenderValue$outboundSchema:
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasGenderValueOpen
-  > = openEnums.outboundSchema(HrisCreateEmployeeRequestDtoSchemasGenderValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(HrisCreateEmployeeRequestDtoSchemasGenderValue)
+  );
 
 /** @internal */
 export type HrisCreateEmployeeRequestDtoGender$Outbound = {
@@ -4046,24 +4123,26 @@ export const HrisCreateEmployeeRequestDtoGender$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoGender$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoGender
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisCreateEmployeeRequestDtoSchemasGender4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateEmployeeRequestDtoSchemasGenderValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisCreateEmployeeRequestDtoSchemasGender4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateEmployeeRequestDtoSchemasGenderValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoGenderToJSON(
   hrisCreateEmployeeRequestDtoGender: HrisCreateEmployeeRequestDtoGender,
@@ -4084,7 +4163,7 @@ export const HrisCreateEmployeeRequestDtoSchemasHomeLocation4$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasHomeLocation4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasHomeLocation4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasHomeLocation4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasHomeLocation4:
@@ -4111,15 +4190,17 @@ export const HrisCreateEmployeeRequestDtoSchemasHomeLocationSourceValue$outbound
     HrisCreateEmployeeRequestDtoSchemasHomeLocationSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasHomeLocationSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasHomeLocation4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasHomeLocation4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasHomeLocationSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasHomeLocationSourceValue:
@@ -4137,8 +4218,10 @@ export const HrisCreateEmployeeRequestDtoSchemasHomeLocationValue$outboundSchema
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasHomeLocationValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasHomeLocationValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasHomeLocationValue,
+    )
   );
 
 /** @internal */
@@ -4159,26 +4242,28 @@ export const HrisCreateEmployeeRequestDtoCountry$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoCountry$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoCountry
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasHomeLocation4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateEmployeeRequestDtoSchemasHomeLocationValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasHomeLocation4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateEmployeeRequestDtoSchemasHomeLocationValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoCountryToJSON(
   hrisCreateEmployeeRequestDtoCountry: HrisCreateEmployeeRequestDtoCountry,
@@ -4199,7 +4284,7 @@ export const HrisCreateEmployeeRequestDtoSchemasHomeLocationState4$outboundSchem
     HrisCreateEmployeeRequestDtoSchemasHomeLocationState4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasHomeLocationState4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasHomeLocationState4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasHomeLocationState4:
@@ -4226,15 +4311,17 @@ export const HrisCreateEmployeeRequestDtoSchemasHomeLocationStateSourceValue$out
     HrisCreateEmployeeRequestDtoSchemasHomeLocationStateSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasHomeLocationStateSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasHomeLocationState4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasHomeLocationState4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasHomeLocationStateSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasHomeLocationStateSourceValue:
@@ -4264,24 +4351,26 @@ export const State$outboundSchema: z.ZodType<
   State$Outbound,
   z.ZodTypeDef,
   State
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasHomeLocationState4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasHomeLocationState4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function stateToJSON(state: State): string {
   return JSON.stringify(State$outboundSchema.parse(state));
@@ -4306,27 +4395,29 @@ export const HrisCreateEmployeeRequestDtoHomeLocation$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoHomeLocation$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoHomeLocation
-> = z.object({
-  city: z.nullable(z.string()).optional(),
-  country: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoCountry$outboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  phoneNumber: z.nullable(z.string()).optional(),
-  state: z.nullable(z.lazy(() => State$outboundSchema)).optional(),
-  street1: z.nullable(z.string()).optional(),
-  street2: z.nullable(z.string()).optional(),
-  zipCode: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    phoneNumber: "phone_number",
-    street1: "street_1",
-    street2: "street_2",
-    zipCode: "zip_code",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    city: z.nullable(z.string()).optional(),
+    country: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoCountry$outboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    phoneNumber: z.nullable(z.string()).optional(),
+    state: z.nullable(z.lazy(() => State$outboundSchema)).optional(),
+    street1: z.nullable(z.string()).optional(),
+    street2: z.nullable(z.string()).optional(),
+    zipCode: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      phoneNumber: "phone_number",
+      street1: "street_1",
+      street2: "street_2",
+      zipCode: "zip_code",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoHomeLocationToJSON(
   hrisCreateEmployeeRequestDtoHomeLocation:
@@ -4348,7 +4439,7 @@ export const HrisCreateEmployeeRequestDtoSchemasMaritalStatus4$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasMaritalStatus4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasMaritalStatus4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasMaritalStatus4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasMaritalStatus4:
@@ -4375,15 +4466,17 @@ export const HrisCreateEmployeeRequestDtoSchemasMaritalStatusSourceValue$outboun
     HrisCreateEmployeeRequestDtoSchemasMaritalStatusSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasMaritalStatusSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasMaritalStatus4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasMaritalStatus4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasMaritalStatusSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasMaritalStatusSourceValue:
@@ -4401,8 +4494,10 @@ export const HrisCreateEmployeeRequestDtoSchemasMaritalStatusValue$outboundSchem
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasMaritalStatusValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasMaritalStatusValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasMaritalStatusValue,
+    )
   );
 
 /** @internal */
@@ -4424,26 +4519,28 @@ export const HrisCreateEmployeeRequestDtoMaritalStatus$outboundSchema:
     HrisCreateEmployeeRequestDtoMaritalStatus$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoMaritalStatus
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasMaritalStatus4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasMaritalStatusValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasMaritalStatus4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasMaritalStatusValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoMaritalStatusToJSON(
   hrisCreateEmployeeRequestDtoMaritalStatus:
@@ -4466,7 +4563,7 @@ export const HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4$outbound
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4:
@@ -4492,15 +4589,17 @@ export const HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberSourceValu
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberSourceValue:
@@ -4520,8 +4619,10 @@ export const HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberValue$outb
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberValue,
+    )
   );
 
 /** @internal */
@@ -4543,26 +4644,28 @@ export const HrisCreateEmployeeRequestDtoSchemasCountry$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasCountry$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasCountry
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumber4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasCountryToJSON(
   hrisCreateEmployeeRequestDtoSchemasCountry:
@@ -4585,7 +4688,7 @@ export const HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4$outb
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4:
@@ -4611,15 +4714,17 @@ export const HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeSource
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeSourceValue:
@@ -4639,8 +4744,10 @@ export const HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeValue$
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeValue,
+    )
   );
 
 /** @internal */
@@ -4661,26 +4768,28 @@ export const HrisCreateEmployeeRequestDtoSchemasType$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoSchemasType$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoSchemasType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberType4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateEmployeeRequestDtoSchemasNationalIdentityNumberTypeValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoSchemasTypeToJSON(
   hrisCreateEmployeeRequestDtoSchemasType:
@@ -4709,15 +4818,17 @@ export const HrisCreateEmployeeRequestDtoNationalIdentityNumber$outboundSchema:
     HrisCreateEmployeeRequestDtoNationalIdentityNumber$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoNationalIdentityNumber
-  > = z.object({
-    country: z.nullable(
-      z.lazy(() => HrisCreateEmployeeRequestDtoSchemasCountry$outboundSchema),
-    ).optional(),
-    type: z.nullable(
-      z.lazy(() => HrisCreateEmployeeRequestDtoSchemasType$outboundSchema),
-    ).optional(),
-    value: z.nullable(z.string()).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      country: z.nullable(
+        z.lazy(() => HrisCreateEmployeeRequestDtoSchemasCountry$outboundSchema),
+      ).optional(),
+      type: z.nullable(
+        z.lazy(() => HrisCreateEmployeeRequestDtoSchemasType$outboundSchema),
+      ).optional(),
+      value: z.nullable(z.string()).optional(),
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoNationalIdentityNumberToJSON(
   hrisCreateEmployeeRequestDtoNationalIdentityNumber:
@@ -4739,7 +4850,7 @@ export const HrisCreateEmployeeRequestDtoSchemasPreferredLanguage4$outboundSchem
     HrisCreateEmployeeRequestDtoSchemasPreferredLanguage4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasPreferredLanguage4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasPreferredLanguage4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasPreferredLanguage4:
@@ -4766,15 +4877,17 @@ export const HrisCreateEmployeeRequestDtoSchemasPreferredLanguageSourceValue$out
     HrisCreateEmployeeRequestDtoSchemasPreferredLanguageSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasPreferredLanguageSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasPreferredLanguage4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasPreferredLanguage4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasPreferredLanguageSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasPreferredLanguageSourceValue:
@@ -4792,8 +4905,10 @@ export const HrisCreateEmployeeRequestDtoSchemasPreferredLanguageValue$outboundS
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasPreferredLanguageValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasPreferredLanguageValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasPreferredLanguageValue,
+    )
   );
 
 /** @internal */
@@ -4815,26 +4930,28 @@ export const HrisCreateEmployeeRequestDtoPreferredLanguage$outboundSchema:
     HrisCreateEmployeeRequestDtoPreferredLanguage$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoPreferredLanguage
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasPreferredLanguage4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasPreferredLanguageValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasPreferredLanguage4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasPreferredLanguageValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoPreferredLanguageToJSON(
   hrisCreateEmployeeRequestDtoPreferredLanguage:
@@ -4856,7 +4973,7 @@ export const HrisCreateEmployeeRequestDtoSchemasWorkLocation4$outboundSchema:
     HrisCreateEmployeeRequestDtoSchemasWorkLocation4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasWorkLocation4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasWorkLocation4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasWorkLocation4:
@@ -4883,15 +5000,17 @@ export const HrisCreateEmployeeRequestDtoSchemasWorkLocationSourceValue$outbound
     HrisCreateEmployeeRequestDtoSchemasWorkLocationSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasWorkLocationSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasWorkLocation4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasWorkLocation4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasWorkLocationSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasWorkLocationSourceValue:
@@ -4909,8 +5028,10 @@ export const HrisCreateEmployeeRequestDtoSchemasWorkLocationValue$outboundSchema
     string,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasWorkLocationValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateEmployeeRequestDtoSchemasWorkLocationValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateEmployeeRequestDtoSchemasWorkLocationValue,
+    )
   );
 
 /** @internal */
@@ -4932,26 +5053,28 @@ export const HrisCreateEmployeeRequestDtoSchemasWorkLocationCountry$outboundSche
     HrisCreateEmployeeRequestDtoSchemasWorkLocationCountry$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasWorkLocationCountry
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateEmployeeRequestDtoSchemasWorkLocation4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateEmployeeRequestDtoSchemasWorkLocationValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateEmployeeRequestDtoSchemasWorkLocation4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateEmployeeRequestDtoSchemasWorkLocationValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasWorkLocationCountryToJSON(
   hrisCreateEmployeeRequestDtoSchemasWorkLocationCountry:
@@ -4973,7 +5096,7 @@ export const HrisCreateEmployeeRequestDtoSchemasWorkLocationState4$outboundSchem
     HrisCreateEmployeeRequestDtoSchemasWorkLocationState4$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasWorkLocationState4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateEmployeeRequestDtoSchemasWorkLocationState4ToJSON(
   hrisCreateEmployeeRequestDtoSchemasWorkLocationState4:
@@ -5000,15 +5123,17 @@ export const HrisCreateEmployeeRequestDtoSchemasWorkLocationStateSourceValue$out
     HrisCreateEmployeeRequestDtoSchemasWorkLocationStateSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateEmployeeRequestDtoSchemasWorkLocationStateSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoSchemasWorkLocationState4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoSchemasWorkLocationState4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateEmployeeRequestDtoSchemasWorkLocationStateSourceValueToJSON(
   hrisCreateEmployeeRequestDtoSchemasWorkLocationStateSourceValue:
@@ -5038,24 +5163,26 @@ export const HrisCreateEmployeeRequestDtoState$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoState$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoState
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() =>
-        HrisCreateEmployeeRequestDtoSchemasWorkLocationState4$outboundSchema
-      ),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateEmployeeRequestDtoSchemasWorkLocationState4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoStateToJSON(
   hrisCreateEmployeeRequestDtoState: HrisCreateEmployeeRequestDtoState,
@@ -5089,31 +5216,31 @@ export const HrisCreateEmployeeRequestDtoWorkLocation$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDtoWorkLocation$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDtoWorkLocation
-> = z.object({
-  city: z.nullable(z.string()).optional(),
-  country: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    city: z.nullable(z.string()).optional(),
+    country: z.nullable(z.lazy(() =>
       HrisCreateEmployeeRequestDtoSchemasWorkLocationCountry$outboundSchema
-    ),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  phoneNumber: z.nullable(z.string()).optional(),
-  state: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoState$outboundSchema),
-  ).optional(),
-  street1: z.nullable(z.string()).optional(),
-  street2: z.nullable(z.string()).optional(),
-  zipCode: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    phoneNumber: "phone_number",
-    street1: "street_1",
-    street2: "street_2",
-    zipCode: "zip_code",
-  });
-});
+    )).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    phoneNumber: z.nullable(z.string()).optional(),
+    state: z.nullable(z.lazy(() =>
+      HrisCreateEmployeeRequestDtoState$outboundSchema
+    )).optional(),
+    street1: z.nullable(z.string()).optional(),
+    street2: z.nullable(z.string()).optional(),
+    zipCode: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      phoneNumber: "phone_number",
+      street1: "street_1",
+      street2: "street_2",
+      zipCode: "zip_code",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoWorkLocationToJSON(
   hrisCreateEmployeeRequestDtoWorkLocation:
@@ -5208,118 +5335,124 @@ export const HrisCreateEmployeeRequestDto$outboundSchema: z.ZodType<
   HrisCreateEmployeeRequestDto$Outbound,
   z.ZodTypeDef,
   HrisCreateEmployeeRequestDto
-> = z.object({
-  avatar: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoAvatar$outboundSchema),
-  ).optional(),
-  avatarUrl: z.nullable(z.string()).optional(),
-  benefits: z.nullable(z.array(CreateHRISBenefit$outboundSchema)).optional(),
-  birthday: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  citizenships: z.nullable(z.array(CountryCodeEnum$outboundSchema)).optional(),
-  companyId: z.nullable(z.string()).optional(),
-  companyName: z.nullable(z.string()).optional(),
-  costCenters: z.nullable(z.array(CreateCostCenterApiModel$outboundSchema))
-    .optional(),
-  customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
-  dateOfBirth: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  department: z.nullable(z.string()).optional(),
-  departmentId: z.nullable(z.string()).optional(),
-  displayName: z.nullable(z.string()).optional(),
-  employeeNumber: z.nullable(z.string()).optional(),
-  employment: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoEmployment$outboundSchema),
-  ).optional(),
-  employmentContractType: z.nullable(
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoEmploymentContractType$outboundSchema
-    ),
-  ).optional(),
-  employmentStatus: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoEmploymentStatus$outboundSchema),
-  ).optional(),
-  employmentType: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoEmploymentType$outboundSchema),
-  ).optional(),
-  employments: z.nullable(z.array(CreateEmploymentApiModel$outboundSchema))
-    .optional(),
-  ethnicity: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoEthnicity$outboundSchema),
-  ).optional(),
-  firstName: z.nullable(z.string()).optional(),
-  gender: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoGender$outboundSchema),
-  ).optional(),
-  hireDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  homeLocation: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoHomeLocation$outboundSchema),
-  ).optional(),
-  jobId: z.nullable(z.string()).optional(),
-  jobTitle: z.nullable(z.string()).optional(),
-  lastName: z.nullable(z.string()).optional(),
-  managerId: z.nullable(z.string()).optional(),
-  maritalStatus: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoMaritalStatus$outboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  nationalIdentityNumber: z.nullable(
-    z.lazy(() =>
-      HrisCreateEmployeeRequestDtoNationalIdentityNumber$outboundSchema
-    ),
-  ).optional(),
-  nationalIdentityNumbers: z.nullable(
-    z.array(NationalIdentityNumberApiModel$outboundSchema),
-  ).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  personalEmail: z.nullable(z.string()).optional(),
-  personalPhoneNumber: z.nullable(z.string()).optional(),
-  preferredLanguage: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoPreferredLanguage$outboundSchema),
-  ).optional(),
-  startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  teamId: z.nullable(z.string()).optional(),
-  terminationDate: z.nullable(z.date().transform(v => v.toISOString()))
-    .optional(),
-  title: z.nullable(z.string()).optional(),
-  workEmail: z.nullable(z.string()).optional(),
-  workLocation: z.nullable(
-    z.lazy(() => HrisCreateEmployeeRequestDtoWorkLocation$outboundSchema),
-  ).optional(),
-  workPhoneNumber: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    avatarUrl: "avatar_url",
-    companyId: "company_id",
-    companyName: "company_name",
-    costCenters: "cost_centers",
-    customFields: "custom_fields",
-    dateOfBirth: "date_of_birth",
-    departmentId: "department_id",
-    displayName: "display_name",
-    employeeNumber: "employee_number",
-    employmentContractType: "employment_contract_type",
-    employmentStatus: "employment_status",
-    employmentType: "employment_type",
-    firstName: "first_name",
-    hireDate: "hire_date",
-    homeLocation: "home_location",
-    jobId: "job_id",
-    jobTitle: "job_title",
-    lastName: "last_name",
-    managerId: "manager_id",
-    maritalStatus: "marital_status",
-    nationalIdentityNumber: "national_identity_number",
-    nationalIdentityNumbers: "national_identity_numbers",
-    personalEmail: "personal_email",
-    personalPhoneNumber: "personal_phone_number",
-    preferredLanguage: "preferred_language",
-    startDate: "start_date",
-    teamId: "team_id",
-    terminationDate: "termination_date",
-    workEmail: "work_email",
-    workLocation: "work_location",
-    workPhoneNumber: "work_phone_number",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    avatar: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoAvatar$outboundSchema),
+    ).optional(),
+    avatarUrl: z.nullable(z.string()).optional(),
+    benefits: z.nullable(z.array(CreateHRISBenefit$outboundSchema)).optional(),
+    birthday: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    citizenships: z.nullable(z.array(CountryCodeEnum$outboundSchema))
+      .optional(),
+    companyId: z.nullable(z.string()).optional(),
+    companyName: z.nullable(z.string()).optional(),
+    costCenters: z.nullable(z.array(CreateCostCenterApiModel$outboundSchema))
+      .optional(),
+    customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
+    dateOfBirth: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    department: z.nullable(z.string()).optional(),
+    departmentId: z.nullable(z.string()).optional(),
+    displayName: z.nullable(z.string()).optional(),
+    employeeNumber: z.nullable(z.string()).optional(),
+    employment: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoEmployment$outboundSchema),
+    ).optional(),
+    employmentContractType: z.nullable(
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoEmploymentContractType$outboundSchema
+      ),
+    ).optional(),
+    employmentStatus: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoEmploymentStatus$outboundSchema),
+    ).optional(),
+    employmentType: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoEmploymentType$outboundSchema),
+    ).optional(),
+    employments: z.nullable(z.array(CreateEmploymentApiModel$outboundSchema))
+      .optional(),
+    ethnicity: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoEthnicity$outboundSchema),
+    ).optional(),
+    firstName: z.nullable(z.string()).optional(),
+    gender: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoGender$outboundSchema),
+    ).optional(),
+    hireDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    homeLocation: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoHomeLocation$outboundSchema),
+    ).optional(),
+    jobId: z.nullable(z.string()).optional(),
+    jobTitle: z.nullable(z.string()).optional(),
+    lastName: z.nullable(z.string()).optional(),
+    managerId: z.nullable(z.string()).optional(),
+    maritalStatus: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoMaritalStatus$outboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    nationalIdentityNumber: z.nullable(
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoNationalIdentityNumber$outboundSchema
+      ),
+    ).optional(),
+    nationalIdentityNumbers: z.nullable(
+      z.array(NationalIdentityNumberApiModel$outboundSchema),
+    ).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    personalEmail: z.nullable(z.string()).optional(),
+    personalPhoneNumber: z.nullable(z.string()).optional(),
+    preferredLanguage: z.nullable(
+      z.lazy(() =>
+        HrisCreateEmployeeRequestDtoPreferredLanguage$outboundSchema
+      ),
+    ).optional(),
+    startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    teamId: z.nullable(z.string()).optional(),
+    terminationDate: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    title: z.nullable(z.string()).optional(),
+    workEmail: z.nullable(z.string()).optional(),
+    workLocation: z.nullable(
+      z.lazy(() => HrisCreateEmployeeRequestDtoWorkLocation$outboundSchema),
+    ).optional(),
+    workPhoneNumber: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      avatarUrl: "avatar_url",
+      companyId: "company_id",
+      companyName: "company_name",
+      costCenters: "cost_centers",
+      customFields: "custom_fields",
+      dateOfBirth: "date_of_birth",
+      departmentId: "department_id",
+      displayName: "display_name",
+      employeeNumber: "employee_number",
+      employmentContractType: "employment_contract_type",
+      employmentStatus: "employment_status",
+      employmentType: "employment_type",
+      firstName: "first_name",
+      hireDate: "hire_date",
+      homeLocation: "home_location",
+      jobId: "job_id",
+      jobTitle: "job_title",
+      lastName: "last_name",
+      managerId: "manager_id",
+      maritalStatus: "marital_status",
+      nationalIdentityNumber: "national_identity_number",
+      nationalIdentityNumbers: "national_identity_numbers",
+      personalEmail: "personal_email",
+      personalPhoneNumber: "personal_phone_number",
+      preferredLanguage: "preferred_language",
+      startDate: "start_date",
+      teamId: "team_id",
+      terminationDate: "termination_date",
+      workEmail: "work_email",
+      workLocation: "work_location",
+      workPhoneNumber: "work_phone_number",
+    });
+  })
+);
 
 export function hrisCreateEmployeeRequestDtoToJSON(
   hrisCreateEmployeeRequestDto: HrisCreateEmployeeRequestDto,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -298,7 +298,7 @@ export const CountryCodeEnum4$inboundSchema: z.ZodType<
   CountryCodeEnum4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type CountryCodeEnum4$Outbound = {};
 
@@ -307,7 +307,7 @@ export const CountryCodeEnum4$outboundSchema: z.ZodType<
   CountryCodeEnum4$Outbound,
   z.ZodTypeDef,
   CountryCodeEnum4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function countryCodeEnum4ToJSON(
   countryCodeEnum4: CountryCodeEnum4,
@@ -331,13 +331,15 @@ export const CountryCodeEnumSourceValue$inboundSchema: z.ZodType<
   CountryCodeEnumSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CountryCodeEnum4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CountryCodeEnum4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type CountryCodeEnumSourceValue$Outbound =
   | string
@@ -351,13 +353,15 @@ export const CountryCodeEnumSourceValue$outboundSchema: z.ZodType<
   CountryCodeEnumSourceValue$Outbound,
   z.ZodTypeDef,
   CountryCodeEnumSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CountryCodeEnum4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CountryCodeEnum4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function countryCodeEnumSourceValueToJSON(
   countryCodeEnumSourceValue: CountryCodeEnumSourceValue,
@@ -381,35 +385,41 @@ export const CountryCodeEnumValue$inboundSchema: z.ZodType<
   CountryCodeEnumValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CountryCodeEnumValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CountryCodeEnumValue)
+);
 /** @internal */
 export const CountryCodeEnumValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CountryCodeEnumValueOpen
-> = openEnums.outboundSchema(CountryCodeEnumValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CountryCodeEnumValue)
+);
 
 /** @internal */
 export const CountryCodeEnum$inboundSchema: z.ZodType<
   CountryCodeEnum,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CountryCodeEnum4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CountryCodeEnumValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CountryCodeEnum4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CountryCodeEnumValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type CountryCodeEnum$Outbound = {
   source_value?:
@@ -428,22 +438,24 @@ export const CountryCodeEnum$outboundSchema: z.ZodType<
   CountryCodeEnum$Outbound,
   z.ZodTypeDef,
   CountryCodeEnum
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CountryCodeEnum4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CountryCodeEnumValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CountryCodeEnum4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CountryCodeEnumValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function countryCodeEnumToJSON(
   countryCodeEnum: CountryCodeEnum,

@@ -12,7 +12,7 @@ let value: StackoneListActionLogsResponse = {
       "<value 1>",
     ],
   },
-  statusCode: 7905,
+  statusCode: 333457,
 };
 ```
 

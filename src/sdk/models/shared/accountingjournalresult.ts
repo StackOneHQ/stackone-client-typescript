@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -112,7 +112,7 @@ export const AccountingJournalResult4$inboundSchema: z.ZodType<
   AccountingJournalResult4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function accountingJournalResult4FromJSON(
   jsonString: string,
@@ -129,13 +129,15 @@ export const AccountingJournalResultSourceValue$inboundSchema: z.ZodType<
   AccountingJournalResultSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AccountingJournalResult4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AccountingJournalResult4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function accountingJournalResultSourceValueFromJSON(
   jsonString: string,
@@ -153,29 +155,33 @@ export const AccountingJournalResultValue$inboundSchema: z.ZodType<
   AccountingJournalResultValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AccountingJournalResultValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AccountingJournalResultValue)
+);
 
 /** @internal */
 export const AccountingJournalResultStatus$inboundSchema: z.ZodType<
   AccountingJournalResultStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AccountingJournalResult4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AccountingJournalResultValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AccountingJournalResult4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AccountingJournalResultValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function accountingJournalResultStatusFromJSON(
   jsonString: string,
@@ -192,37 +198,40 @@ export const AccountingJournalResultData$inboundSchema: z.ZodType<
   AccountingJournalResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_id: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  lines: z.nullable(z.array(JournalLine$inboundSchema)).optional(),
-  memo: z.nullable(z.string()).optional(),
-  posted_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  reference: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  status: z.nullable(z.lazy(() => AccountingJournalResultStatus$inboundSchema))
-    .optional(),
-  transaction_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_id": "companyId",
-    "created_at": "createdAt",
-    "posted_at": "postedAt",
-    "remote_id": "remoteId",
-    "transaction_date": "transactionDate",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_id: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    lines: z.nullable(z.array(JournalLine$inboundSchema)).optional(),
+    memo: z.nullable(z.string()).optional(),
+    posted_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    reference: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    status: z.nullable(
+      z.lazy(() => AccountingJournalResultStatus$inboundSchema),
+    ).optional(),
+    transaction_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_id": "companyId",
+      "created_at": "createdAt",
+      "posted_at": "postedAt",
+      "remote_id": "remoteId",
+      "transaction_date": "transactionDate",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function accountingJournalResultDataFromJSON(
   jsonString: string,
@@ -239,11 +248,13 @@ export const AccountingJournalResult$inboundSchema: z.ZodType<
   AccountingJournalResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => AccountingJournalResultData$inboundSchema))
-    .optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.lazy(() => AccountingJournalResultData$inboundSchema))
+      .optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function accountingJournalResultFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -38,15 +38,17 @@ export type Reference = {
 };
 
 /** @internal */
-export const Reference2$inboundSchema: z.ZodNativeEnum<typeof Reference2> = z
-  .nativeEnum(Reference2);
+export const Reference2$inboundSchema: z.ZodNativeEnum<typeof Reference2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Reference2));
 
 /** @internal */
 export const ReferenceActive$inboundSchema: z.ZodType<
   ReferenceActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Reference2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Reference2$inboundSchema])
+);
 
 export function referenceActiveFromJSON(
   jsonString: string,
@@ -63,17 +65,19 @@ export const Reference$inboundSchema: z.ZodType<
   Reference,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), Reference2$inboundSchema]))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), Reference2$inboundSchema]))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function referenceFromJSON(
   jsonString: string,

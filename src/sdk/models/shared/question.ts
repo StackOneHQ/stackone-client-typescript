@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -161,7 +161,7 @@ export const QuestionSchemas4$inboundSchema: z.ZodType<
   QuestionSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function questionSchemas4FromJSON(
   jsonString: string,
@@ -178,13 +178,15 @@ export const QuestionSchemasSourceValue$inboundSchema: z.ZodType<
   QuestionSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => QuestionSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => QuestionSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function questionSchemasSourceValueFromJSON(
   jsonString: string,
@@ -201,29 +203,33 @@ export const QuestionSchemasValue$inboundSchema: z.ZodType<
   QuestionSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(QuestionSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(QuestionSchemasValue)
+);
 
 /** @internal */
 export const ConditionType$inboundSchema: z.ZodType<
   ConditionType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => QuestionSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(QuestionSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => QuestionSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(QuestionSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function conditionTypeFromJSON(
   jsonString: string,
@@ -240,21 +246,23 @@ export const ParentQuestion$inboundSchema: z.ZodType<
   ParentQuestion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  condition_type: z.nullable(z.lazy(() => ConditionType$inboundSchema))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  option_ids: z.nullable(z.array(z.string())).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_option_ids: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "condition_type": "conditionType",
-    "option_ids": "optionIds",
-    "remote_id": "remoteId",
-    "remote_option_ids": "remoteOptionIds",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    condition_type: z.nullable(z.lazy(() => ConditionType$inboundSchema))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    option_ids: z.nullable(z.array(z.string())).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_option_ids: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "condition_type": "conditionType",
+      "option_ids": "optionIds",
+      "remote_id": "remoteId",
+      "remote_option_ids": "remoteOptionIds",
+    });
+  })
+);
 
 export function parentQuestionFromJSON(
   jsonString: string,
@@ -267,15 +275,17 @@ export function parentQuestionFromJSON(
 }
 
 /** @internal */
-export const Question2$inboundSchema: z.ZodNativeEnum<typeof Question2> = z
-  .nativeEnum(Question2);
+export const Question2$inboundSchema: z.ZodNativeEnum<typeof Question2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Question2));
 
 /** @internal */
 export const QuestionRequired$inboundSchema: z.ZodType<
   QuestionRequired,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Question2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Question2$inboundSchema])
+);
 
 export function questionRequiredFromJSON(
   jsonString: string,
@@ -292,7 +302,7 @@ export const Question4$inboundSchema: z.ZodType<
   Question4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function question4FromJSON(
   jsonString: string,
@@ -309,13 +319,15 @@ export const QuestionSourceValue$inboundSchema: z.ZodType<
   QuestionSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Question4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Question4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function questionSourceValueFromJSON(
   jsonString: string,
@@ -332,29 +344,31 @@ export const QuestionValue$inboundSchema: z.ZodType<
   QuestionValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(QuestionValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(QuestionValue));
 
 /** @internal */
 export const QuestionType$inboundSchema: z.ZodType<
   QuestionType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Question4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(QuestionValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Question4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(QuestionValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function questionTypeFromJSON(
   jsonString: string,
@@ -371,26 +385,28 @@ export const Question$inboundSchema: z.ZodType<
   Question,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  multiple_choice_answers: z.nullable(
-    z.array(QuestionMultipleChoiceAnswers$inboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  parent_question: z.nullable(z.lazy(() => ParentQuestion$inboundSchema))
-    .optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  required: z.nullable(z.union([z.boolean(), Question2$inboundSchema]))
-    .optional(),
-  text: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => QuestionType$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "multiple_choice_answers": "multipleChoiceAnswers",
-    "parent_question": "parentQuestion",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    multiple_choice_answers: z.nullable(
+      z.array(QuestionMultipleChoiceAnswers$inboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    parent_question: z.nullable(z.lazy(() => ParentQuestion$inboundSchema))
+      .optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    required: z.nullable(z.union([z.boolean(), Question2$inboundSchema]))
+      .optional(),
+    text: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => QuestionType$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "multiple_choice_answers": "multipleChoiceAnswers",
+      "parent_question": "parentQuestion",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function questionFromJSON(
   jsonString: string,

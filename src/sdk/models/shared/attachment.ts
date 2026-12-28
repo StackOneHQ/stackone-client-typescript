@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -68,7 +69,7 @@ export const Attachment4$outboundSchema: z.ZodType<
   Attachment4$Outbound,
   z.ZodTypeDef,
   Attachment4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function attachment4ToJSON(attachment4: Attachment4): string {
   return JSON.stringify(Attachment4$outboundSchema.parse(attachment4));
@@ -87,13 +88,15 @@ export const AttachmentSourceValue$outboundSchema: z.ZodType<
   AttachmentSourceValue$Outbound,
   z.ZodTypeDef,
   AttachmentSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Attachment4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Attachment4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function attachmentSourceValueToJSON(
   attachmentSourceValue: AttachmentSourceValue,
@@ -108,7 +111,9 @@ export const AttachmentValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AttachmentValueOpen
-> = openEnums.outboundSchema(AttachmentValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AttachmentValue)
+);
 
 /** @internal */
 export type AttachmentContentType$Outbound = {
@@ -128,22 +133,24 @@ export const AttachmentContentType$outboundSchema: z.ZodType<
   AttachmentContentType$Outbound,
   z.ZodTypeDef,
   AttachmentContentType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Attachment4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AttachmentValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Attachment4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AttachmentValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function attachmentContentTypeToJSON(
   attachmentContentType: AttachmentContentType,
@@ -164,15 +171,17 @@ export const Attachment$outboundSchema: z.ZodType<
   Attachment$Outbound,
   z.ZodTypeDef,
   Attachment
-> = z.object({
-  contentType: z.nullable(z.lazy(() => AttachmentContentType$outboundSchema))
-    .optional(),
-  url: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contentType: "content_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contentType: z.nullable(z.lazy(() => AttachmentContentType$outboundSchema))
+      .optional(),
+    url: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contentType: "content_type",
+    });
+  })
+);
 
 export function attachmentToJSON(attachment: Attachment): string {
   return JSON.stringify(Attachment$outboundSchema.parse(attachment));

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -12,21 +12,26 @@ import * as shared from "../shared/index.js";
 export type StackoneRpcActionSyncedRequest = {
   actionsRpcSyncedRequestDto: shared.ActionsRpcSyncedRequestDto;
   /**
+   * Cursor for the next page of a `nested_items` read: the `next` value of the previous page. Only valid with `nested_items: true`.
+   */
+  next?: string | null | undefined;
+  /**
    * The number of results to return per page (minimum 1, maximum 200, default 100). With a non-empty `aggs` there is no default: omit it to get aggregations only, or set it to also get that page of records. A page of large records can hold fewer, marked `truncated: true` in the response.
    */
   pageSize?: number | null | undefined;
   /**
-   * The number of results to skip before returning results. skip + page_size cannot exceed 10000 (page_size defaulting to 100 when omitted); narrow the filter to reach records beyond that. After a `truncated` page, continue from skip plus the number of records returned.
+   * The number of results to skip before returning results. skip + page_size cannot exceed 10000 (page_size defaulting to 100 when omitted); narrow the filter to reach records beyond that. After a `truncated` flat page, continue from skip plus the number of records returned; `nested_items` reads reject `skip` and continue with `next`.
    */
   skip?: number | null | undefined;
 };
 
 /**
- * Synced action data, or a refusal payload explaining why none was returned.
+ * Synced action data (grouped when `sync_ids` is set on flat reads), or a refusal payload explaining why none was returned.
  */
 export type StackoneRpcActionSyncedResponseBody =
   | shared.ActionsSyncedRefusal
-  | shared.ActionsSyncedResponse;
+  | shared.ActionsSyncedResponse
+  | shared.ActionsSyncedGroupedResponse;
 
 export type StackoneRpcActionSyncedResponse = {
   /**
@@ -43,17 +48,19 @@ export type StackoneRpcActionSyncedResponse = {
    */
   rawResponse: Response;
   /**
-   * Synced action data, or a refusal payload explaining why none was returned.
+   * Synced action data (grouped when `sync_ids` is set on flat reads), or a refusal payload explaining why none was returned.
    */
   oneOf?:
     | shared.ActionsSyncedRefusal
     | shared.ActionsSyncedResponse
+    | shared.ActionsSyncedGroupedResponse
     | undefined;
 };
 
 /** @internal */
 export type StackoneRpcActionSyncedRequest$Outbound = {
   ActionsRpcSyncedRequestDto: shared.ActionsRpcSyncedRequestDto$Outbound;
+  next?: string | null | undefined;
   page_size?: number | null | undefined;
   skip?: number | null | undefined;
 };
@@ -63,16 +70,20 @@ export const StackoneRpcActionSyncedRequest$outboundSchema: z.ZodType<
   StackoneRpcActionSyncedRequest$Outbound,
   z.ZodTypeDef,
   StackoneRpcActionSyncedRequest
-> = z.object({
-  actionsRpcSyncedRequestDto: shared.ActionsRpcSyncedRequestDto$outboundSchema,
-  pageSize: z.nullable(z.number()).optional(),
-  skip: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    actionsRpcSyncedRequestDto: "ActionsRpcSyncedRequestDto",
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actionsRpcSyncedRequestDto:
+      shared.ActionsRpcSyncedRequestDto$outboundSchema,
+    next: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.number()).optional(),
+    skip: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      actionsRpcSyncedRequestDto: "ActionsRpcSyncedRequestDto",
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function stackoneRpcActionSyncedRequestToJSON(
   stackoneRpcActionSyncedRequest: StackoneRpcActionSyncedRequest,
@@ -89,10 +100,13 @@ export const StackoneRpcActionSyncedResponseBody$inboundSchema: z.ZodType<
   StackoneRpcActionSyncedResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  shared.ActionsSyncedRefusal$inboundSchema,
-  shared.ActionsSyncedResponse$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    shared.ActionsSyncedRefusal$inboundSchema,
+    shared.ActionsSyncedResponse$inboundSchema,
+    shared.ActionsSyncedGroupedResponse$inboundSchema,
+  ])
+);
 
 export function stackoneRpcActionSyncedResponseBodyFromJSON(
   jsonString: string,
@@ -110,23 +124,26 @@ export const StackoneRpcActionSyncedResponse$inboundSchema: z.ZodType<
   StackoneRpcActionSyncedResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  oneOf: z.union([
-    shared.ActionsSyncedRefusal$inboundSchema,
-    shared.ActionsSyncedResponse$inboundSchema,
-  ]).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    oneOf: z.union([
+      shared.ActionsSyncedRefusal$inboundSchema,
+      shared.ActionsSyncedResponse$inboundSchema,
+      shared.ActionsSyncedGroupedResponse$inboundSchema,
+    ]).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneRpcActionSyncedResponseFromJSON(
   jsonString: string,

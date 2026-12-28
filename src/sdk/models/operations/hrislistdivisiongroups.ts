@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -96,13 +96,16 @@ export const HrisListDivisionGroupsQueryParamFilter$outboundSchema: z.ZodType<
   HrisListDivisionGroupsQueryParamFilter$Outbound,
   z.ZodTypeDef,
   HrisListDivisionGroupsQueryParamFilter
-> = z.object({
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function hrisListDivisionGroupsQueryParamFilterToJSON(
   hrisListDivisionGroupsQueryParamFilter:
@@ -134,27 +137,30 @@ export const HrisListDivisionGroupsRequest$outboundSchema: z.ZodType<
   HrisListDivisionGroupsRequest$Outbound,
   z.ZodTypeDef,
   HrisListDivisionGroupsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => HrisListDivisionGroupsQueryParamFilter$outboundSchema),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => HrisListDivisionGroupsQueryParamFilter$outboundSchema),
+    ).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListDivisionGroupsRequestToJSON(
   hrisListDivisionGroupsRequest: HrisListDivisionGroupsRequest,
@@ -171,22 +177,24 @@ export const HrisListDivisionGroupsResponse$inboundSchema: z.ZodType<
   HrisListDivisionGroupsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  HRISDivisionsPaginated: shared.HRISDivisionsPaginated$inboundSchema
-    .optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "HRISDivisionsPaginated": "hrisDivisionsPaginated",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    HRISDivisionsPaginated: shared.HRISDivisionsPaginated$inboundSchema
+      .optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "HRISDivisionsPaginated": "hrisDivisionsPaginated",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisListDivisionGroupsResponseFromJSON(
   jsonString: string,

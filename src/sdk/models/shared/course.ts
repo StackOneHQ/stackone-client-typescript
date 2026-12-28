@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AuthorModel, AuthorModel$inboundSchema } from "./authormodel.js";
@@ -102,15 +102,17 @@ export type Course = {
 };
 
 /** @internal */
-export const Course2$inboundSchema: z.ZodNativeEnum<typeof Course2> = z
-  .nativeEnum(Course2);
+export const Course2$inboundSchema: z.ZodNativeEnum<typeof Course2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Course2));
 
 /** @internal */
 export const CourseActive$inboundSchema: z.ZodType<
   CourseActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Course2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Course2$inboundSchema])
+);
 
 export function courseActiveFromJSON(
   jsonString: string,
@@ -123,44 +125,46 @@ export function courseActiveFromJSON(
 }
 
 /** @internal */
-export const Course$inboundSchema: z.ZodType<Course, z.ZodTypeDef, unknown> = z
-  .object({
-    active: z.nullable(z.union([z.boolean(), Course2$inboundSchema]))
-      .optional(),
-    authors: z.nullable(z.array(AuthorModel$inboundSchema)).optional(),
-    categories: z.nullable(z.array(Category$inboundSchema)).optional(),
-    content_ids: z.nullable(z.array(z.string())).optional(),
-    cover_url: z.nullable(z.string()).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    description: z.nullable(z.string()).optional(),
-    duration: z.nullable(z.string()).optional(),
-    external_reference: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    languages: z.nullable(z.array(LanguageEnum$inboundSchema)).optional(),
-    provider: z.nullable(z.string()).optional(),
-    remote_content_ids: z.nullable(z.array(z.string())).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    skills: z.nullable(z.array(Skills$inboundSchema)).optional(),
-    title: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    url: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "content_ids": "contentIds",
-      "cover_url": "coverUrl",
-      "created_at": "createdAt",
-      "external_reference": "externalReference",
-      "remote_content_ids": "remoteContentIds",
-      "remote_id": "remoteId",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+export const Course$inboundSchema: z.ZodType<Course, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: z.nullable(z.union([z.boolean(), Course2$inboundSchema]))
+        .optional(),
+      authors: z.nullable(z.array(AuthorModel$inboundSchema)).optional(),
+      categories: z.nullable(z.array(Category$inboundSchema)).optional(),
+      content_ids: z.nullable(z.array(z.string())).optional(),
+      cover_url: z.nullable(z.string()).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      description: z.nullable(z.string()).optional(),
+      duration: z.nullable(z.string()).optional(),
+      external_reference: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      languages: z.nullable(z.array(LanguageEnum$inboundSchema)).optional(),
+      provider: z.nullable(z.string()).optional(),
+      remote_content_ids: z.nullable(z.array(z.string())).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      skills: z.nullable(z.array(Skills$inboundSchema)).optional(),
+      title: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      url: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "content_ids": "contentIds",
+        "cover_url": "coverUrl",
+        "created_at": "createdAt",
+        "external_reference": "externalReference",
+        "remote_content_ids": "remoteContentIds",
+        "remote_id": "remoteId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function courseFromJSON(
   jsonString: string,

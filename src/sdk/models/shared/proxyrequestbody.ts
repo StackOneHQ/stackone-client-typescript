@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -49,7 +50,7 @@ export const Method$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   MethodOpen
-> = openEnums.outboundSchema(Method);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Method));
 
 /** @internal */
 export type ProxyRequestBody$Outbound = {
@@ -65,13 +66,15 @@ export const ProxyRequestBody$outboundSchema: z.ZodType<
   ProxyRequestBody$Outbound,
   z.ZodTypeDef,
   ProxyRequestBody
-> = z.object({
-  body: z.nullable(z.record(z.any())).optional(),
-  headers: z.nullable(z.record(z.any())).optional(),
-  method: z.nullable(Method$outboundSchema.default(Method.Get)),
-  path: z.nullable(z.string()).optional(),
-  url: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    body: z.nullable(z.record(z.any())).optional(),
+    headers: z.nullable(z.record(z.any())).optional(),
+    method: z.nullable(Method$outboundSchema.default(Method.Get)),
+    path: z.nullable(z.string()).optional(),
+    url: z.nullable(z.string()).optional(),
+  })
+);
 
 export function proxyRequestBodyToJSON(
   proxyRequestBody: ProxyRequestBody,

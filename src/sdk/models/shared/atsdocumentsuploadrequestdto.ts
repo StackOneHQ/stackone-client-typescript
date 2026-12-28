@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -1379,7 +1380,9 @@ export const AtsDocumentsUploadRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDtoValueOpen
-> = openEnums.outboundSchema(AtsDocumentsUploadRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AtsDocumentsUploadRequestDtoValue)
+);
 
 /** @internal */
 export type AtsDocumentsUploadRequestDtoCategory$Outbound = {
@@ -1392,15 +1395,17 @@ export const AtsDocumentsUploadRequestDtoCategory$outboundSchema: z.ZodType<
   AtsDocumentsUploadRequestDtoCategory$Outbound,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDtoCategory
-> = z.object({
-  sourceValue: z.nullable(z.string()).optional(),
-  value: z.nullable(AtsDocumentsUploadRequestDtoValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(z.string()).optional(),
+    value: z.nullable(AtsDocumentsUploadRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function atsDocumentsUploadRequestDtoCategoryToJSON(
   atsDocumentsUploadRequestDtoCategory: AtsDocumentsUploadRequestDtoCategory,
@@ -1420,7 +1425,7 @@ export const AtsDocumentsUploadRequestDto4$outboundSchema: z.ZodType<
   AtsDocumentsUploadRequestDto4$Outbound,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsDocumentsUploadRequestDto4ToJSON(
   atsDocumentsUploadRequestDto4: AtsDocumentsUploadRequestDto4,
@@ -1445,13 +1450,15 @@ export const AtsDocumentsUploadRequestDtoSourceValue$outboundSchema: z.ZodType<
   AtsDocumentsUploadRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsDocumentsUploadRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsDocumentsUploadRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsDocumentsUploadRequestDtoSourceValueToJSON(
   atsDocumentsUploadRequestDtoSourceValue:
@@ -1469,7 +1476,9 @@ export const AtsDocumentsUploadRequestDtoSchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDtoSchemasValueOpen
-> = openEnums.outboundSchema(AtsDocumentsUploadRequestDtoSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AtsDocumentsUploadRequestDtoSchemasValue)
+);
 
 /** @internal */
 export type AtsDocumentsUploadRequestDtoConfidential$Outbound = {
@@ -1489,23 +1498,25 @@ export const AtsDocumentsUploadRequestDtoConfidential$outboundSchema: z.ZodType<
   AtsDocumentsUploadRequestDtoConfidential$Outbound,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDtoConfidential
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsDocumentsUploadRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsDocumentsUploadRequestDtoSchemasValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsDocumentsUploadRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsDocumentsUploadRequestDtoSchemasValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function atsDocumentsUploadRequestDtoConfidentialToJSON(
   atsDocumentsUploadRequestDtoConfidential:
@@ -1526,7 +1537,7 @@ export const AtsDocumentsUploadRequestDtoSchemas4$outboundSchema: z.ZodType<
   AtsDocumentsUploadRequestDtoSchemas4$Outbound,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDtoSchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsDocumentsUploadRequestDtoSchemas4ToJSON(
   atsDocumentsUploadRequestDtoSchemas4: AtsDocumentsUploadRequestDtoSchemas4,
@@ -1552,13 +1563,15 @@ export const AtsDocumentsUploadRequestDtoSchemasSourceValue$outboundSchema:
     AtsDocumentsUploadRequestDtoSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     AtsDocumentsUploadRequestDtoSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => AtsDocumentsUploadRequestDtoSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => AtsDocumentsUploadRequestDtoSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function atsDocumentsUploadRequestDtoSchemasSourceValueToJSON(
   atsDocumentsUploadRequestDtoSchemasSourceValue:
@@ -1577,8 +1590,8 @@ export const AtsDocumentsUploadRequestDtoSchemasFileFormatValue$outboundSchema:
     string,
     z.ZodTypeDef,
     AtsDocumentsUploadRequestDtoSchemasFileFormatValueOpen
-  > = openEnums.outboundSchema(
-    AtsDocumentsUploadRequestDtoSchemasFileFormatValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(AtsDocumentsUploadRequestDtoSchemasFileFormatValue)
   );
 
 /** @internal */
@@ -1599,24 +1612,26 @@ export const AtsDocumentsUploadRequestDtoFileFormat$outboundSchema: z.ZodType<
   AtsDocumentsUploadRequestDtoFileFormat$Outbound,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDtoFileFormat
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsDocumentsUploadRequestDtoSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    AtsDocumentsUploadRequestDtoSchemasFileFormatValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsDocumentsUploadRequestDtoSchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      AtsDocumentsUploadRequestDtoSchemasFileFormatValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function atsDocumentsUploadRequestDtoFileFormatToJSON(
   atsDocumentsUploadRequestDtoFileFormat:
@@ -1651,26 +1666,28 @@ export const AtsDocumentsUploadRequestDto$outboundSchema: z.ZodType<
   AtsDocumentsUploadRequestDto$Outbound,
   z.ZodTypeDef,
   AtsDocumentsUploadRequestDto
-> = z.object({
-  category: z.nullable(
-    z.lazy(() => AtsDocumentsUploadRequestDtoCategory$outboundSchema),
-  ).optional(),
-  categoryId: z.nullable(z.string()).optional(),
-  confidential: z.nullable(
-    z.lazy(() => AtsDocumentsUploadRequestDtoConfidential$outboundSchema),
-  ).optional(),
-  content: z.nullable(z.string()).optional(),
-  fileFormat: z.nullable(
-    z.lazy(() => AtsDocumentsUploadRequestDtoFileFormat$outboundSchema),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  path: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    categoryId: "category_id",
-    fileFormat: "file_format",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(
+      z.lazy(() => AtsDocumentsUploadRequestDtoCategory$outboundSchema),
+    ).optional(),
+    categoryId: z.nullable(z.string()).optional(),
+    confidential: z.nullable(
+      z.lazy(() => AtsDocumentsUploadRequestDtoConfidential$outboundSchema),
+    ).optional(),
+    content: z.nullable(z.string()).optional(),
+    fileFormat: z.nullable(
+      z.lazy(() => AtsDocumentsUploadRequestDtoFileFormat$outboundSchema),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    path: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      categoryId: "category_id",
+      fileFormat: "file_format",
+    });
+  })
+);
 
 export function atsDocumentsUploadRequestDtoToJSON(
   atsDocumentsUploadRequestDto: AtsDocumentsUploadRequestDto,

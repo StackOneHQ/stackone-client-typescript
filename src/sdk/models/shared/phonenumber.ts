@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -42,23 +42,27 @@ export const PhoneNumberType$inboundSchema: z.ZodType<
   PhoneNumberTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(PhoneNumberType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PhoneNumberType));
 /** @internal */
 export const PhoneNumberType$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   PhoneNumberTypeOpen
-> = openEnums.outboundSchema(PhoneNumberType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(PhoneNumberType)
+);
 
 /** @internal */
 export const PhoneNumber$inboundSchema: z.ZodType<
   PhoneNumber,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  phone: z.nullable(z.string()).optional(),
-  type: z.nullable(PhoneNumberType$inboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    phone: z.nullable(z.string()).optional(),
+    type: z.nullable(PhoneNumberType$inboundSchema).optional(),
+  })
+);
 /** @internal */
 export type PhoneNumber$Outbound = {
   phone?: string | null | undefined;
@@ -70,10 +74,12 @@ export const PhoneNumber$outboundSchema: z.ZodType<
   PhoneNumber$Outbound,
   z.ZodTypeDef,
   PhoneNumber
-> = z.object({
-  phone: z.nullable(z.string()).optional(),
-  type: z.nullable(PhoneNumberType$outboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    phone: z.nullable(z.string()).optional(),
+    type: z.nullable(PhoneNumberType$outboundSchema).optional(),
+  })
+);
 
 export function phoneNumberToJSON(phoneNumber: PhoneNumber): string {
   return JSON.stringify(PhoneNumber$outboundSchema.parse(phoneNumber));

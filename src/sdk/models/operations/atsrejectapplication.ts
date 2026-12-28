@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -56,19 +56,21 @@ export const AtsRejectApplicationRequest$outboundSchema: z.ZodType<
   AtsRejectApplicationRequest$Outbound,
   z.ZodTypeDef,
   AtsRejectApplicationRequest
-> = z.object({
-  atsRejectApplicationRequestDto:
-    shared.AtsRejectApplicationRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  id: z.string(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    atsRejectApplicationRequestDto: "AtsRejectApplicationRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    atsRejectApplicationRequestDto:
+      shared.AtsRejectApplicationRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    id: z.string(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      atsRejectApplicationRequestDto: "AtsRejectApplicationRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function atsRejectApplicationRequestToJSON(
   atsRejectApplicationRequest: AtsRejectApplicationRequest,
@@ -85,22 +87,24 @@ export const AtsRejectApplicationResponse$inboundSchema: z.ZodType<
   AtsRejectApplicationResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  RejectApplicationResult: shared.RejectApplicationResult$inboundSchema
-    .optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "RejectApplicationResult": "rejectApplicationResult",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    RejectApplicationResult: shared.RejectApplicationResult$inboundSchema
+      .optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "RejectApplicationResult": "rejectApplicationResult",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function atsRejectApplicationResponseFromJSON(
   jsonString: string,

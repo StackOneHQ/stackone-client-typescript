@@ -3,13 +3,80 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
   ActionsSyncedDatasync,
   ActionsSyncedDatasync$inboundSchema,
 } from "./actionssynceddatasync.js";
+import {
+  ActionsSyncedPolicyMaskedField,
+  ActionsSyncedPolicyMaskedField$inboundSchema,
+} from "./actionssyncedpolicymaskedfield.js";
+import {
+  ActionsSyncedPolicyRedactedClass,
+  ActionsSyncedPolicyRedactedClass$inboundSchema,
+} from "./actionssyncedpolicyredactedclass.js";
+
+/**
+ * Outcome of runtime policy evaluation on this response.
+ */
+export enum ActionsSyncedResponseResult {
+  Skipped = "skipped",
+  Allowed = "allowed",
+  Partial = "partial",
+  Monitored = "monitored",
+  Denied = "denied",
+  Error = "error",
+}
+/**
+ * Outcome of runtime policy evaluation on this response.
+ */
+export type ActionsSyncedResponseResultOpen = OpenEnum<
+  typeof ActionsSyncedResponseResult
+>;
+
+/**
+ * How a policy narrowed a free-text search of a synced copy (`none` when no field remained searchable, `narrowed` when some fields were excluded).
+ */
+export enum Search {
+  None = "none",
+  Narrowed = "narrowed",
+  UnmappedValue = "unmapped_value",
+}
+/**
+ * How a policy narrowed a free-text search of a synced copy (`none` when no field remained searchable, `narrowed` when some fields were excluded).
+ */
+export type SearchOpen = OpenEnum<typeof Search>;
+
+/**
+ * Present when a runtime policy acted on the response or narrowed a free-text search.
+ */
+export type PolicyMetadata = {
+  /**
+   * Fields masked by policy rules.
+   */
+  maskedFields: Array<ActionsSyncedPolicyMaskedField>;
+  /**
+   * PII classes redacted by `readPii` policy rules.
+   */
+  redactedClasses?: Array<ActionsSyncedPolicyRedactedClass> | null | undefined;
+  /**
+   * Set to `true` when values were redacted without a named PII class.
+   */
+  redactedUnclassified?: boolean | null | undefined;
+  /**
+   * Outcome of runtime policy evaluation on this response.
+   */
+  result: ActionsSyncedResponseResultOpen;
+  /**
+   * How a policy narrowed a free-text search of a synced copy (`none` when no field remained searchable, `narrowed` when some fields were excluded).
+   */
+  search?: SearchOpen | null | undefined;
+};
 
 export type ActionsSyncedResponse = {
   /**
@@ -25,22 +92,78 @@ export type ActionsSyncedResponse = {
    */
   datasync: ActionsSyncedDatasync;
   /**
-   * Present and `true` when the page was cut short to stay under the response size limit, so `data` holds fewer records than `page_size`. Continue from `skip` plus the number of records returned.
+   * Present on a `nested_items` read: the cursor for the next page, or `null` on the last page. Pass it back as the `next` query parameter.
+   */
+  next?: string | null | undefined;
+  /**
+   * Present when a runtime policy acted on the response or narrowed a free-text search.
+   */
+  policyMetadata?: PolicyMetadata | null | undefined;
+  /**
+   * Present and `true` when the page was cut short to stay under the response size limit, so `data` holds fewer records than `page_size`. On a flat read, continue from `skip` plus the number of records returned; on a `nested_items` read, continue with `next`.
    */
   truncated?: boolean | null | undefined;
 };
+
+/** @internal */
+export const ActionsSyncedResponseResult$inboundSchema: z.ZodType<
+  ActionsSyncedResponseResultOpen,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ActionsSyncedResponseResult)
+);
+
+/** @internal */
+export const Search$inboundSchema: z.ZodType<
+  SearchOpen,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Search));
+
+/** @internal */
+export const PolicyMetadata$inboundSchema: z.ZodType<
+  PolicyMetadata,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    maskedFields: z.array(ActionsSyncedPolicyMaskedField$inboundSchema),
+    redactedClasses: z.nullable(
+      z.array(ActionsSyncedPolicyRedactedClass$inboundSchema),
+    ).optional(),
+    redactedUnclassified: z.nullable(z.boolean()).optional(),
+    result: ActionsSyncedResponseResult$inboundSchema,
+    search: z.nullable(Search$inboundSchema).optional(),
+  })
+);
+
+export function policyMetadataFromJSON(
+  jsonString: string,
+): SafeParseResult<PolicyMetadata, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PolicyMetadata$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PolicyMetadata' from JSON`,
+  );
+}
 
 /** @internal */
 export const ActionsSyncedResponse$inboundSchema: z.ZodType<
   ActionsSyncedResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  aggregations: z.nullable(z.record(z.any())).optional(),
-  data: z.nullable(z.array(z.record(z.any()))).optional(),
-  datasync: ActionsSyncedDatasync$inboundSchema,
-  truncated: z.nullable(z.boolean()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    aggregations: z.nullable(z.record(z.any())).optional(),
+    data: z.nullable(z.array(z.record(z.any()))).optional(),
+    datasync: ActionsSyncedDatasync$inboundSchema,
+    next: z.nullable(z.string()).optional(),
+    policyMetadata: z.nullable(z.lazy(() => PolicyMetadata$inboundSchema))
+      .optional(),
+    truncated: z.nullable(z.boolean()).optional(),
+  })
+);
 
 export function actionsSyncedResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -168,15 +168,17 @@ export type Campaign = {
 };
 
 /** @internal */
-export const Campaign2$inboundSchema: z.ZodNativeEnum<typeof Campaign2> = z
-  .nativeEnum(Campaign2);
+export const Campaign2$inboundSchema: z.ZodNativeEnum<typeof Campaign2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Campaign2));
 
 /** @internal */
 export const Archived$inboundSchema: z.ZodType<
   Archived,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Campaign2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Campaign2$inboundSchema])
+);
 
 export function archivedFromJSON(
   jsonString: string,
@@ -191,11 +193,13 @@ export function archivedFromJSON(
 /** @internal */
 export const CampaignSchemas2$inboundSchema: z.ZodNativeEnum<
   typeof CampaignSchemas2
-> = z.nativeEnum(CampaignSchemas2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CampaignSchemas2));
 
 /** @internal */
-export const Draft$inboundSchema: z.ZodType<Draft, z.ZodTypeDef, unknown> = z
-  .union([z.boolean(), CampaignSchemas2$inboundSchema]);
+export const Draft$inboundSchema: z.ZodType<Draft, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([z.boolean(), CampaignSchemas2$inboundSchema])
+  );
 
 export function draftFromJSON(
   jsonString: string,
@@ -212,7 +216,7 @@ export const Campaign4$inboundSchema: z.ZodType<
   Campaign4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function campaign4FromJSON(
   jsonString: string,
@@ -229,13 +233,15 @@ export const CampaignSourceValue$inboundSchema: z.ZodType<
   CampaignSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Campaign4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Campaign4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function campaignSourceValueFromJSON(
   jsonString: string,
@@ -252,29 +258,31 @@ export const CampaignValue$inboundSchema: z.ZodType<
   CampaignValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CampaignValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(CampaignValue));
 
 /** @internal */
 export const ScheduleType$inboundSchema: z.ZodType<
   ScheduleType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Campaign4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CampaignValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Campaign4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CampaignValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function scheduleTypeFromJSON(
   jsonString: string,
@@ -291,7 +299,7 @@ export const CampaignSchemas4$inboundSchema: z.ZodType<
   CampaignSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function campaignSchemas4FromJSON(
   jsonString: string,
@@ -308,13 +316,15 @@ export const CampaignSchemasSourceValue$inboundSchema: z.ZodType<
   CampaignSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CampaignSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CampaignSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function campaignSchemasSourceValueFromJSON(
   jsonString: string,
@@ -331,29 +341,33 @@ export const CampaignSchemasValue$inboundSchema: z.ZodType<
   CampaignSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CampaignSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CampaignSchemasValue)
+);
 
 /** @internal */
 export const CampaignStatus$inboundSchema: z.ZodType<
   CampaignStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CampaignSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CampaignSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CampaignSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CampaignSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function campaignStatusFromJSON(
   jsonString: string,
@@ -370,43 +384,45 @@ export const Campaign$inboundSchema: z.ZodType<
   Campaign,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  archived: z.nullable(z.union([z.boolean(), Campaign2$inboundSchema]))
-    .optional(),
-  channels: z.nullable(z.array(ChannelsEnum$inboundSchema)).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.nullable(z.string()).optional(),
-  draft: z.nullable(z.union([z.boolean(), CampaignSchemas2$inboundSchema]))
-    .optional(),
-  first_sent_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  last_sent_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  messages: z.nullable(z.array(Message$inboundSchema)).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  schedule_type: z.nullable(z.lazy(() => ScheduleType$inboundSchema))
-    .optional(),
-  status: z.nullable(z.lazy(() => CampaignStatus$inboundSchema)).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "first_sent_at": "firstSentAt",
-    "last_sent_at": "lastSentAt",
-    "remote_id": "remoteId",
-    "schedule_type": "scheduleType",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    archived: z.nullable(z.union([z.boolean(), Campaign2$inboundSchema]))
+      .optional(),
+    channels: z.nullable(z.array(ChannelsEnum$inboundSchema)).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    draft: z.nullable(z.union([z.boolean(), CampaignSchemas2$inboundSchema]))
+      .optional(),
+    first_sent_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    last_sent_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    messages: z.nullable(z.array(Message$inboundSchema)).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    schedule_type: z.nullable(z.lazy(() => ScheduleType$inboundSchema))
+      .optional(),
+    status: z.nullable(z.lazy(() => CampaignStatus$inboundSchema)).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "first_sent_at": "firstSentAt",
+      "last_sent_at": "lastSentAt",
+      "remote_id": "remoteId",
+      "schedule_type": "scheduleType",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function campaignFromJSON(
   jsonString: string,

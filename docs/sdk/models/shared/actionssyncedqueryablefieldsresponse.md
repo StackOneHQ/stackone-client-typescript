@@ -11,6 +11,7 @@ let value: ActionsSyncedQueryableFieldsResponse = {
   syncs: [
     {
       expiresAt: "1745493933499",
+      params: {},
       syncId: "<id>",
       syncName: "<value>",
       syncedAt: "<value>",

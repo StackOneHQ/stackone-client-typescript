@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type HrisInviteEmployeeRequestDto = {
   /**
@@ -21,9 +22,11 @@ export const HrisInviteEmployeeRequestDto$outboundSchema: z.ZodType<
   HrisInviteEmployeeRequestDto$Outbound,
   z.ZodTypeDef,
   HrisInviteEmployeeRequestDto
-> = z.object({
-  passthrough: z.nullable(z.record(z.any())).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    passthrough: z.nullable(z.record(z.any())).optional(),
+  })
+);
 
 export function hrisInviteEmployeeRequestDtoToJSON(
   hrisInviteEmployeeRequestDto: HrisInviteEmployeeRequestDto,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -61,17 +61,19 @@ export const StackoneListAuthConfigsRequest$outboundSchema: z.ZodType<
   StackoneListAuthConfigsRequest$Outbound,
   z.ZodTypeDef,
   StackoneListAuthConfigsRequest
-> = z.object({
-  connectorKey: z.nullable(z.string()).optional(),
-  enabled: z.nullable(z.boolean()).optional(),
-  page: z.nullable(z.number()).optional(),
-  pageSize: z.nullable(z.number().default(25)),
-}).transform((v) => {
-  return remap$(v, {
-    connectorKey: "connector_key",
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connectorKey: z.nullable(z.string()).optional(),
+    enabled: z.nullable(z.boolean()).optional(),
+    page: z.nullable(z.number()).optional(),
+    pageSize: z.nullable(z.number().default(25)),
+  }).transform((v) => {
+    return remap$(v, {
+      connectorKey: "connector_key",
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function stackoneListAuthConfigsRequestToJSON(
   stackoneListAuthConfigsRequest: StackoneListAuthConfigsRequest,
@@ -88,21 +90,23 @@ export const StackoneListAuthConfigsResponse$inboundSchema: z.ZodType<
   StackoneListAuthConfigsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  AuthConfigsPaginated: shared.AuthConfigsPaginated$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "AuthConfigsPaginated": "authConfigsPaginated",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    AuthConfigsPaginated: shared.AuthConfigsPaginated$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "AuthConfigsPaginated": "authConfigsPaginated",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneListAuthConfigsResponseFromJSON(
   jsonString: string,

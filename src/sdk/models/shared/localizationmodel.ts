@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -490,7 +490,7 @@ export const LocalizationModel4$inboundSchema: z.ZodType<
   LocalizationModel4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type LocalizationModel4$Outbound = {};
 
@@ -499,7 +499,7 @@ export const LocalizationModel4$outboundSchema: z.ZodType<
   LocalizationModel4$Outbound,
   z.ZodTypeDef,
   LocalizationModel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function localizationModel4ToJSON(
   localizationModel4: LocalizationModel4,
@@ -523,13 +523,15 @@ export const LocalizationModelSourceValue$inboundSchema: z.ZodType<
   LocalizationModelSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => LocalizationModel4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => LocalizationModel4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type LocalizationModelSourceValue$Outbound =
   | string
@@ -543,13 +545,15 @@ export const LocalizationModelSourceValue$outboundSchema: z.ZodType<
   LocalizationModelSourceValue$Outbound,
   z.ZodTypeDef,
   LocalizationModelSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => LocalizationModel4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => LocalizationModel4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function localizationModelSourceValueToJSON(
   localizationModelSourceValue: LocalizationModelSourceValue,
@@ -575,35 +579,41 @@ export const LocalizationModelValue$inboundSchema: z.ZodType<
   LocalizationModelValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(LocalizationModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(LocalizationModelValue)
+);
 /** @internal */
 export const LocalizationModelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   LocalizationModelValueOpen
-> = openEnums.outboundSchema(LocalizationModelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LocalizationModelValue)
+);
 
 /** @internal */
 export const LocalizationModelLanguage$inboundSchema: z.ZodType<
   LocalizationModelLanguage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => LocalizationModel4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(LocalizationModelValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => LocalizationModel4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(LocalizationModelValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type LocalizationModelLanguage$Outbound = {
   source_value?:
@@ -622,22 +632,24 @@ export const LocalizationModelLanguage$outboundSchema: z.ZodType<
   LocalizationModelLanguage$Outbound,
   z.ZodTypeDef,
   LocalizationModelLanguage
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => LocalizationModel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(LocalizationModelValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => LocalizationModel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(LocalizationModelValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function localizationModelLanguageToJSON(
   localizationModelLanguage: LocalizationModelLanguage,
@@ -661,13 +673,15 @@ export const LocalizationModel$inboundSchema: z.ZodType<
   LocalizationModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.nullable(z.string()).optional(),
-  language: z.nullable(z.lazy(() => LocalizationModelLanguage$inboundSchema))
-    .optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  title: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.nullable(z.string()).optional(),
+    language: z.nullable(z.lazy(() => LocalizationModelLanguage$inboundSchema))
+      .optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    title: z.nullable(z.string()).optional(),
+  })
+);
 /** @internal */
 export type LocalizationModel$Outbound = {
   description?: string | null | undefined;
@@ -681,13 +695,15 @@ export const LocalizationModel$outboundSchema: z.ZodType<
   LocalizationModel$Outbound,
   z.ZodTypeDef,
   LocalizationModel
-> = z.object({
-  description: z.nullable(z.string()).optional(),
-  language: z.nullable(z.lazy(() => LocalizationModelLanguage$outboundSchema))
-    .optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  title: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.nullable(z.string()).optional(),
+    language: z.nullable(z.lazy(() => LocalizationModelLanguage$outboundSchema))
+      .optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    title: z.nullable(z.string()).optional(),
+  })
+);
 
 export function localizationModelToJSON(
   localizationModel: LocalizationModel,

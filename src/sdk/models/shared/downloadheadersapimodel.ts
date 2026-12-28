@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,23 +40,25 @@ export const DownloadHeadersApiModel$inboundSchema: z.ZodType<
   DownloadHeadersApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  "content-disposition": z.nullable(z.string()).optional(),
-  "content-encoding": z.nullable(z.string()).optional(),
-  "content-length": z.nullable(z.number()).optional(),
-  "content-range": z.nullable(z.string()).optional(),
-  "content-type": z.nullable(z.string()).optional(),
-  "transfer-encoding": z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "content-disposition": "contentDisposition",
-    "content-encoding": "contentEncoding",
-    "content-length": "contentLength",
-    "content-range": "contentRange",
-    "content-type": "contentType",
-    "transfer-encoding": "transferEncoding",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    "content-disposition": z.nullable(z.string()).optional(),
+    "content-encoding": z.nullable(z.string()).optional(),
+    "content-length": z.nullable(z.number()).optional(),
+    "content-range": z.nullable(z.string()).optional(),
+    "content-type": z.nullable(z.string()).optional(),
+    "transfer-encoding": z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "content-disposition": "contentDisposition",
+      "content-encoding": "contentEncoding",
+      "content-length": "contentLength",
+      "content-range": "contentRange",
+      "content-type": "contentType",
+      "transfer-encoding": "transferEncoding",
+    });
+  })
+);
 
 export function downloadHeadersApiModelFromJSON(
   jsonString: string,

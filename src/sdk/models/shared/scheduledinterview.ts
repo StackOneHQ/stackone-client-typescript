@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -137,26 +137,28 @@ export const ScheduledInterviewInterviewStage$inboundSchema: z.ZodType<
   ScheduledInterviewInterviewStage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  order: z.nullable(z.number()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    order: z.nullable(z.number()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "remote_id": "remoteId",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function scheduledInterviewInterviewStageFromJSON(
   jsonString: string,
@@ -173,7 +175,7 @@ export const ScheduledInterview4$inboundSchema: z.ZodType<
   ScheduledInterview4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function scheduledInterview4FromJSON(
   jsonString: string,
@@ -190,13 +192,15 @@ export const ScheduledInterviewSourceValue$inboundSchema: z.ZodType<
   ScheduledInterviewSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => ScheduledInterview4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => ScheduledInterview4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function scheduledInterviewSourceValueFromJSON(
   jsonString: string,
@@ -213,29 +217,33 @@ export const ScheduledInterviewValue$inboundSchema: z.ZodType<
   ScheduledInterviewValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ScheduledInterviewValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ScheduledInterviewValue)
+);
 
 /** @internal */
 export const ScheduledInterviewInterviewStatus$inboundSchema: z.ZodType<
   ScheduledInterviewInterviewStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => ScheduledInterview4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ScheduledInterviewValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => ScheduledInterview4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ScheduledInterviewValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function scheduledInterviewInterviewStatusFromJSON(
   jsonString: string,
@@ -252,55 +260,58 @@ export const ScheduledInterview$inboundSchema: z.ZodType<
   ScheduledInterview,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  application_id: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  end_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  interview_parts: z.nullable(z.array(InterviewPart$inboundSchema)).optional(),
-  interview_stage: z.nullable(
-    z.lazy(() => ScheduledInterviewInterviewStage$inboundSchema),
-  ).optional(),
-  interview_stage_id: z.nullable(z.string()).optional(),
-  interview_status: z.nullable(
-    z.lazy(() => ScheduledInterviewInterviewStatus$inboundSchema),
-  ).optional(),
-  interviewer_ids: z.nullable(z.array(z.string())).optional(),
-  interviewers: z.nullable(z.array(Interviewer$inboundSchema)).optional(),
-  meeting_url: z.nullable(z.string()).optional(),
-  remote_application_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_interview_stage_id: z.nullable(z.string()).optional(),
-  remote_interviewer_ids: z.nullable(z.array(z.string())).optional(),
-  start_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "application_id": "applicationId",
-    "created_at": "createdAt",
-    "end_at": "endAt",
-    "interview_parts": "interviewParts",
-    "interview_stage": "interviewStage",
-    "interview_stage_id": "interviewStageId",
-    "interview_status": "interviewStatus",
-    "interviewer_ids": "interviewerIds",
-    "meeting_url": "meetingUrl",
-    "remote_application_id": "remoteApplicationId",
-    "remote_id": "remoteId",
-    "remote_interview_stage_id": "remoteInterviewStageId",
-    "remote_interviewer_ids": "remoteInterviewerIds",
-    "start_at": "startAt",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application_id: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    end_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    interview_parts: z.nullable(z.array(InterviewPart$inboundSchema))
+      .optional(),
+    interview_stage: z.nullable(
+      z.lazy(() => ScheduledInterviewInterviewStage$inboundSchema),
+    ).optional(),
+    interview_stage_id: z.nullable(z.string()).optional(),
+    interview_status: z.nullable(
+      z.lazy(() => ScheduledInterviewInterviewStatus$inboundSchema),
+    ).optional(),
+    interviewer_ids: z.nullable(z.array(z.string())).optional(),
+    interviewers: z.nullable(z.array(Interviewer$inboundSchema)).optional(),
+    meeting_url: z.nullable(z.string()).optional(),
+    remote_application_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_interview_stage_id: z.nullable(z.string()).optional(),
+    remote_interviewer_ids: z.nullable(z.array(z.string())).optional(),
+    start_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "application_id": "applicationId",
+      "created_at": "createdAt",
+      "end_at": "endAt",
+      "interview_parts": "interviewParts",
+      "interview_stage": "interviewStage",
+      "interview_stage_id": "interviewStageId",
+      "interview_status": "interviewStatus",
+      "interviewer_ids": "interviewerIds",
+      "meeting_url": "meetingUrl",
+      "remote_application_id": "remoteApplicationId",
+      "remote_id": "remoteId",
+      "remote_interview_stage_id": "remoteInterviewStageId",
+      "remote_interviewer_ids": "remoteInterviewerIds",
+      "start_at": "startAt",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function scheduledInterviewFromJSON(
   jsonString: string,

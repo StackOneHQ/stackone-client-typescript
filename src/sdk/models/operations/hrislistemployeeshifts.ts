@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -113,7 +113,7 @@ export type HrisListEmployeeShiftsResponse = {
 /** @internal */
 export const QueryParamStatus$outboundSchema: z.ZodNativeEnum<
   typeof QueryParamStatus
-> = z.nativeEnum(QueryParamStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamStatus));
 
 /** @internal */
 export type HrisListEmployeeShiftsQueryParamFilter$Outbound = {
@@ -128,18 +128,21 @@ export const HrisListEmployeeShiftsQueryParamFilter$outboundSchema: z.ZodType<
   HrisListEmployeeShiftsQueryParamFilter$Outbound,
   z.ZodTypeDef,
   HrisListEmployeeShiftsQueryParamFilter
-> = z.object({
-  endsBefore: z.string().optional(),
-  startsAfter: z.string().optional(),
-  status: z.nullable(QueryParamStatus$outboundSchema).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    endsBefore: "ends_before",
-    startsAfter: "starts_after",
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    endsBefore: z.string().optional(),
+    startsAfter: z.string().optional(),
+    status: z.nullable(QueryParamStatus$outboundSchema).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      endsBefore: "ends_before",
+      startsAfter: "starts_after",
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function hrisListEmployeeShiftsQueryParamFilterToJSON(
   hrisListEmployeeShiftsQueryParamFilter:
@@ -172,28 +175,31 @@ export const HrisListEmployeeShiftsRequest$outboundSchema: z.ZodType<
   HrisListEmployeeShiftsRequest$Outbound,
   z.ZodTypeDef,
   HrisListEmployeeShiftsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => HrisListEmployeeShiftsQueryParamFilter$outboundSchema),
-  ).optional(),
-  id: z.string(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => HrisListEmployeeShiftsQueryParamFilter$outboundSchema),
+    ).optional(),
+    id: z.string(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function hrisListEmployeeShiftsRequestToJSON(
   hrisListEmployeeShiftsRequest: HrisListEmployeeShiftsRequest,
@@ -210,21 +216,23 @@ export const HrisListEmployeeShiftsResponse$inboundSchema: z.ZodType<
   HrisListEmployeeShiftsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  HrisShiftsPaginated: shared.HrisShiftsPaginated$inboundSchema.optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "HrisShiftsPaginated": "hrisShiftsPaginated",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    HrisShiftsPaginated: shared.HrisShiftsPaginated$inboundSchema.optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "HrisShiftsPaginated": "hrisShiftsPaginated",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function hrisListEmployeeShiftsResponseFromJSON(
   jsonString: string,

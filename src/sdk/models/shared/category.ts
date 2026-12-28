@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -610,8 +610,8 @@ export type Category = {
 };
 
 /** @internal */
-export const Category2$inboundSchema: z.ZodNativeEnum<typeof Category2> = z
-  .nativeEnum(Category2);
+export const Category2$inboundSchema: z.ZodNativeEnum<typeof Category2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Category2));
 /** @internal */
 export const Category2$outboundSchema: z.ZodNativeEnum<typeof Category2> =
   Category2$inboundSchema;
@@ -621,7 +621,9 @@ export const CategoryActive$inboundSchema: z.ZodType<
   CategoryActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Category2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Category2$inboundSchema])
+);
 /** @internal */
 export type CategoryActive$Outbound = boolean | string;
 
@@ -630,7 +632,9 @@ export const CategoryActive$outboundSchema: z.ZodType<
   CategoryActive$Outbound,
   z.ZodTypeDef,
   CategoryActive
-> = z.union([z.boolean(), Category2$outboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Category2$outboundSchema])
+);
 
 export function categoryActiveToJSON(categoryActive: CategoryActive): string {
   return JSON.stringify(CategoryActive$outboundSchema.parse(categoryActive));
@@ -650,7 +654,7 @@ export const Category4$inboundSchema: z.ZodType<
   Category4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type Category4$Outbound = {};
 
@@ -659,7 +663,7 @@ export const Category4$outboundSchema: z.ZodType<
   Category4$Outbound,
   z.ZodTypeDef,
   Category4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function category4ToJSON(category4: Category4): string {
   return JSON.stringify(Category4$outboundSchema.parse(category4));
@@ -679,13 +683,15 @@ export const CategorySourceValue$inboundSchema: z.ZodType<
   CategorySourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Category4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Category4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type CategorySourceValue$Outbound =
   | string
@@ -699,13 +705,15 @@ export const CategorySourceValue$outboundSchema: z.ZodType<
   CategorySourceValue$Outbound,
   z.ZodTypeDef,
   CategorySourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Category4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Category4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function categorySourceValueToJSON(
   categorySourceValue: CategorySourceValue,
@@ -729,35 +737,37 @@ export const CategoryValue$inboundSchema: z.ZodType<
   CategoryValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CategoryValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(CategoryValue));
 /** @internal */
 export const CategoryValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CategoryValueOpen
-> = openEnums.outboundSchema(CategoryValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(CategoryValue));
 
 /** @internal */
 export const Hierarchy$inboundSchema: z.ZodType<
   Hierarchy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Category4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CategoryValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Category4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CategoryValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type Hierarchy$Outbound = {
   source_value?:
@@ -776,22 +786,24 @@ export const Hierarchy$outboundSchema: z.ZodType<
   Hierarchy$Outbound,
   z.ZodTypeDef,
   Hierarchy
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Category4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CategoryValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Category4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CategoryValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hierarchyToJSON(hierarchy: Hierarchy): string {
   return JSON.stringify(Hierarchy$outboundSchema.parse(hierarchy));
@@ -811,7 +823,7 @@ export const CategorySchemas4$inboundSchema: z.ZodType<
   CategorySchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type CategorySchemas4$Outbound = {};
 
@@ -820,7 +832,7 @@ export const CategorySchemas4$outboundSchema: z.ZodType<
   CategorySchemas4$Outbound,
   z.ZodTypeDef,
   CategorySchemas4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function categorySchemas4ToJSON(
   categorySchemas4: CategorySchemas4,
@@ -844,13 +856,15 @@ export const CategorySchemasSourceValue$inboundSchema: z.ZodType<
   CategorySchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CategorySchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CategorySchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type CategorySchemasSourceValue$Outbound =
   | string
@@ -864,13 +878,15 @@ export const CategorySchemasSourceValue$outboundSchema: z.ZodType<
   CategorySchemasSourceValue$Outbound,
   z.ZodTypeDef,
   CategorySchemasSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CategorySchemas4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CategorySchemas4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function categorySchemasSourceValueToJSON(
   categorySchemasSourceValue: CategorySchemasSourceValue,
@@ -894,35 +910,41 @@ export const CategorySchemasValue$inboundSchema: z.ZodType<
   CategorySchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CategorySchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CategorySchemasValue)
+);
 /** @internal */
 export const CategorySchemasValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CategorySchemasValueOpen
-> = openEnums.outboundSchema(CategorySchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CategorySchemasValue)
+);
 
 /** @internal */
 export const Language$inboundSchema: z.ZodType<
   Language,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CategorySchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CategorySchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CategorySchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CategorySchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type Language$Outbound = {
   source_value?:
@@ -941,22 +963,24 @@ export const Language$outboundSchema: z.ZodType<
   Language$Outbound,
   z.ZodTypeDef,
   Language
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CategorySchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CategorySchemasValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CategorySchemas4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CategorySchemasValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function languageToJSON(language: Language): string {
   return JSON.stringify(Language$outboundSchema.parse(language));
@@ -976,7 +1000,7 @@ export const CategorySchemasLevel4$inboundSchema: z.ZodType<
   CategorySchemasLevel4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type CategorySchemasLevel4$Outbound = {};
 
@@ -985,7 +1009,7 @@ export const CategorySchemasLevel4$outboundSchema: z.ZodType<
   CategorySchemasLevel4$Outbound,
   z.ZodTypeDef,
   CategorySchemasLevel4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function categorySchemasLevel4ToJSON(
   categorySchemasLevel4: CategorySchemasLevel4,
@@ -1009,13 +1033,15 @@ export const CategorySchemasLevelSourceValue$inboundSchema: z.ZodType<
   CategorySchemasLevelSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CategorySchemasLevel4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CategorySchemasLevel4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type CategorySchemasLevelSourceValue$Outbound =
   | string
@@ -1029,13 +1055,15 @@ export const CategorySchemasLevelSourceValue$outboundSchema: z.ZodType<
   CategorySchemasLevelSourceValue$Outbound,
   z.ZodTypeDef,
   CategorySchemasLevelSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => CategorySchemasLevel4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => CategorySchemasLevel4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function categorySchemasLevelSourceValueToJSON(
   categorySchemasLevelSourceValue: CategorySchemasLevelSourceValue,
@@ -1061,32 +1089,38 @@ export const CategorySchemasLevelValue$inboundSchema: z.ZodType<
   CategorySchemasLevelValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CategorySchemasLevelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CategorySchemasLevelValue)
+);
 /** @internal */
 export const CategorySchemasLevelValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   CategorySchemasLevelValueOpen
-> = openEnums.outboundSchema(CategorySchemasLevelValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(CategorySchemasLevelValue)
+);
 
 /** @internal */
-export const Level$inboundSchema: z.ZodType<Level, z.ZodTypeDef, unknown> = z
-  .object({
-    source_value: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => CategorySchemasLevel4$inboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(CategorySchemasLevelValue$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "source_value": "sourceValue",
-    });
-  });
+export const Level$inboundSchema: z.ZodType<Level, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      source_value: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => CategorySchemasLevel4$inboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(CategorySchemasLevelValue$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "source_value": "sourceValue",
+      });
+    })
+  );
 /** @internal */
 export type Level$Outbound = {
   source_value?:
@@ -1105,22 +1139,24 @@ export const Level$outboundSchema: z.ZodType<
   Level$Outbound,
   z.ZodTypeDef,
   Level
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => CategorySchemasLevel4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(CategorySchemasLevelValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => CategorySchemasLevel4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(CategorySchemasLevelValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function levelToJSON(level: Level): string {
   return JSON.stringify(Level$outboundSchema.parse(level));
@@ -1140,22 +1176,24 @@ export const Category$inboundSchema: z.ZodType<
   Category,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), Category2$inboundSchema]))
-    .optional(),
-  hierarchy: z.nullable(z.lazy(() => Hierarchy$inboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-  language: z.nullable(z.lazy(() => Language$inboundSchema)).optional(),
-  level: z.nullable(z.lazy(() => Level$inboundSchema)).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-    "unified_custom_fields": "unifiedCustomFields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), Category2$inboundSchema]))
+      .optional(),
+    hierarchy: z.nullable(z.lazy(() => Hierarchy$inboundSchema)).optional(),
+    id: z.nullable(z.string()).optional(),
+    language: z.nullable(z.lazy(() => Language$inboundSchema)).optional(),
+    level: z.nullable(z.lazy(() => Level$inboundSchema)).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+      "unified_custom_fields": "unifiedCustomFields",
+    });
+  })
+);
 /** @internal */
 export type Category$Outbound = {
   active?: boolean | string | null | undefined;
@@ -1173,22 +1211,24 @@ export const Category$outboundSchema: z.ZodType<
   Category$Outbound,
   z.ZodTypeDef,
   Category
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), Category2$outboundSchema]))
-    .optional(),
-  hierarchy: z.nullable(z.lazy(() => Hierarchy$outboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-  language: z.nullable(z.lazy(() => Language$outboundSchema)).optional(),
-  level: z.nullable(z.lazy(() => Level$outboundSchema)).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    remoteId: "remote_id",
-    unifiedCustomFields: "unified_custom_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), Category2$outboundSchema]))
+      .optional(),
+    hierarchy: z.nullable(z.lazy(() => Hierarchy$outboundSchema)).optional(),
+    id: z.nullable(z.string()).optional(),
+    language: z.nullable(z.lazy(() => Language$outboundSchema)).optional(),
+    level: z.nullable(z.lazy(() => Level$outboundSchema)).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      remoteId: "remote_id",
+      unifiedCustomFields: "unified_custom_fields",
+    });
+  })
+);
 
 export function categoryToJSON(category: Category): string {
   return JSON.stringify(Category$outboundSchema.parse(category));

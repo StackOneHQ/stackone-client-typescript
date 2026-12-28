@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import { StackOneError } from "./stackoneerror.js";
 
 export type RequestTimedOutResponseData = {
@@ -47,18 +48,24 @@ export const RequestTimedOutResponse$inboundSchema: z.ZodType<
   RequestTimedOutResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  message: z.string(),
-  statusCode: z.number(),
-  timestamp: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new RequestTimedOutResponse(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    message: z.string(),
+    statusCode: z.number(),
+    timestamp: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new RequestTimedOutResponse(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

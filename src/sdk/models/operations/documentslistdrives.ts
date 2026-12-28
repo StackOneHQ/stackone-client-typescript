@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -13,6 +13,10 @@ import * as shared from "../shared/index.js";
  * Filter parameters that allow greater customisation of the list response
  */
 export type DocumentsListDrivesQueryParamFilter = {
+  /**
+   * Search if the name of the drive contains the string (case-insensitive). Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). On Google Drive, scans up to 30 upstream pages per request when unified cursor is active (10 local + 20 cursor refills) and filters a single page when unified cursor is inactive.
+   */
+  name?: string | null | undefined;
   /**
    * Use a string with a date to only select results updated after that given date
    */
@@ -88,6 +92,7 @@ export type DocumentsListDrivesResponse = {
 
 /** @internal */
 export type DocumentsListDrivesQueryParamFilter$Outbound = {
+  name?: string | null | undefined;
   updated_after?: string | null | undefined;
 };
 
@@ -96,13 +101,17 @@ export const DocumentsListDrivesQueryParamFilter$outboundSchema: z.ZodType<
   DocumentsListDrivesQueryParamFilter$Outbound,
   z.ZodTypeDef,
   DocumentsListDrivesQueryParamFilter
-> = z.object({
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.nullable(z.string()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function documentsListDrivesQueryParamFilterToJSON(
   documentsListDrivesQueryParamFilter: DocumentsListDrivesQueryParamFilter,
@@ -133,27 +142,30 @@ export const DocumentsListDrivesRequest$outboundSchema: z.ZodType<
   DocumentsListDrivesRequest$Outbound,
   z.ZodTypeDef,
   DocumentsListDrivesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => DocumentsListDrivesQueryParamFilter$outboundSchema),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => DocumentsListDrivesQueryParamFilter$outboundSchema),
+    ).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function documentsListDrivesRequestToJSON(
   documentsListDrivesRequest: DocumentsListDrivesRequest,
@@ -168,21 +180,23 @@ export const DocumentsListDrivesResponse$inboundSchema: z.ZodType<
   DocumentsListDrivesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  DrivesPaginated: shared.DrivesPaginated$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "DrivesPaginated": "drivesPaginated",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    DrivesPaginated: shared.DrivesPaginated$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "DrivesPaginated": "drivesPaginated",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function documentsListDrivesResponseFromJSON(
   jsonString: string,

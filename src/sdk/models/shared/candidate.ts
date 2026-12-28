@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -110,50 +110,52 @@ export const Candidate$inboundSchema: z.ZodType<
   Candidate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  application_ids: z.nullable(z.array(z.string())).optional(),
-  company: z.nullable(z.string()).optional(),
-  country: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
-  email: z.nullable(z.string()).optional(),
-  emails: z.nullable(z.array(CandidateEmail$inboundSchema)).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  hired_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  phone: z.nullable(z.string()).optional(),
-  phone_numbers: z.nullable(z.array(PhoneNumber$inboundSchema)).optional(),
-  remote_application_ids: z.nullable(z.array(z.string())).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  social_links: z.nullable(z.array(SocialLink$inboundSchema)).optional(),
-  tags: z.nullable(z.array(Tag$inboundSchema)).optional(),
-  title: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "application_ids": "applicationIds",
-    "created_at": "createdAt",
-    "custom_fields": "customFields",
-    "first_name": "firstName",
-    "hired_at": "hiredAt",
-    "last_name": "lastName",
-    "phone_numbers": "phoneNumbers",
-    "remote_application_ids": "remoteApplicationIds",
-    "remote_id": "remoteId",
-    "social_links": "socialLinks",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application_ids: z.nullable(z.array(z.string())).optional(),
+    company: z.nullable(z.string()).optional(),
+    country: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    custom_fields: z.nullable(z.array(CustomFields$inboundSchema)).optional(),
+    email: z.nullable(z.string()).optional(),
+    emails: z.nullable(z.array(CandidateEmail$inboundSchema)).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    hired_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    phone: z.nullable(z.string()).optional(),
+    phone_numbers: z.nullable(z.array(PhoneNumber$inboundSchema)).optional(),
+    remote_application_ids: z.nullable(z.array(z.string())).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    social_links: z.nullable(z.array(SocialLink$inboundSchema)).optional(),
+    tags: z.nullable(z.array(Tag$inboundSchema)).optional(),
+    title: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "application_ids": "applicationIds",
+      "created_at": "createdAt",
+      "custom_fields": "customFields",
+      "first_name": "firstName",
+      "hired_at": "hiredAt",
+      "last_name": "lastName",
+      "phone_numbers": "phoneNumbers",
+      "remote_application_ids": "remoteApplicationIds",
+      "remote_id": "remoteId",
+      "social_links": "socialLinks",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function candidateFromJSON(
   jsonString: string,

@@ -613,10 +613,8 @@ run();
 ### Error Classes
 **Primary errors:**
 * [`StackOneError`](./src/sdk/models/errors/stackoneerror.ts): The base class for HTTP error responses.
-  * [`BadRequestResponse`](./src/sdk/models/errors/badrequestresponse.ts): Status code `400`.
   * [`UnauthorizedResponse`](./src/sdk/models/errors/unauthorizedresponse.ts): Unauthorized access. Status code `401`.
   * [`ForbiddenResponse`](./src/sdk/models/errors/forbiddenresponse.ts): Status code `403`.
-  * [`NotFoundResponse`](./src/sdk/models/errors/notfoundresponse.ts): Status code `404`.
   * [`RequestTimedOutResponse`](./src/sdk/models/errors/requesttimedoutresponse.ts): The request has timed out. Status code `408`.
   * [`ConflictResponse`](./src/sdk/models/errors/conflictresponse.ts): Conflict with current state. Status code `409`.
   * [`UnprocessableEntityResponse`](./src/sdk/models/errors/unprocessableentityresponse.ts): Validation error. Status code `422`.
@@ -624,9 +622,11 @@ run();
   * [`InternalServerErrorResponse`](./src/sdk/models/errors/internalservererrorresponse.ts): Server error while executing the request. Status code `500`.
   * [`NotImplementedResponse`](./src/sdk/models/errors/notimplementedresponse.ts): This functionality is not implemented. Status code `501`.
   * [`BadGatewayResponse`](./src/sdk/models/errors/badgatewayresponse.ts): Bad gateway error. Status code `502`.
+  * [`BadRequestResponse`](./src/sdk/models/errors/badrequestresponse.ts): Status code `400`. *
+  * [`NotFoundResponse`](./src/sdk/models/errors/notfoundresponse.ts): Status code `404`. *
   * [`PreconditionFailedResponse`](./src/sdk/models/errors/preconditionfailedresponse.ts): Precondition failed: the linked account is suspended, expired, archived, or in an error state. `errorCode` identifies which. Status code `412`. *
 
-<details><summary>Less common errors (6)</summary>
+<details><summary>Less common errors (14)</summary>
 
 <br />
 
@@ -639,6 +639,14 @@ run();
 
 
 **Inherit from [`StackOneError`](./src/sdk/models/errors/stackoneerror.ts)**:
+* [`ActionsSyncedBadRequestError`](./src/sdk/models/errors/actionssyncedbadrequesterror.ts): Invalid request (`nested_items_invalid_request`, `nested_items_invalid_cursor`, or `unknown_sync` with `synced: false` and `syncs` choices). Status code `400`. Applicable to 1 of 322 methods.*
+* [`BadRequestResponse1`](./src/sdk/models/errors/badrequestresponse1.ts): Invalid request (`nested_items_invalid_request`, `nested_items_invalid_cursor`, or `unknown_sync` with `synced: false` and `syncs` choices). Status code `400`. Applicable to 1 of 322 methods.*
+* [`ActionsSyncedNotFoundError`](./src/sdk/models/errors/actionssyncednotfounderror.ts): Resource not found, or requested folder is not a live folder in the synced copy (`nested_items_folder_not_found` with `folder_ids`). Status code `404`. Applicable to 1 of 322 methods.*
+* [`NotFoundResponse1`](./src/sdk/models/errors/notfoundresponse1.ts): Resource not found, or requested folder is not a live folder in the synced copy (`nested_items_folder_not_found` with `folder_ids`). Status code `404`. Applicable to 1 of 322 methods.*
+* [`ActionsSyncedCursorExpiredError`](./src/sdk/models/errors/actionssyncedcursorexpirederror.ts): Cursor belongs to an earlier full sync of the drive (`nested_items_cursor_expired`). Restart the listing without `next`. Status code `410`. Applicable to 1 of 322 methods.*
+* [`ActionsSyncedDriveTooLargeError`](./src/sdk/models/errors/actionssynceddrivetoolargeerror.ts): The synced drive exceeds the maximum nested scan size (`nested_items_drive_too_large`) or a single record exceeds the page byte budget (`nested_items_record_too_large`; use its `next` cursor to resume past it). Status code `413`. Applicable to 1 of 322 methods.*
+* [`ActionsSyncedRecordTooLargeError`](./src/sdk/models/errors/actionssyncedrecordtoolargeerror.ts): The synced drive exceeds the maximum nested scan size (`nested_items_drive_too_large`) or a single record exceeds the page byte budget (`nested_items_record_too_large`; use its `next` cursor to resume past it). Status code `413`. Applicable to 1 of 322 methods.*
+* [`ActionsSyncedServiceUnavailableError`](./src/sdk/models/errors/actionssyncedserviceunavailableerror.ts): Transient failure while reading synced data: the synced copy changed mid-page (`nested_items_copy_changed`), the scan exceeded its deadline or was aborted, the underlying scan/fetch timed out or hit shard failures, or PII redaction could not run. Status code `503`. Applicable to 1 of 322 methods.*
 * [`ResponseValidationError`](./src/sdk/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>
@@ -770,6 +778,26 @@ run();
 ## Requirements
 
 For supported JavaScript runtimes, please consult [RUNTIMES.md](RUNTIMES.md).
+
+### Lazy operation loading in Node.js
+
+The `/node` entry point and its lazy SDK classes are generated for every SDK. No `gen.yaml` flag is needed; Node.js applications opt in to loading operation functions on first use by changing their import:
+
+```typescript
+import { StackOne } from "@stackone/stackone-client-ts/node";
+
+const sdk = new StackOne();
+```
+
+The `/node` entry point keeps the same method signatures, pagination behaviour, and response helpers. Operation modules load through dynamic imports when a method is called. Models and error classes are shared with the standard entry points, rather than bundled into separate copies.
+
+The standard package entry point and SDK subpaths retain their static imports. Keep using those entry points in browser bundles, including IIFE and UMD builds, to avoid dynamic-import chunks. Custom root exports may still load additional modules.
+
+The Node SDK classes live in `src/sdk/*.lazy.ts`. Custom code regions in the standard SDK classes are not copied to these classes; apply any required customisations to their separate regions. Accept-header enums have the same values, but their enum objects are specific to each entry point.
+
+Generated model schemas are constructed synchronously and cached on first use with either entry point. Importing a model does not construct its schema; parsing or inspecting a schema does. This does not require changing the configured Zod version.
+
+`Object.freeze`, `Object.seal`, and `Object.preventExtensions` construct the schema and apply to the cached Zod object. Zod's own restrictions on frozen schemas still apply, including methods that install properties on first access.
 <!-- End Requirements [requirements] -->
 
 <!-- Start Retries [retries] -->

@@ -87,7 +87,7 @@ export class Actions extends ClientSDK {
    * Read synced action data from the datasync index
    *
    * @remarks
-   * Returns previously synced data for an action, read from the Data Sync index rather than the provider. Responds with a refusal when no sync can be selected to serve the read.
+   * Returns previously synced data for an action, read from the Data Sync index rather than the provider. Name several syncs in `sync_ids` to read them as one page on flat reads. Responds with a 200 refusal payload when no sync can be selected (except an unknown `sync_id`, which returns `400`). On `nested_items` reads, nested runtime errors return standard HTTP errors (`400`, `404`, `410`, `413`, `503`) with a machine-readable `errorCode`.
    */
   async rpcActionSynced(
     request: operations.StackoneRpcActionSyncedRequest,

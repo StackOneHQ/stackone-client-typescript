@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type SchemeBasic = {
   password: string;
@@ -20,10 +21,12 @@ export const SchemeBasic$outboundSchema: z.ZodType<
   SchemeBasic$Outbound,
   z.ZodTypeDef,
   SchemeBasic
-> = z.object({
-  password: z.string(),
-  username: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    password: z.string(),
+    username: z.string(),
+  })
+);
 
 export function schemeBasicToJSON(schemeBasic: SchemeBasic): string {
   return JSON.stringify(SchemeBasic$outboundSchema.parse(schemeBasic));

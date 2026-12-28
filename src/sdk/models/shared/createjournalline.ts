@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 
 export type CreateJournalLine = {
   /**
@@ -42,19 +43,21 @@ export const CreateJournalLine$outboundSchema: z.ZodType<
   CreateJournalLine$Outbound,
   z.ZodTypeDef,
   CreateJournalLine
-> = z.object({
-  accountId: z.nullable(z.string()).optional(),
-  amount: z.nullable(z.number()).optional(),
-  description: z.nullable(z.string()).optional(),
-  taxAmount: z.nullable(z.number()).optional(),
-  taxRateId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountId: "account_id",
-    taxAmount: "tax_amount",
-    taxRateId: "tax_rate_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountId: z.nullable(z.string()).optional(),
+    amount: z.nullable(z.number()).optional(),
+    description: z.nullable(z.string()).optional(),
+    taxAmount: z.nullable(z.number()).optional(),
+    taxRateId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountId: "account_id",
+      taxAmount: "tax_amount",
+      taxRateId: "tax_rate_id",
+    });
+  })
+);
 
 export function createJournalLineToJSON(
   createJournalLine: CreateJournalLine,

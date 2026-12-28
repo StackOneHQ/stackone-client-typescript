@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,7 +26,7 @@ export type ActionsSyncedRefusal = {
    */
   synced: boolean;
   /**
-   * Present when the account has more than one sync of this action: the sync_id choices — pass one as `sync_id` to disambiguate.
+   * Present when sync selection is ambiguous or a requested `drive_id` / `sync_id` does not match an available sync: the `sync_id` choices — pass one as `sync_id` to disambiguate.
    */
   syncs?: Array<ActionsSyncedSyncChoice> | null | undefined;
 };
@@ -36,16 +36,19 @@ export const ActionsSyncedRefusal$inboundSchema: z.ZodType<
   ActionsSyncedRefusal,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  action_id: z.string(),
-  message: z.string(),
-  synced: z.boolean(),
-  syncs: z.nullable(z.array(ActionsSyncedSyncChoice$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "action_id": "actionId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    action_id: z.string(),
+    message: z.string(),
+    synced: z.boolean(),
+    syncs: z.nullable(z.array(ActionsSyncedSyncChoice$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "action_id": "actionId",
+    });
+  })
+);
 
 export function actionsSyncedRefusalFromJSON(
   jsonString: string,

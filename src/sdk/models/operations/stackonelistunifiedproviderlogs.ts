@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -42,15 +42,17 @@ export const StackoneListUnifiedProviderLogsRequest$outboundSchema: z.ZodType<
   StackoneListUnifiedProviderLogsRequest$Outbound,
   z.ZodTypeDef,
   StackoneListUnifiedProviderLogsRequest
-> = z.object({
-  page: z.number(),
-  pageSize: z.number(),
-  requestId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    page: z.number(),
+    pageSize: z.number(),
+    requestId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function stackoneListUnifiedProviderLogsRequestToJSON(
   stackoneListUnifiedProviderLogsRequest:
@@ -68,19 +70,21 @@ export const StackoneListUnifiedProviderLogsResponse$inboundSchema: z.ZodType<
   StackoneListUnifiedProviderLogsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneListUnifiedProviderLogsResponseFromJSON(
   jsonString: string,

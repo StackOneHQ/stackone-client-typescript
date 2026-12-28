@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -141,21 +142,27 @@ export type UnifiedLogsPostDto = {
 /** @internal */
 export const UnifiedLogsPostDtoHttpMethod$outboundSchema: z.ZodNativeEnum<
   typeof UnifiedLogsPostDtoHttpMethod
-> = z.nativeEnum(UnifiedLogsPostDtoHttpMethod);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(UnifiedLogsPostDtoHttpMethod)
+);
 
 /** @internal */
 export const UnifiedLogsPostDtoOrderBy$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   UnifiedLogsPostDtoOrderByOpen
-> = openEnums.outboundSchema(UnifiedLogsPostDtoOrderBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(UnifiedLogsPostDtoOrderBy)
+);
 
 /** @internal */
 export const UnifiedLogsPostDtoOrderDirection$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   UnifiedLogsPostDtoOrderDirectionOpen
-> = openEnums.outboundSchema(UnifiedLogsPostDtoOrderDirection);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(UnifiedLogsPostDtoOrderDirection)
+);
 
 /** @internal */
 export type UnifiedLogsPostDtoFilters$Outbound = {
@@ -184,44 +191,46 @@ export const UnifiedLogsPostDtoFilters$outboundSchema: z.ZodType<
   UnifiedLogsPostDtoFilters$Outbound,
   z.ZodTypeDef,
   UnifiedLogsPostDtoFilters
-> = z.object({
-  accountSecureId: z.nullable(z.array(z.string())).optional(),
-  action: z.nullable(z.array(z.string())).optional(),
-  connectorKey: z.nullable(z.array(z.string())).optional(),
-  connectorProfileId: z.nullable(z.array(z.string())).optional(),
-  endTime: z.nullable(z.string()).optional(),
-  httpMethod: z.nullable(z.array(UnifiedLogsPostDtoHttpMethod$outboundSchema))
-    .optional(),
-  mode: z.nullable(z.array(z.string())).optional(),
-  orderBy: z.nullable(UnifiedLogsPostDtoOrderBy$outboundSchema).optional(),
-  orderDirection: z.nullable(UnifiedLogsPostDtoOrderDirection$outboundSchema)
-    .optional(),
-  originOwnerId: z.nullable(z.array(z.string())).optional(),
-  requestId: z.nullable(z.array(z.string())).optional(),
-  resource: z.nullable(z.array(z.string())).optional(),
-  service: z.nullable(z.array(z.string())).optional(),
-  sourceId: z.nullable(z.array(z.string())).optional(),
-  sourceType: z.nullable(z.array(z.string())).optional(),
-  startTime: z.nullable(z.string()).optional(),
-  statusCode: z.nullable(z.array(z.string())).optional(),
-  success: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountSecureId: "account_secure_id",
-    connectorKey: "connector_key",
-    connectorProfileId: "connector_profile_id",
-    endTime: "end_time",
-    httpMethod: "http_method",
-    orderBy: "order_by",
-    orderDirection: "order_direction",
-    originOwnerId: "origin_owner_id",
-    requestId: "request_id",
-    sourceId: "source_id",
-    sourceType: "source_type",
-    startTime: "start_time",
-    statusCode: "status_code",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accountSecureId: z.nullable(z.array(z.string())).optional(),
+    action: z.nullable(z.array(z.string())).optional(),
+    connectorKey: z.nullable(z.array(z.string())).optional(),
+    connectorProfileId: z.nullable(z.array(z.string())).optional(),
+    endTime: z.nullable(z.string()).optional(),
+    httpMethod: z.nullable(z.array(UnifiedLogsPostDtoHttpMethod$outboundSchema))
+      .optional(),
+    mode: z.nullable(z.array(z.string())).optional(),
+    orderBy: z.nullable(UnifiedLogsPostDtoOrderBy$outboundSchema).optional(),
+    orderDirection: z.nullable(UnifiedLogsPostDtoOrderDirection$outboundSchema)
+      .optional(),
+    originOwnerId: z.nullable(z.array(z.string())).optional(),
+    requestId: z.nullable(z.array(z.string())).optional(),
+    resource: z.nullable(z.array(z.string())).optional(),
+    service: z.nullable(z.array(z.string())).optional(),
+    sourceId: z.nullable(z.array(z.string())).optional(),
+    sourceType: z.nullable(z.array(z.string())).optional(),
+    startTime: z.nullable(z.string()).optional(),
+    statusCode: z.nullable(z.array(z.string())).optional(),
+    success: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountSecureId: "account_secure_id",
+      connectorKey: "connector_key",
+      connectorProfileId: "connector_profile_id",
+      endTime: "end_time",
+      httpMethod: "http_method",
+      orderBy: "order_by",
+      orderDirection: "order_direction",
+      originOwnerId: "origin_owner_id",
+      requestId: "request_id",
+      sourceId: "source_id",
+      sourceType: "source_type",
+      startTime: "start_time",
+      statusCode: "status_code",
+    });
+  })
+);
 
 export function unifiedLogsPostDtoFiltersToJSON(
   unifiedLogsPostDtoFilters: UnifiedLogsPostDtoFilters,
@@ -243,16 +252,18 @@ export const UnifiedLogsPostDto$outboundSchema: z.ZodType<
   UnifiedLogsPostDto$Outbound,
   z.ZodTypeDef,
   UnifiedLogsPostDto
-> = z.object({
-  filters: z.nullable(z.lazy(() => UnifiedLogsPostDtoFilters$outboundSchema))
-    .optional(),
-  page: z.nullable(z.number()).optional(),
-  pageSize: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    pageSize: "page_size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filters: z.nullable(z.lazy(() => UnifiedLogsPostDtoFilters$outboundSchema))
+      .optional(),
+    page: z.nullable(z.number()).optional(),
+    pageSize: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      pageSize: "page_size",
+    });
+  })
+);
 
 export function unifiedLogsPostDtoToJSON(
   unifiedLogsPostDto: UnifiedLogsPostDto,

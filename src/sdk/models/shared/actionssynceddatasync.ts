@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -48,27 +48,29 @@ export const ActionsSyncedDatasync$inboundSchema: z.ZodType<
   ActionsSyncedDatasync,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  last_full_run_id: z.string(),
-  last_run_id: z.string(),
-  params_hash: z.string(),
-  request_id: z.string(),
-  sync_expires_at: z.string(),
-  sync_id: z.string(),
-  sync_name: z.string(),
-  synced_at: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "last_full_run_id": "lastFullRunId",
-    "last_run_id": "lastRunId",
-    "params_hash": "paramsHash",
-    "request_id": "requestId",
-    "sync_expires_at": "syncExpiresAt",
-    "sync_id": "syncId",
-    "sync_name": "syncName",
-    "synced_at": "syncedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    last_full_run_id: z.string(),
+    last_run_id: z.string(),
+    params_hash: z.string(),
+    request_id: z.string(),
+    sync_expires_at: z.string(),
+    sync_id: z.string(),
+    sync_name: z.string(),
+    synced_at: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "last_full_run_id": "lastFullRunId",
+      "last_run_id": "lastRunId",
+      "params_hash": "paramsHash",
+      "request_id": "requestId",
+      "sync_expires_at": "syncExpiresAt",
+      "sync_id": "syncId",
+      "sync_name": "syncName",
+      "synced_at": "syncedAt",
+    });
+  })
+);
 
 export function actionsSyncedDatasyncFromJSON(
   jsonString: string,

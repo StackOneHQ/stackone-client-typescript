@@ -14,5 +14,5 @@ let value: Guides = {};
 
 | Field                                                 | Type                                                  | Required                                              | Description                                           |
 | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
-| `config`                                              | [shared.Config](../../../sdk/models/shared/config.md) | :heavy_minus_sign:                                    | Configuration guide                                   |
-| `setup`                                               | [shared.Setup](../../../sdk/models/shared/setup.md)   | :heavy_minus_sign:                                    | Account linking guide                                 |
+| `config`                                              | [shared.Config](../../../sdk/models/shared/config.md) | :heavy_minus_sign:                                    | Account linking guide                                 |
+| `setup`                                               | [shared.Setup](../../../sdk/models/shared/setup.md)   | :heavy_minus_sign:                                    | Connector profile setup guide                         |

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -252,7 +252,7 @@ export const Assignment4$inboundSchema: z.ZodType<
   Assignment4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function assignment4FromJSON(
   jsonString: string,
@@ -269,13 +269,15 @@ export const AssignmentSourceValue$inboundSchema: z.ZodType<
   AssignmentSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Assignment4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Assignment4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function assignmentSourceValueFromJSON(
   jsonString: string,
@@ -292,29 +294,31 @@ export const AssignmentValue$inboundSchema: z.ZodType<
   AssignmentValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AssignmentValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AssignmentValue));
 
 /** @internal */
 export const LearningObjectType$inboundSchema: z.ZodType<
   LearningObjectType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Assignment4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AssignmentValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Assignment4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AssignmentValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function learningObjectTypeFromJSON(
   jsonString: string,
@@ -331,7 +335,7 @@ export const AssignmentSchemas4$inboundSchema: z.ZodType<
   AssignmentSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function assignmentSchemas4FromJSON(
   jsonString: string,
@@ -348,13 +352,15 @@ export const AssignmentSchemasSourceValue$inboundSchema: z.ZodType<
   AssignmentSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AssignmentSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AssignmentSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function assignmentSchemasSourceValueFromJSON(
   jsonString: string,
@@ -371,26 +377,30 @@ export const AssignmentSchemasValue$inboundSchema: z.ZodType<
   AssignmentSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AssignmentSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AssignmentSchemasValue)
+);
 
 /** @internal */
-export const Result$inboundSchema: z.ZodType<Result, z.ZodTypeDef, unknown> = z
-  .object({
-    source_value: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() => AssignmentSchemas4$inboundSchema),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(AssignmentSchemasValue$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "source_value": "sourceValue",
-    });
-  });
+export const Result$inboundSchema: z.ZodType<Result, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      source_value: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() => AssignmentSchemas4$inboundSchema),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(AssignmentSchemasValue$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "source_value": "sourceValue",
+      });
+    })
+  );
 
 export function resultFromJSON(
   jsonString: string,
@@ -407,7 +417,7 @@ export const AssignmentSchemasStatus4$inboundSchema: z.ZodType<
   AssignmentSchemasStatus4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function assignmentSchemasStatus4FromJSON(
   jsonString: string,
@@ -424,13 +434,15 @@ export const AssignmentSchemasStatusSourceValue$inboundSchema: z.ZodType<
   AssignmentSchemasStatusSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AssignmentSchemasStatus4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AssignmentSchemasStatus4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function assignmentSchemasStatusSourceValueFromJSON(
   jsonString: string,
@@ -448,29 +460,33 @@ export const AssignmentSchemasStatusValue$inboundSchema: z.ZodType<
   AssignmentSchemasStatusValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AssignmentSchemasStatusValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AssignmentSchemasStatusValue)
+);
 
 /** @internal */
 export const AssignmentStatus$inboundSchema: z.ZodType<
   AssignmentStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AssignmentSchemasStatus4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AssignmentSchemasStatusValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AssignmentSchemasStatus4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AssignmentSchemasStatusValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function assignmentStatusFromJSON(
   jsonString: string,
@@ -487,61 +503,63 @@ export const Assignment$inboundSchema: z.ZodType<
   Assignment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  assigned_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  certificate_url: z.nullable(z.string()).optional(),
-  completed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  course_id: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  due_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  external_reference: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  learning_object_external_reference: z.nullable(z.string()).optional(),
-  learning_object_id: z.nullable(z.string()).optional(),
-  learning_object_type: z.nullable(
-    z.lazy(() => LearningObjectType$inboundSchema),
-  ).optional(),
-  progress: z.nullable(z.number()).optional(),
-  remote_course_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_learning_object_id: z.nullable(z.string()).optional(),
-  remote_user_id: z.nullable(z.string()).optional(),
-  result: z.nullable(z.lazy(() => Result$inboundSchema)).optional(),
-  status: z.nullable(z.lazy(() => AssignmentStatus$inboundSchema)).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  user_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "assigned_at": "assignedAt",
-    "certificate_url": "certificateUrl",
-    "completed_at": "completedAt",
-    "course_id": "courseId",
-    "created_at": "createdAt",
-    "due_date": "dueDate",
-    "external_reference": "externalReference",
-    "learning_object_external_reference": "learningObjectExternalReference",
-    "learning_object_id": "learningObjectId",
-    "learning_object_type": "learningObjectType",
-    "remote_course_id": "remoteCourseId",
-    "remote_id": "remoteId",
-    "remote_learning_object_id": "remoteLearningObjectId",
-    "remote_user_id": "remoteUserId",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-    "user_id": "userId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assigned_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    certificate_url: z.nullable(z.string()).optional(),
+    completed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    course_id: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    due_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    external_reference: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    learning_object_external_reference: z.nullable(z.string()).optional(),
+    learning_object_id: z.nullable(z.string()).optional(),
+    learning_object_type: z.nullable(
+      z.lazy(() => LearningObjectType$inboundSchema),
+    ).optional(),
+    progress: z.nullable(z.number()).optional(),
+    remote_course_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_learning_object_id: z.nullable(z.string()).optional(),
+    remote_user_id: z.nullable(z.string()).optional(),
+    result: z.nullable(z.lazy(() => Result$inboundSchema)).optional(),
+    status: z.nullable(z.lazy(() => AssignmentStatus$inboundSchema)).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    user_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "assigned_at": "assignedAt",
+      "certificate_url": "certificateUrl",
+      "completed_at": "completedAt",
+      "course_id": "courseId",
+      "created_at": "createdAt",
+      "due_date": "dueDate",
+      "external_reference": "externalReference",
+      "learning_object_external_reference": "learningObjectExternalReference",
+      "learning_object_id": "learningObjectId",
+      "learning_object_type": "learningObjectType",
+      "remote_course_id": "remoteCourseId",
+      "remote_id": "remoteId",
+      "remote_learning_object_id": "remoteLearningObjectId",
+      "remote_user_id": "remoteUserId",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+      "user_id": "userId",
+    });
+  })
+);
 
 export function assignmentFromJSON(
   jsonString: string,

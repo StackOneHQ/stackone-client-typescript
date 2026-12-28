@@ -1,0 +1,20 @@
+# ActionsSyncedNotFoundError
+
+## Example Usage
+
+```typescript
+import { ActionsSyncedNotFoundError } from "@stackone/stackone-client-ts/sdk/models/errors";
+
+// No examples available for this model
+```
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   | Example                                                                                       |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `rawResponse`                                                                                 | [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response)                         | :heavy_minus_sign:                                                                            | Raw HTTP response; suitable for custom response parsing                                       |                                                                                               |
+| `errorCode`                                                                                   | *string*                                                                                      | :heavy_minus_sign:                                                                            | Machine-readable error code (`nested_items_folder_not_found`).                                | nested_items_folder_not_found                                                                 |
+| `folderIds`                                                                                   | *string*[]                                                                                    | :heavy_minus_sign:                                                                            | Folder IDs that could not be found as live folders in the synced drive.                       |                                                                                               |
+| `message`                                                                                     | *string*                                                                                      | :heavy_check_mark:                                                                            | Error message                                                                                 | Folder F is not a live folder in the synced copy of this drive.                               |
+| `statusCode`                                                                                  | *number*                                                                                      | :heavy_check_mark:                                                                            | HTTP status code                                                                              | 404                                                                                           |
+| `timestamp`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_check_mark:                                                                            | Timestamp when the error occurred                                                             | 2023-05-30T00:00:00.000Z                                                                      |

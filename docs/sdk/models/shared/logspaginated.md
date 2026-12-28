@@ -13,15 +13,17 @@ let value: LogsPaginated = {
       logType: LogType.Action,
     },
   ],
-  query: {},
+  page: 1,
+  pageSize: 25,
   total: 100,
 };
 ```
 
 ## Fields
 
-| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   | Example                                                                       |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `data`                                                                        | *shared.LogsPaginatedData*[]                                                  | :heavy_check_mark:                                                            | The list of logs (ActionLog or UnifiedLog)                                    |                                                                               |
-| `query`                                                                       | [shared.LogsPaginatedQuery](../../../sdk/models/shared/logspaginatedquery.md) | :heavy_minus_sign:                                                            | Pagination metadata                                                           | {<br/>"page": 1,<br/>"page_size": 25<br/>}                                    |
-| `total`                                                                       | *number*                                                                      | :heavy_minus_sign:                                                            | Total number of logs                                                          | 100                                                                           |
+| Field                                      | Type                                       | Required                                   | Description                                | Example                                    |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| `data`                                     | *shared.LogsPaginatedData*[]               | :heavy_check_mark:                         | The list of logs (ActionLog or UnifiedLog) |                                            |
+| `page`                                     | *number*                                   | :heavy_check_mark:                         | The page number returned                   | 1                                          |
+| `pageSize`                                 | *number*                                   | :heavy_check_mark:                         | The number of results per page             | 25                                         |
+| `total`                                    | *number*                                   | :heavy_check_mark:                         | Total number of logs matching the filters  | 100                                        |

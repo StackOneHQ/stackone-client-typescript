@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -44,9 +44,11 @@ export const StackoneListConnectorProfileVersionsRequest$outboundSchema:
     StackoneListConnectorProfileVersionsRequest$Outbound,
     z.ZodTypeDef,
     StackoneListConnectorProfileVersionsRequest
-  > = z.object({
-    connectorProfileId: z.string(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      connectorProfileId: z.string(),
+    })
+  );
 
 export function stackoneListConnectorProfileVersionsRequestToJSON(
   stackoneListConnectorProfileVersionsRequest:
@@ -65,20 +67,22 @@ export const StackoneListConnectorProfileVersionsResponse$inboundSchema:
     StackoneListConnectorProfileVersionsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    ContentType: z.string(),
-    Headers: z.record(z.array(z.string())).default({}),
-    StatusCode: z.number().int(),
-    RawResponse: z.instanceof(Response),
-    classes: z.array(shared.ConnectorProfileVersion$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "ContentType": "contentType",
-      "Headers": "headers",
-      "StatusCode": "statusCode",
-      "RawResponse": "rawResponse",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ContentType: z.string(),
+      Headers: z.record(z.array(z.string())).default({}),
+      StatusCode: z.number().int(),
+      RawResponse: z.instanceof(Response),
+      classes: z.array(shared.ConnectorProfileVersion$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "ContentType": "contentType",
+        "Headers": "headers",
+        "StatusCode": "statusCode",
+        "RawResponse": "rawResponse",
+      });
+    })
+  );
 
 export function stackoneListConnectorProfileVersionsResponseFromJSON(
   jsonString: string,

@@ -11,9 +11,6 @@ let value: StackoneGetUnifiedLogResponse = {
     "key": [
       "<value 1>",
     ],
-    "key1": [
-      "<value 1>",
-    ],
   },
   statusCode: 172150,
 };

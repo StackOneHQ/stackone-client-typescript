@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -106,7 +106,7 @@ export const Position4$inboundSchema: z.ZodType<
   Position4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function position4FromJSON(
   jsonString: string,
@@ -123,13 +123,15 @@ export const PositionSourceValue$inboundSchema: z.ZodType<
   PositionSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Position4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Position4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function positionSourceValueFromJSON(
   jsonString: string,
@@ -146,29 +148,31 @@ export const PositionValue$inboundSchema: z.ZodType<
   PositionValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(PositionValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PositionValue));
 
 /** @internal */
 export const PositionStatus$inboundSchema: z.ZodType<
   PositionStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Position4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(PositionValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Position4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(PositionValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function positionStatusFromJSON(
   jsonString: string,
@@ -185,29 +189,31 @@ export const Position$inboundSchema: z.ZodType<
   Position,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  department_id: z.nullable(z.string()).optional(),
-  description: z.nullable(z.string()).optional(),
-  employment_type: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  job_id: z.nullable(z.string()).optional(),
-  location_id: z.nullable(z.string()).optional(),
-  posted_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  status: z.nullable(z.lazy(() => PositionStatus$inboundSchema)).optional(),
-  title: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "department_id": "departmentId",
-    "employment_type": "employmentType",
-    "job_id": "jobId",
-    "location_id": "locationId",
-    "posted_date": "postedDate",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    department_id: z.nullable(z.string()).optional(),
+    description: z.nullable(z.string()).optional(),
+    employment_type: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    job_id: z.nullable(z.string()).optional(),
+    location_id: z.nullable(z.string()).optional(),
+    posted_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    status: z.nullable(z.lazy(() => PositionStatus$inboundSchema)).optional(),
+    title: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "department_id": "departmentId",
+      "employment_type": "employmentType",
+      "job_id": "jobId",
+      "location_id": "locationId",
+      "posted_date": "postedDate",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function positionFromJSON(
   jsonString: string,

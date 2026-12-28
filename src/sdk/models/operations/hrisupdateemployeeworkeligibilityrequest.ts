@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -56,21 +56,23 @@ export const HrisUpdateEmployeeWorkEligibilityRequestRequest$outboundSchema:
     HrisUpdateEmployeeWorkEligibilityRequestRequest$Outbound,
     z.ZodTypeDef,
     HrisUpdateEmployeeWorkEligibilityRequestRequest
-  > = z.object({
-    hrisCreateWorkEligibilityRequestDto:
-      shared.HrisCreateWorkEligibilityRequestDto$outboundSchema,
-    prefer: z.string().optional(),
-    id: z.string(),
-    subResourceId: z.string(),
-    xAccountId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
       hrisCreateWorkEligibilityRequestDto:
-        "HrisCreateWorkEligibilityRequestDto",
-      prefer: "Prefer",
-      xAccountId: "x-account-id",
-    });
-  });
+        shared.HrisCreateWorkEligibilityRequestDto$outboundSchema,
+      prefer: z.string().optional(),
+      id: z.string(),
+      subResourceId: z.string(),
+      xAccountId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        hrisCreateWorkEligibilityRequestDto:
+          "HrisCreateWorkEligibilityRequestDto",
+        prefer: "Prefer",
+        xAccountId: "x-account-id",
+      });
+    })
+  );
 
 export function hrisUpdateEmployeeWorkEligibilityRequestRequestToJSON(
   hrisUpdateEmployeeWorkEligibilityRequestRequest:
@@ -89,19 +91,21 @@ export const HrisUpdateEmployeeWorkEligibilityRequestResponse$inboundSchema:
     HrisUpdateEmployeeWorkEligibilityRequestResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    ContentType: z.string(),
-    Headers: z.record(z.array(z.string())).default({}),
-    StatusCode: z.number().int(),
-    RawResponse: z.instanceof(Response),
-  }).transform((v) => {
-    return remap$(v, {
-      "ContentType": "contentType",
-      "Headers": "headers",
-      "StatusCode": "statusCode",
-      "RawResponse": "rawResponse",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ContentType: z.string(),
+      Headers: z.record(z.array(z.string())).default({}),
+      StatusCode: z.number().int(),
+      RawResponse: z.instanceof(Response),
+    }).transform((v) => {
+      return remap$(v, {
+        "ContentType": "contentType",
+        "Headers": "headers",
+        "StatusCode": "statusCode",
+        "RawResponse": "rawResponse",
+      });
+    })
+  );
 
 export function hrisUpdateEmployeeWorkEligibilityRequestResponseFromJSON(
   jsonString: string,

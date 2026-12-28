@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -50,21 +50,23 @@ export type ScreeningResultWebhook = {
 
 /** @internal */
 export const Event$inboundSchema: z.ZodType<EventOpen, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Event);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Event));
 /** @internal */
 export const Event$outboundSchema: z.ZodType<string, z.ZodTypeDef, EventOpen> =
-  openEnums.outboundSchema(Event);
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Event));
 
 /** @internal */
 export const ScreeningResultWebhook$inboundSchema: z.ZodType<
   ScreeningResultWebhook,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: ScreeningResult$inboundSchema,
-  event: Event$inboundSchema,
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: ScreeningResult$inboundSchema,
+    event: Event$inboundSchema,
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 /** @internal */
 export type ScreeningResultWebhook$Outbound = {
   data: ScreeningResult$Outbound;
@@ -77,11 +79,13 @@ export const ScreeningResultWebhook$outboundSchema: z.ZodType<
   ScreeningResultWebhook$Outbound,
   z.ZodTypeDef,
   ScreeningResultWebhook
-> = z.object({
-  data: ScreeningResult$outboundSchema,
-  event: Event$outboundSchema,
-  raw: z.nullable(z.array(RawResponse$outboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: ScreeningResult$outboundSchema,
+    event: Event$outboundSchema,
+    raw: z.nullable(z.array(RawResponse$outboundSchema)).optional(),
+  })
+);
 
 export function screeningResultWebhookToJSON(
   screeningResultWebhook: ScreeningResultWebhook,

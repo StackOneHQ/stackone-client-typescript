@@ -1,0 +1,22 @@
+# ActionsSyncedGroupedResponse
+
+## Example Usage
+
+```typescript
+import { ActionsSyncedGroupedResponse } from "@stackone/stackone-client-ts/sdk/models/shared";
+
+let value: ActionsSyncedGroupedResponse = {
+  datasync: {
+    syncs: [],
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                         | Type                                                                                                                                                                          | Required                                                                                                                                                                      | Description                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aggregations`                                                                                                                                                                | Record<string, *any*>                                                                                                                                                         | :heavy_minus_sign:                                                                                                                                                            | Present when the request set a non-empty `aggs`: the aggregation results over every named sync. A record held by several syncs in different versions counts once per version. |
+| `data`                                                                                                                                                                        | [shared.ActionsSyncedGroupedResponseData](../../../sdk/models/shared/actionssyncedgroupedresponsedata.md)[]                                                                   | :heavy_minus_sign:                                                                                                                                                            | The synced records of every named sync, as one page. Each carries `_stackone_sync_ids`, the syncs it came from.                                                               |
+| `datasync`                                                                                                                                                                    | [shared.ActionsSyncedGroupedDatasync](../../../sdk/models/shared/actionssyncedgroupeddatasync.md)                                                                             | :heavy_check_mark:                                                                                                                                                            | Metadata about each sync read                                                                                                                                                 |
+| `truncated`                                                                                                                                                                   | *boolean*                                                                                                                                                                     | :heavy_minus_sign:                                                                                                                                                            | Present and `true` when the page was cut short to stay under the response size limit. Continue from `skip` plus the number of records returned.                               |

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   HrisDocumentsUploadRequestDto,
   HrisDocumentsUploadRequestDto$Outbound,
@@ -26,9 +27,11 @@ export const HrisBatchDocumentUploadRequestDto$outboundSchema: z.ZodType<
   HrisBatchDocumentUploadRequestDto$Outbound,
   z.ZodTypeDef,
   HrisBatchDocumentUploadRequestDto
-> = z.object({
-  items: z.array(HrisDocumentsUploadRequestDto$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    items: z.array(HrisDocumentsUploadRequestDto$outboundSchema),
+  })
+);
 
 export function hrisBatchDocumentUploadRequestDtoToJSON(
   hrisBatchDocumentUploadRequestDto: HrisBatchDocumentUploadRequestDto,

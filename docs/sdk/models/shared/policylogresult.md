@@ -1,6 +1,6 @@
 # PolicyLogResult
 
-The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but a monitor-mode rule would have refused it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
+The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but an observing rule would have blocked it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
 
 ## Example Usage
 

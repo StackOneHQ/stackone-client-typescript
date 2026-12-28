@@ -1,6 +1,6 @@
 # Config
 
-Configuration guide
+Account linking guide
 
 ## Example Usage
 
