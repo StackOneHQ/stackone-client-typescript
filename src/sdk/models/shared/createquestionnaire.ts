@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   CreateAnswer,
   CreateAnswer$Outbound,
@@ -28,10 +29,12 @@ export const CreateQuestionnaire$outboundSchema: z.ZodType<
   CreateQuestionnaire$Outbound,
   z.ZodTypeDef,
   CreateQuestionnaire
-> = z.object({
-  answers: z.nullable(z.array(CreateAnswer$outboundSchema)).optional(),
-  id: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    answers: z.nullable(z.array(CreateAnswer$outboundSchema)).optional(),
+    id: z.nullable(z.string()).optional(),
+  })
+);
 
 export function createQuestionnaireToJSON(
   createQuestionnaire: CreateQuestionnaire,

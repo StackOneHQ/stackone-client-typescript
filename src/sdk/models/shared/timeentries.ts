@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -143,9 +143,11 @@ export const LaborType$inboundSchema: z.ZodType<
   LaborType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  code: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.nullable(z.string()).optional(),
+  })
+);
 
 export function laborTypeFromJSON(
   jsonString: string,
@@ -159,14 +161,16 @@ export function laborTypeFromJSON(
 
 /** @internal */
 export const TimeEntries2$inboundSchema: z.ZodNativeEnum<typeof TimeEntries2> =
-  z.nativeEnum(TimeEntries2);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TimeEntries2));
 
 /** @internal */
 export const TimeEntriesActive$inboundSchema: z.ZodType<
   TimeEntriesActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), TimeEntries2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), TimeEntries2$inboundSchema])
+);
 
 export function timeEntriesActiveFromJSON(
   jsonString: string,
@@ -183,17 +187,19 @@ export const Location$inboundSchema: z.ZodType<
   Location,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), TimeEntries2$inboundSchema]))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), TimeEntries2$inboundSchema]))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function locationFromJSON(
   jsonString: string,
@@ -210,7 +216,7 @@ export const TimeEntries4$inboundSchema: z.ZodType<
   TimeEntries4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function timeEntries4FromJSON(
   jsonString: string,
@@ -227,13 +233,15 @@ export const TimeEntriesSourceValue$inboundSchema: z.ZodType<
   TimeEntriesSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TimeEntries4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TimeEntries4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function timeEntriesSourceValueFromJSON(
   jsonString: string,
@@ -250,29 +258,33 @@ export const TimeEntriesValue$inboundSchema: z.ZodType<
   TimeEntriesValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TimeEntriesValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TimeEntriesValue)
+);
 
 /** @internal */
 export const TimeEntriesStatus$inboundSchema: z.ZodType<
   TimeEntriesStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TimeEntries4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TimeEntriesValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TimeEntries4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TimeEntriesValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function timeEntriesStatusFromJSON(
   jsonString: string,
@@ -289,44 +301,47 @@ export const TimeEntries$inboundSchema: z.ZodType<
   TimeEntries,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  break_duration: z.nullable(z.number()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  employee_id: z.nullable(z.string()).optional(),
-  end_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  hours_worked: z.nullable(z.number()).optional(),
-  id: z.nullable(z.string()).optional(),
-  labor_type: z.nullable(z.lazy(() => LaborType$inboundSchema)).optional(),
-  location: z.nullable(z.lazy(() => Location$inboundSchema)).optional(),
-  remote_employee_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  start_time: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  status: z.nullable(z.lazy(() => TimeEntriesStatus$inboundSchema)).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "break_duration": "breakDuration",
-    "created_at": "createdAt",
-    "employee_id": "employeeId",
-    "end_time": "endTime",
-    "hours_worked": "hoursWorked",
-    "labor_type": "laborType",
-    "remote_employee_id": "remoteEmployeeId",
-    "remote_id": "remoteId",
-    "start_time": "startTime",
-    "unified_custom_fields": "unifiedCustomFields",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    break_duration: z.nullable(z.number()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    employee_id: z.nullable(z.string()).optional(),
+    end_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    hours_worked: z.nullable(z.number()).optional(),
+    id: z.nullable(z.string()).optional(),
+    labor_type: z.nullable(z.lazy(() => LaborType$inboundSchema)).optional(),
+    location: z.nullable(z.lazy(() => Location$inboundSchema)).optional(),
+    remote_employee_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    start_time: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    status: z.nullable(z.lazy(() => TimeEntriesStatus$inboundSchema))
+      .optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "break_duration": "breakDuration",
+      "created_at": "createdAt",
+      "employee_id": "employeeId",
+      "end_time": "endTime",
+      "hours_worked": "hoursWorked",
+      "labor_type": "laborType",
+      "remote_employee_id": "remoteEmployeeId",
+      "remote_id": "remoteId",
+      "start_time": "startTime",
+      "unified_custom_fields": "unifiedCustomFields",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function timeEntriesFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -154,7 +155,9 @@ export const AtsUpdateJobRequestDtoConfidential$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AtsUpdateJobRequestDtoConfidentialOpen
-> = openEnums.outboundSchema(AtsUpdateJobRequestDtoConfidential);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AtsUpdateJobRequestDtoConfidential)
+);
 
 /** @internal */
 export type AtsUpdateJobRequestDto4$Outbound = {};
@@ -164,7 +167,7 @@ export const AtsUpdateJobRequestDto4$outboundSchema: z.ZodType<
   AtsUpdateJobRequestDto4$Outbound,
   z.ZodTypeDef,
   AtsUpdateJobRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsUpdateJobRequestDto4ToJSON(
   atsUpdateJobRequestDto4: AtsUpdateJobRequestDto4,
@@ -187,13 +190,15 @@ export const AtsUpdateJobRequestDtoSourceValue$outboundSchema: z.ZodType<
   AtsUpdateJobRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   AtsUpdateJobRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsUpdateJobRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsUpdateJobRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsUpdateJobRequestDtoSourceValueToJSON(
   atsUpdateJobRequestDtoSourceValue: AtsUpdateJobRequestDtoSourceValue,
@@ -210,7 +215,9 @@ export const AtsUpdateJobRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AtsUpdateJobRequestDtoValueOpen
-> = openEnums.outboundSchema(AtsUpdateJobRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AtsUpdateJobRequestDtoValue)
+);
 
 /** @internal */
 export type AtsUpdateJobRequestDtoJobStatus$Outbound = {
@@ -230,22 +237,24 @@ export const AtsUpdateJobRequestDtoJobStatus$outboundSchema: z.ZodType<
   AtsUpdateJobRequestDtoJobStatus$Outbound,
   z.ZodTypeDef,
   AtsUpdateJobRequestDtoJobStatus
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsUpdateJobRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsUpdateJobRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsUpdateJobRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsUpdateJobRequestDtoValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function atsUpdateJobRequestDtoJobStatusToJSON(
   atsUpdateJobRequestDtoJobStatus: AtsUpdateJobRequestDtoJobStatus,
@@ -279,35 +288,37 @@ export const AtsUpdateJobRequestDto$outboundSchema: z.ZodType<
   AtsUpdateJobRequestDto$Outbound,
   z.ZodTypeDef,
   AtsUpdateJobRequestDto
-> = z.object({
-  code: z.nullable(z.string()).optional(),
-  confidential: z.nullable(AtsUpdateJobRequestDtoConfidential$outboundSchema)
-    .optional(),
-  customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
-  departmentIds: z.nullable(z.array(z.string())).optional(),
-  description: z.nullable(z.string()).optional(),
-  hiringTeam: z.nullable(z.array(AtsJobHiringTeam$outboundSchema)).optional(),
-  interviewStages: z.nullable(z.array(InterviewStage$outboundSchema))
-    .optional(),
-  jobStatus: z.nullable(
-    z.lazy(() => AtsUpdateJobRequestDtoJobStatus$outboundSchema),
-  ).optional(),
-  locationIds: z.nullable(z.array(z.string())).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  status: z.nullable(z.string()).optional(),
-  title: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    customFields: "custom_fields",
-    departmentIds: "department_ids",
-    hiringTeam: "hiring_team",
-    interviewStages: "interview_stages",
-    jobStatus: "job_status",
-    locationIds: "location_ids",
-    unifiedCustomFields: "unified_custom_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.nullable(z.string()).optional(),
+    confidential: z.nullable(AtsUpdateJobRequestDtoConfidential$outboundSchema)
+      .optional(),
+    customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
+    departmentIds: z.nullable(z.array(z.string())).optional(),
+    description: z.nullable(z.string()).optional(),
+    hiringTeam: z.nullable(z.array(AtsJobHiringTeam$outboundSchema)).optional(),
+    interviewStages: z.nullable(z.array(InterviewStage$outboundSchema))
+      .optional(),
+    jobStatus: z.nullable(
+      z.lazy(() => AtsUpdateJobRequestDtoJobStatus$outboundSchema),
+    ).optional(),
+    locationIds: z.nullable(z.array(z.string())).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    status: z.nullable(z.string()).optional(),
+    title: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      customFields: "custom_fields",
+      departmentIds: "department_ids",
+      hiringTeam: "hiring_team",
+      interviewStages: "interview_stages",
+      jobStatus: "job_status",
+      locationIds: "location_ids",
+      unifiedCustomFields: "unified_custom_fields",
+    });
+  })
+);
 
 export function atsUpdateJobRequestDtoToJSON(
   atsUpdateJobRequestDto: AtsUpdateJobRequestDto,

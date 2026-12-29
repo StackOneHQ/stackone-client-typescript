@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -84,7 +85,7 @@ export const AtsCreateNotesRequestDto4$outboundSchema: z.ZodType<
   AtsCreateNotesRequestDto4$Outbound,
   z.ZodTypeDef,
   AtsCreateNotesRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function atsCreateNotesRequestDto4ToJSON(
   atsCreateNotesRequestDto4: AtsCreateNotesRequestDto4,
@@ -107,13 +108,15 @@ export const AtsCreateNotesRequestDtoSourceValue$outboundSchema: z.ZodType<
   AtsCreateNotesRequestDtoSourceValue$Outbound,
   z.ZodTypeDef,
   AtsCreateNotesRequestDtoSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => AtsCreateNotesRequestDto4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => AtsCreateNotesRequestDto4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function atsCreateNotesRequestDtoSourceValueToJSON(
   atsCreateNotesRequestDtoSourceValue: AtsCreateNotesRequestDtoSourceValue,
@@ -130,7 +133,9 @@ export const AtsCreateNotesRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   AtsCreateNotesRequestDtoValueOpen
-> = openEnums.outboundSchema(AtsCreateNotesRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AtsCreateNotesRequestDtoValue)
+);
 
 /** @internal */
 export type Visibility$Outbound = {
@@ -150,22 +155,24 @@ export const Visibility$outboundSchema: z.ZodType<
   Visibility$Outbound,
   z.ZodTypeDef,
   Visibility
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => AtsCreateNotesRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AtsCreateNotesRequestDtoValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => AtsCreateNotesRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AtsCreateNotesRequestDtoValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function visibilityToJSON(visibility: Visibility): string {
   return JSON.stringify(Visibility$outboundSchema.parse(visibility));
@@ -184,16 +191,18 @@ export const AtsCreateNotesRequestDto$outboundSchema: z.ZodType<
   AtsCreateNotesRequestDto$Outbound,
   z.ZodTypeDef,
   AtsCreateNotesRequestDto
-> = z.object({
-  authorId: z.nullable(z.string()).optional(),
-  content: z.nullable(z.array(NoteContentApiModel$outboundSchema)).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  visibility: z.nullable(z.lazy(() => Visibility$outboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    authorId: "author_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authorId: z.nullable(z.string()).optional(),
+    content: z.nullable(z.array(NoteContentApiModel$outboundSchema)).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    visibility: z.nullable(z.lazy(() => Visibility$outboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      authorId: "author_id",
+    });
+  })
+);
 
 export function atsCreateNotesRequestDtoToJSON(
   atsCreateNotesRequestDto: AtsCreateNotesRequestDto,

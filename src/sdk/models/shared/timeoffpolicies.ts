@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -159,7 +159,7 @@ export const TimeOffPolicies4$inboundSchema: z.ZodType<
   TimeOffPolicies4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function timeOffPolicies4FromJSON(
   jsonString: string,
@@ -176,13 +176,15 @@ export const TimeOffPoliciesSourceValue$inboundSchema: z.ZodType<
   TimeOffPoliciesSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TimeOffPolicies4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TimeOffPolicies4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function timeOffPoliciesSourceValueFromJSON(
   jsonString: string,
@@ -199,29 +201,33 @@ export const TimeOffPoliciesValue$inboundSchema: z.ZodType<
   TimeOffPoliciesValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TimeOffPoliciesValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TimeOffPoliciesValue)
+);
 
 /** @internal */
 export const DurationUnit$inboundSchema: z.ZodType<
   DurationUnit,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TimeOffPolicies4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TimeOffPoliciesValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TimeOffPolicies4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TimeOffPoliciesValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function durationUnitFromJSON(
   jsonString: string,
@@ -238,7 +244,7 @@ export const TimeOffPoliciesSchemas4$inboundSchema: z.ZodType<
   TimeOffPoliciesSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function timeOffPoliciesSchemas4FromJSON(
   jsonString: string,
@@ -255,13 +261,15 @@ export const TimeOffPoliciesSchemasSourceValue$inboundSchema: z.ZodType<
   TimeOffPoliciesSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TimeOffPoliciesSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TimeOffPoliciesSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function timeOffPoliciesSchemasSourceValueFromJSON(
   jsonString: string,
@@ -278,29 +286,33 @@ export const TimeOffPoliciesSchemasValue$inboundSchema: z.ZodType<
   TimeOffPoliciesSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TimeOffPoliciesSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TimeOffPoliciesSchemasValue)
+);
 
 /** @internal */
 export const TimeOffPoliciesType$inboundSchema: z.ZodType<
   TimeOffPoliciesType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TimeOffPoliciesSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TimeOffPoliciesSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TimeOffPoliciesSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TimeOffPoliciesSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function timeOffPoliciesTypeFromJSON(
   jsonString: string,
@@ -317,29 +329,32 @@ export const TimeOffPolicies$inboundSchema: z.ZodType<
   TimeOffPolicies,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.nullable(z.string()).optional(),
-  duration_unit: z.nullable(z.lazy(() => DurationUnit$inboundSchema))
-    .optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  reasons: z.nullable(z.array(Reason$inboundSchema)).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => TimeOffPoliciesType$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "duration_unit": "durationUnit",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    duration_unit: z.nullable(z.lazy(() => DurationUnit$inboundSchema))
+      .optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    reasons: z.nullable(z.array(Reason$inboundSchema)).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => TimeOffPoliciesType$inboundSchema))
+      .optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "duration_unit": "durationUnit",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function timeOffPoliciesFromJSON(
   jsonString: string,

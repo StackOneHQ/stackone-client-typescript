@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -53,17 +53,20 @@ export const StackoneCheckPermissionsRequest$outboundSchema: z.ZodType<
   StackoneCheckPermissionsRequest$Outbound,
   z.ZodTypeDef,
   StackoneCheckPermissionsRequest
-> = z.object({
-  checkPermissionsRequestDto: shared.CheckPermissionsRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    checkPermissionsRequestDto: "CheckPermissionsRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    checkPermissionsRequestDto:
+      shared.CheckPermissionsRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      checkPermissionsRequestDto: "CheckPermissionsRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function stackoneCheckPermissionsRequestToJSON(
   stackoneCheckPermissionsRequest: StackoneCheckPermissionsRequest,
@@ -80,22 +83,24 @@ export const StackoneCheckPermissionsResponse$inboundSchema: z.ZodType<
   StackoneCheckPermissionsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  CheckPermissionsResponse: shared.CheckPermissionsResponse$inboundSchema
-    .optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "CheckPermissionsResponse": "checkPermissionsResponse",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    CheckPermissionsResponse: shared.CheckPermissionsResponse$inboundSchema
+      .optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "CheckPermissionsResponse": "checkPermissionsResponse",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneCheckPermissionsResponseFromJSON(
   jsonString: string,

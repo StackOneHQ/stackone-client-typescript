@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,10 +40,12 @@ export const StackoneGetProviderLogRequest$outboundSchema: z.ZodType<
   StackoneGetProviderLogRequest$Outbound,
   z.ZodTypeDef,
   StackoneGetProviderLogRequest
-> = z.object({
-  id: z.string(),
-  requestId: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    requestId: z.string(),
+  })
+);
 
 export function stackoneGetProviderLogRequestToJSON(
   stackoneGetProviderLogRequest: StackoneGetProviderLogRequest,
@@ -60,19 +62,21 @@ export const StackoneGetProviderLogResponse$inboundSchema: z.ZodType<
   StackoneGetProviderLogResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneGetProviderLogResponseFromJSON(
   jsonString: string,

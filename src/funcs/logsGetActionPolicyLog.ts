@@ -8,9 +8,8 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -30,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Get Action Policy Log
  *
  * @remarks
- * Returns the runtime policy decision recorded for an action run: the rules that decided, the version each was at when it decided, the level that decided, the acting principal, and anything a monitored rule observed. Available when the policy layer decided the call; a log row whose `policy_result` is `not_evaluated` has none.
+ * Returns the runtime policy decision recorded for an action run: the rules that decided, the version each was at when it decided, the level that decided, the acting principal, and anything an observing rule recorded. Available when the policy layer decided the call; a log row whose `policy_result` is `not_evaluated` has none.
  *
  * If set, this operation will use {@link Security.password} from the global security.
  */
@@ -118,7 +117,14 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/logs/actions/{actionRunId}/policy")(pathParams);
+  const pathResult = encodePath(
+    "/logs/actions/{actionRunId}/policy",
+    pathParams,
+  );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const headers = new Headers(compactMap({
     Accept: "application/json",

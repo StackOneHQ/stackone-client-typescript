@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -97,14 +97,16 @@ export const MarketingListEmailTemplatesQueryParamFilter$outboundSchema:
     MarketingListEmailTemplatesQueryParamFilter$Outbound,
     z.ZodTypeDef,
     MarketingListEmailTemplatesQueryParamFilter
-  > = z.object({
-    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      updatedAfter: "updated_after",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        updatedAfter: "updated_after",
+      });
+    })
+  );
 
 export function marketingListEmailTemplatesQueryParamFilterToJSON(
   marketingListEmailTemplatesQueryParamFilter:
@@ -139,27 +141,30 @@ export const MarketingListEmailTemplatesRequest$outboundSchema: z.ZodType<
   MarketingListEmailTemplatesRequest$Outbound,
   z.ZodTypeDef,
   MarketingListEmailTemplatesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => MarketingListEmailTemplatesQueryParamFilter$outboundSchema),
-  ).optional(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => MarketingListEmailTemplatesQueryParamFilter$outboundSchema),
+    ).optional(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function marketingListEmailTemplatesRequestToJSON(
   marketingListEmailTemplatesRequest: MarketingListEmailTemplatesRequest,
@@ -176,22 +181,24 @@ export const MarketingListEmailTemplatesResponse$inboundSchema: z.ZodType<
   MarketingListEmailTemplatesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  EmailTemplatesPaginated: shared.EmailTemplatesPaginated$inboundSchema
-    .optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "EmailTemplatesPaginated": "emailTemplatesPaginated",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    EmailTemplatesPaginated: shared.EmailTemplatesPaginated$inboundSchema
+      .optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "EmailTemplatesPaginated": "emailTemplatesPaginated",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function marketingListEmailTemplatesResponseFromJSON(
   jsonString: string,

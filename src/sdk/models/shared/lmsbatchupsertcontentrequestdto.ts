@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   LmsUpsertContentRequestDto,
   LmsUpsertContentRequestDto$Outbound,
@@ -26,9 +27,11 @@ export const LmsBatchUpsertContentRequestDto$outboundSchema: z.ZodType<
   LmsBatchUpsertContentRequestDto$Outbound,
   z.ZodTypeDef,
   LmsBatchUpsertContentRequestDto
-> = z.object({
-  items: z.array(LmsUpsertContentRequestDto$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    items: z.array(LmsUpsertContentRequestDto$outboundSchema),
+  })
+);
 
 export function lmsBatchUpsertContentRequestDtoToJSON(
   lmsBatchUpsertContentRequestDto: LmsBatchUpsertContentRequestDto,

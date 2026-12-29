@@ -31,7 +31,7 @@ import { Result } from "../sdk/types/fp.js";
  * Get Logs Stats Aggregate
  *
  * @remarks
- * Returns aggregated log metrics — request volume, error counts, and latency — optionally grouped by one or more dimensions and bucketed into time intervals. Use for dashboards and trends instead of listing individual rows.
+ * Returns aggregated log metrics — request volume, error counts, and latency — optionally grouped by one or more dimensions and bucketed into time intervals. Use for dashboards and trends instead of listing individual rows. Buckets grouped by `account_secure_id` also carry `account_name`: the account label, else the name the provider gave the account, else its account id; `null` for a bucket with no account id.
  *
  * If set, this operation will use {@link Security.password} from the global security.
  */

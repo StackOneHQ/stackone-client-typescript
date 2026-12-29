@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -86,7 +86,7 @@ export type Answer = {
 
 /** @internal */
 export const Answer4$inboundSchema: z.ZodType<Answer4, z.ZodTypeDef, unknown> =
-  z.object({});
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function answer4FromJSON(
   jsonString: string,
@@ -103,13 +103,15 @@ export const AnswerSourceValue$inboundSchema: z.ZodType<
   AnswerSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Answer4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Answer4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function answerSourceValueFromJSON(
   jsonString: string,
@@ -126,29 +128,31 @@ export const AnswerValue$inboundSchema: z.ZodType<
   AnswerValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AnswerValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AnswerValue));
 
 /** @internal */
 export const AnswerType$inboundSchema: z.ZodType<
   AnswerType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Answer4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(AnswerValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Answer4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(AnswerValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function answerTypeFromJSON(
   jsonString: string,
@@ -161,17 +165,19 @@ export function answerTypeFromJSON(
 }
 
 /** @internal */
-export const Answer$inboundSchema: z.ZodType<Answer, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    type: z.nullable(z.lazy(() => AnswerType$inboundSchema)).optional(),
-    values: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "remote_id": "remoteId",
-    });
-  });
+export const Answer$inboundSchema: z.ZodType<Answer, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      type: z.nullable(z.lazy(() => AnswerType$inboundSchema)).optional(),
+      values: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "remote_id": "remoteId",
+      });
+    })
+  );
 
 export function answerFromJSON(
   jsonString: string,

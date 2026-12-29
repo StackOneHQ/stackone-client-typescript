@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { RawResponse, RawResponse$inboundSchema } from "./rawresponse.js";
@@ -60,14 +60,18 @@ export type MessagingConversationResult = {
 /** @internal */
 export const MessagingConversationResult2$inboundSchema: z.ZodNativeEnum<
   typeof MessagingConversationResult2
-> = z.nativeEnum(MessagingConversationResult2);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(MessagingConversationResult2)
+);
 
 /** @internal */
 export const MessagingConversationResultPrivate$inboundSchema: z.ZodType<
   MessagingConversationResultPrivate,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), MessagingConversationResult2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), MessagingConversationResult2$inboundSchema])
+);
 
 export function messagingConversationResultPrivateFromJSON(
   jsonString: string,
@@ -85,27 +89,29 @@ export const MessagingConversationResultData$inboundSchema: z.ZodType<
   MessagingConversationResultData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  last_message_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  name: z.nullable(z.string()).optional(),
-  participants: z.nullable(z.array(z.string())).optional(),
-  private: z.nullable(
-    z.union([z.boolean(), MessagingConversationResult2$inboundSchema]),
-  ).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "last_message_at": "lastMessageAt",
-    "remote_id": "remoteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    last_message_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    name: z.nullable(z.string()).optional(),
+    participants: z.nullable(z.array(z.string())).optional(),
+    private: z.nullable(
+      z.union([z.boolean(), MessagingConversationResult2$inboundSchema]),
+    ).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "last_message_at": "lastMessageAt",
+      "remote_id": "remoteId",
+    });
+  })
+);
 
 export function messagingConversationResultDataFromJSON(
   jsonString: string,
@@ -122,11 +128,14 @@ export const MessagingConversationResult$inboundSchema: z.ZodType<
   MessagingConversationResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.lazy(() => MessagingConversationResultData$inboundSchema))
-    .optional(),
-  raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(
+      z.lazy(() => MessagingConversationResultData$inboundSchema),
+    ).optional(),
+    raw: z.nullable(z.array(RawResponse$inboundSchema)).optional(),
+  })
+);
 
 export function messagingConversationResultFromJSON(
   jsonString: string,

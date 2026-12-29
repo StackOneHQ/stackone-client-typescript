@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ActionsMeta, ActionsMeta$inboundSchema } from "./actionsmeta.js";
@@ -24,10 +24,12 @@ export const ActionsMetaPaginated$inboundSchema: z.ZodType<
   ActionsMetaPaginated,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.array(ActionsMeta$inboundSchema)).optional(),
-  next: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.array(ActionsMeta$inboundSchema)).optional(),
+    next: z.nullable(z.string()).optional(),
+  })
+);
 
 export function actionsMetaPaginatedFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import {
   CandidateEmail,
   CandidateEmail$Outbound,
@@ -119,35 +120,37 @@ export const AtsUpdateCandidateRequestDto$outboundSchema: z.ZodType<
   AtsUpdateCandidateRequestDto$Outbound,
   z.ZodTypeDef,
   AtsUpdateCandidateRequestDto
-> = z.object({
-  applicationIds: z.nullable(z.array(z.string())).optional(),
-  company: z.nullable(z.string()).optional(),
-  country: z.nullable(z.string()).optional(),
-  customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
-  email: z.nullable(z.string()).optional(),
-  emails: z.nullable(z.array(CandidateEmail$outboundSchema)).optional(),
-  firstName: z.nullable(z.string()).optional(),
-  hiredAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  lastName: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  phone: z.nullable(z.string()).optional(),
-  phoneNumbers: z.nullable(z.array(PhoneNumber$outboundSchema)).optional(),
-  socialLinks: z.nullable(z.array(SocialLink$outboundSchema)).optional(),
-  title: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    applicationIds: "application_ids",
-    customFields: "custom_fields",
-    firstName: "first_name",
-    hiredAt: "hired_at",
-    lastName: "last_name",
-    phoneNumbers: "phone_numbers",
-    socialLinks: "social_links",
-    unifiedCustomFields: "unified_custom_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    applicationIds: z.nullable(z.array(z.string())).optional(),
+    company: z.nullable(z.string()).optional(),
+    country: z.nullable(z.string()).optional(),
+    customFields: z.nullable(z.array(CustomFields$outboundSchema)).optional(),
+    email: z.nullable(z.string()).optional(),
+    emails: z.nullable(z.array(CandidateEmail$outboundSchema)).optional(),
+    firstName: z.nullable(z.string()).optional(),
+    hiredAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    lastName: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    phone: z.nullable(z.string()).optional(),
+    phoneNumbers: z.nullable(z.array(PhoneNumber$outboundSchema)).optional(),
+    socialLinks: z.nullable(z.array(SocialLink$outboundSchema)).optional(),
+    title: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      applicationIds: "application_ids",
+      customFields: "custom_fields",
+      firstName: "first_name",
+      hiredAt: "hired_at",
+      lastName: "last_name",
+      phoneNumbers: "phone_numbers",
+      socialLinks: "social_links",
+      unifiedCustomFields: "unified_custom_fields",
+    });
+  })
+);
 
 export function atsUpdateCandidateRequestDtoToJSON(
   atsUpdateCandidateRequestDto: AtsUpdateCandidateRequestDto,

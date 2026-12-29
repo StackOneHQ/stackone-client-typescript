@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -53,17 +53,20 @@ export const LmsUpsertContentRequest$outboundSchema: z.ZodType<
   LmsUpsertContentRequest$Outbound,
   z.ZodTypeDef,
   LmsUpsertContentRequest
-> = z.object({
-  lmsUpsertContentRequestDto: shared.LmsUpsertContentRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    lmsUpsertContentRequestDto: "LmsUpsertContentRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    lmsUpsertContentRequestDto:
+      shared.LmsUpsertContentRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      lmsUpsertContentRequestDto: "LmsUpsertContentRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function lmsUpsertContentRequestToJSON(
   lmsUpsertContentRequest: LmsUpsertContentRequest,
@@ -78,21 +81,23 @@ export const LmsUpsertContentResponse$inboundSchema: z.ZodType<
   LmsUpsertContentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  UpsertResult: shared.UpsertResult$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "UpsertResult": "upsertResult",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    UpsertResult: shared.UpsertResult$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "UpsertResult": "upsertResult",
+    });
+  })
+);
 
 export function lmsUpsertContentResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,21 +40,23 @@ export const AtsJobHiringTeam$inboundSchema: z.ZodType<
   AtsJobHiringTeam,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  email: z.nullable(z.string()).optional(),
-  first_name: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  remote_user_id: z.nullable(z.string()).optional(),
-  role: z.nullable(z.string()).optional(),
-  user_id: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "remote_user_id": "remoteUserId",
-    "user_id": "userId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.nullable(z.string()).optional(),
+    first_name: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    remote_user_id: z.nullable(z.string()).optional(),
+    role: z.nullable(z.string()).optional(),
+    user_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "remote_user_id": "remoteUserId",
+      "user_id": "userId",
+    });
+  })
+);
 /** @internal */
 export type AtsJobHiringTeam$Outbound = {
   email?: string | null | undefined;
@@ -70,21 +72,23 @@ export const AtsJobHiringTeam$outboundSchema: z.ZodType<
   AtsJobHiringTeam$Outbound,
   z.ZodTypeDef,
   AtsJobHiringTeam
-> = z.object({
-  email: z.nullable(z.string()).optional(),
-  firstName: z.nullable(z.string()).optional(),
-  lastName: z.nullable(z.string()).optional(),
-  remoteUserId: z.nullable(z.string()).optional(),
-  role: z.nullable(z.string()).optional(),
-  userId: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    lastName: "last_name",
-    remoteUserId: "remote_user_id",
-    userId: "user_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.nullable(z.string()).optional(),
+    firstName: z.nullable(z.string()).optional(),
+    lastName: z.nullable(z.string()).optional(),
+    remoteUserId: z.nullable(z.string()).optional(),
+    role: z.nullable(z.string()).optional(),
+    userId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      lastName: "last_name",
+      remoteUserId: "remote_user_id",
+      userId: "user_id",
+    });
+  })
+);
 
 export function atsJobHiringTeamToJSON(
   atsJobHiringTeam: AtsJobHiringTeam,

@@ -469,7 +469,7 @@ run();
 
 ## rpcActionSynced
 
-Returns previously synced data for an action, read from the Data Sync index rather than the provider. Responds with a refusal when no sync can be selected to serve the read.
+Returns previously synced data for an action, read from the Data Sync index rather than the provider. Name several syncs in `sync_ids` to read them as one page on flat reads. Responds with a 200 refusal payload when no sync can be selected (except an unknown `sync_id`, which returns `400`). On `nested_items` reads, nested runtime errors return standard HTTP errors (`400`, `404`, `410`, `413`, `503`) with a machine-readable `errorCode`.
 
 ### Example Usage
 
@@ -495,11 +495,14 @@ async function run() {
           },
         },
       },
+      driveId: "b!-RIj2DuyvEyV1T4NlOaMHk8XkS_I8MdFlUCq1BlcjgmhRfAj3-Z8RY2VpuvV_tpd",
       filter: {
         "match": {
           "description": "onboarding",
         },
       },
+      folderId: "01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+      nestedItems: true,
       search: "onboarding safety",
       sort: [
         {
@@ -511,6 +514,10 @@ async function run() {
         "email",
       ],
       syncId: "sch_01J8Z3Q4",
+      syncIds: [
+        "sch_01J8Z3Q4",
+        "sch_01J8Z3Q5",
+      ],
     },
     pageSize: 25,
     skip: 0,
@@ -550,11 +557,14 @@ async function run() {
           },
         },
       },
+      driveId: "b!-RIj2DuyvEyV1T4NlOaMHk8XkS_I8MdFlUCq1BlcjgmhRfAj3-Z8RY2VpuvV_tpd",
       filter: {
         "match": {
           "description": "onboarding",
         },
       },
+      folderId: "01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+      nestedItems: true,
       search: "onboarding safety",
       sort: [
         {
@@ -566,6 +576,10 @@ async function run() {
         "email",
       ],
       syncId: "sch_01J8Z3Q4",
+      syncIds: [
+        "sch_01J8Z3Q4",
+        "sch_01J8Z3Q5",
+      ],
     },
     pageSize: 25,
     skip: 0,
@@ -596,21 +610,27 @@ run();
 
 ### Errors
 
-| Error Type                         | Status Code                        | Content Type                       |
-| ---------------------------------- | ---------------------------------- | ---------------------------------- |
-| errors.BadRequestResponse          | 400                                | application/json                   |
-| errors.UnauthorizedResponse        | 401                                | application/json                   |
-| errors.ForbiddenResponse           | 403                                | application/json                   |
-| errors.NotFoundResponse            | 404                                | application/json                   |
-| errors.RequestTimedOutResponse     | 408                                | application/json                   |
-| errors.ConflictResponse            | 409                                | application/json                   |
-| errors.PreconditionFailedResponse  | 412                                | application/json                   |
-| errors.UnprocessableEntityResponse | 422                                | application/json                   |
-| errors.TooManyRequestsResponse     | 429                                | application/json                   |
-| errors.InternalServerErrorResponse | 500                                | application/json                   |
-| errors.NotImplementedResponse      | 501                                | application/json                   |
-| errors.BadGatewayResponse          | 502                                | application/json                   |
-| errors.SDKError                    | 4XX, 5XX                           | \*/\*                              |
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| errors.ActionsSyncedBadRequestError         | 400                                         | application/json                            |
+| errors.BadRequestResponse1                  | 400                                         | application/json                            |
+| errors.UnauthorizedResponse                 | 401                                         | application/json                            |
+| errors.ForbiddenResponse                    | 403                                         | application/json                            |
+| errors.ActionsSyncedNotFoundError           | 404                                         | application/json                            |
+| errors.NotFoundResponse1                    | 404                                         | application/json                            |
+| errors.RequestTimedOutResponse              | 408                                         | application/json                            |
+| errors.ConflictResponse                     | 409                                         | application/json                            |
+| errors.ActionsSyncedCursorExpiredError      | 410                                         | application/json                            |
+| errors.PreconditionFailedResponse           | 412                                         | application/json                            |
+| errors.ActionsSyncedDriveTooLargeError      | 413                                         | application/json                            |
+| errors.ActionsSyncedRecordTooLargeError     | 413                                         | application/json                            |
+| errors.UnprocessableEntityResponse          | 422                                         | application/json                            |
+| errors.TooManyRequestsResponse              | 429                                         | application/json                            |
+| errors.InternalServerErrorResponse          | 500                                         | application/json                            |
+| errors.NotImplementedResponse               | 501                                         | application/json                            |
+| errors.BadGatewayResponse                   | 502                                         | application/json                            |
+| errors.ActionsSyncedServiceUnavailableError | 503                                         | application/json                            |
+| errors.SDKError                             | 4XX, 5XX                                    | \*/\*                                       |
 
 ## rpcActionSyncedQueryableFields
 

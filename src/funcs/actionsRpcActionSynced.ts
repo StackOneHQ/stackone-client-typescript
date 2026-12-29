@@ -30,7 +30,7 @@ import { Result } from "../sdk/types/fp.js";
  * Read synced action data from the datasync index
  *
  * @remarks
- * Returns previously synced data for an action, read from the Data Sync index rather than the provider. Responds with a refusal when no sync can be selected to serve the read.
+ * Returns previously synced data for an action, read from the Data Sync index rather than the provider. Name several syncs in `sync_ids` to read them as one page on flat reads. Responds with a 200 refusal payload when no sync can be selected (except an unknown `sync_id`, which returns `400`). On `nested_items` reads, nested runtime errors return standard HTTP errors (`400`, `404`, `410`, `413`, `503`) with a machine-readable `errorCode`.
  *
  * If set, this operation will use {@link Security.password} from the global security.
  */
@@ -41,18 +41,21 @@ export function actionsRpcActionSynced(
 ): APIPromise<
   Result<
     operations.StackoneRpcActionSyncedResponse,
-    | errors.BadRequestResponse
+    | errors.StackoneRpcActionSyncedResponseBody
     | errors.UnauthorizedResponse
     | errors.ForbiddenResponse
-    | errors.NotFoundResponse
+    | errors.StackoneRpcActionSyncedActionsResponseBody
     | errors.RequestTimedOutResponse
     | errors.ConflictResponse
+    | errors.ActionsSyncedCursorExpiredError
     | errors.PreconditionFailedResponse
+    | errors.StackoneRpcActionSyncedActionsResponseResponseBody
     | errors.UnprocessableEntityResponse
     | errors.TooManyRequestsResponse
     | errors.InternalServerErrorResponse
     | errors.NotImplementedResponse
     | errors.BadGatewayResponse
+    | errors.ActionsSyncedServiceUnavailableError
     | StackOneError
     | ResponseValidationError
     | ConnectionError
@@ -78,18 +81,21 @@ async function $do(
   [
     Result<
       operations.StackoneRpcActionSyncedResponse,
-      | errors.BadRequestResponse
+      | errors.StackoneRpcActionSyncedResponseBody
       | errors.UnauthorizedResponse
       | errors.ForbiddenResponse
-      | errors.NotFoundResponse
+      | errors.StackoneRpcActionSyncedActionsResponseBody
       | errors.RequestTimedOutResponse
       | errors.ConflictResponse
+      | errors.ActionsSyncedCursorExpiredError
       | errors.PreconditionFailedResponse
+      | errors.StackoneRpcActionSyncedActionsResponseResponseBody
       | errors.UnprocessableEntityResponse
       | errors.TooManyRequestsResponse
       | errors.InternalServerErrorResponse
       | errors.NotImplementedResponse
       | errors.BadGatewayResponse
+      | errors.ActionsSyncedServiceUnavailableError
       | StackOneError
       | ResponseValidationError
       | ConnectionError
@@ -119,6 +125,7 @@ async function $do(
   const path = pathToFunc("/actions/rpc/synced")();
 
   const query = encodeFormQuery({
+    "next": payload.next,
     "page_size": payload.page_size,
     "skip": payload.skip,
   });
@@ -194,18 +201,21 @@ async function $do(
 
   const [result] = await M.match<
     operations.StackoneRpcActionSyncedResponse,
-    | errors.BadRequestResponse
+    | errors.StackoneRpcActionSyncedResponseBody
     | errors.UnauthorizedResponse
     | errors.ForbiddenResponse
-    | errors.NotFoundResponse
+    | errors.StackoneRpcActionSyncedActionsResponseBody
     | errors.RequestTimedOutResponse
     | errors.ConflictResponse
+    | errors.ActionsSyncedCursorExpiredError
     | errors.PreconditionFailedResponse
+    | errors.StackoneRpcActionSyncedActionsResponseResponseBody
     | errors.UnprocessableEntityResponse
     | errors.TooManyRequestsResponse
     | errors.InternalServerErrorResponse
     | errors.NotImplementedResponse
     | errors.BadGatewayResponse
+    | errors.ActionsSyncedServiceUnavailableError
     | StackOneError
     | ResponseValidationError
     | ConnectionError
@@ -218,20 +228,29 @@ async function $do(
     M.json(200, operations.StackoneRpcActionSyncedResponse$inboundSchema, {
       key: "oneOf",
     }),
-    M.jsonErr(400, errors.BadRequestResponse$inboundSchema),
+    M.jsonErr(400, errors.StackoneRpcActionSyncedResponseBody$inboundSchema),
     M.jsonErr(401, errors.UnauthorizedResponse$inboundSchema),
     M.jsonErr(403, errors.ForbiddenResponse$inboundSchema),
-    M.jsonErr(404, errors.NotFoundResponse$inboundSchema),
+    M.jsonErr(
+      404,
+      errors.StackoneRpcActionSyncedActionsResponseBody$inboundSchema,
+    ),
     M.jsonErr(408, errors.RequestTimedOutResponse$inboundSchema, {
       hdrs: true,
     }),
     M.jsonErr(409, errors.ConflictResponse$inboundSchema),
+    M.jsonErr(410, errors.ActionsSyncedCursorExpiredError$inboundSchema),
     M.jsonErr(412, errors.PreconditionFailedResponse$inboundSchema),
+    M.jsonErr(
+      413,
+      errors.StackoneRpcActionSyncedActionsResponseResponseBody$inboundSchema,
+    ),
     M.jsonErr(422, errors.UnprocessableEntityResponse$inboundSchema),
     M.jsonErr(429, errors.TooManyRequestsResponse$inboundSchema),
     M.jsonErr(500, errors.InternalServerErrorResponse$inboundSchema),
     M.jsonErr(501, errors.NotImplementedResponse$inboundSchema),
     M.jsonErr(502, errors.BadGatewayResponse$inboundSchema),
+    M.jsonErr(503, errors.ActionsSyncedServiceUnavailableError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

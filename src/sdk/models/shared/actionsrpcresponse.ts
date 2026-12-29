@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -43,7 +43,9 @@ export const ActionsRpcResponseData$inboundSchema: z.ZodType<
   ActionsRpcResponseData,
   z.ZodTypeDef,
   unknown
-> = z.union([z.record(z.any()), z.array(z.record(z.any()))]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.record(z.any()), z.array(z.record(z.any()))])
+);
 
 export function actionsRpcResponseDataFromJSON(
   jsonString: string,
@@ -60,19 +62,21 @@ export const ActionsRpcResponse$inboundSchema: z.ZodType<
   ActionsRpcResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: z.nullable(z.union([z.record(z.any()), z.array(z.record(z.any()))]))
-    .optional(),
-  message: z.nullable(z.string()).optional(),
-  next: z.nullable(z.string()).optional(),
-  session_id: z.nullable(z.string()).optional(),
-  submitted_at: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "session_id": "sessionId",
-    "submitted_at": "submittedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.nullable(z.union([z.record(z.any()), z.array(z.record(z.any()))]))
+      .optional(),
+    message: z.nullable(z.string()).optional(),
+    next: z.nullable(z.string()).optional(),
+    session_id: z.nullable(z.string()).optional(),
+    submitted_at: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "session_id": "sessionId",
+      "submitted_at": "submittedAt",
+    });
+  })
+);
 
 export function actionsRpcResponseFromJSON(
   jsonString: string,

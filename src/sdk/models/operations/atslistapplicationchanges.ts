@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -90,8 +90,8 @@ export type AtsListApplicationChangesResponse = {
 };
 
 /** @internal */
-export const ChangeType$outboundSchema: z.ZodNativeEnum<typeof ChangeType> = z
-  .nativeEnum(ChangeType);
+export const ChangeType$outboundSchema: z.ZodNativeEnum<typeof ChangeType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ChangeType));
 
 /** @internal */
 export type AtsListApplicationChangesQueryParamFilter$Outbound = {
@@ -105,16 +105,18 @@ export const AtsListApplicationChangesQueryParamFilter$outboundSchema:
     AtsListApplicationChangesQueryParamFilter$Outbound,
     z.ZodTypeDef,
     AtsListApplicationChangesQueryParamFilter
-  > = z.object({
-    changeType: z.nullable(ChangeType$outboundSchema).optional(),
-    createdAfter: z.nullable(z.date().transform(v => v.toISOString()))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      changeType: "change_type",
-      createdAfter: "created_after",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      changeType: z.nullable(ChangeType$outboundSchema).optional(),
+      createdAfter: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        changeType: "change_type",
+        createdAfter: "created_after",
+      });
+    })
+  );
 
 export function atsListApplicationChangesQueryParamFilterToJSON(
   atsListApplicationChangesQueryParamFilter:
@@ -148,25 +150,27 @@ export const AtsListApplicationChangesRequest$outboundSchema: z.ZodType<
   AtsListApplicationChangesRequest$Outbound,
   z.ZodTypeDef,
   AtsListApplicationChangesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => AtsListApplicationChangesQueryParamFilter$outboundSchema),
-  ).optional(),
-  id: z.string(),
-  next: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => AtsListApplicationChangesQueryParamFilter$outboundSchema),
+    ).optional(),
+    id: z.string(),
+    next: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function atsListApplicationChangesRequestToJSON(
   atsListApplicationChangesRequest: AtsListApplicationChangesRequest,
@@ -183,22 +187,24 @@ export const AtsListApplicationChangesResponse$inboundSchema: z.ZodType<
   AtsListApplicationChangesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ApplicationChangesPaginated: shared.ApplicationChangesPaginated$inboundSchema
-    .optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ApplicationChangesPaginated": "applicationChangesPaginated",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ApplicationChangesPaginated: shared
+      .ApplicationChangesPaginated$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ApplicationChangesPaginated": "applicationChangesPaginated",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function atsListApplicationChangesResponseFromJSON(
   jsonString: string,

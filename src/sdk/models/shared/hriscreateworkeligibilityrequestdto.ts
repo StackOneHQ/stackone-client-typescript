@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import {
@@ -1686,7 +1687,7 @@ export const HrisCreateWorkEligibilityRequestDtoSchemasDocument4$outboundSchema:
     HrisCreateWorkEligibilityRequestDtoSchemasDocument4$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemasDocument4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateWorkEligibilityRequestDtoSchemasDocument4ToJSON(
   hrisCreateWorkEligibilityRequestDtoSchemasDocument4:
@@ -1713,15 +1714,17 @@ export const HrisCreateWorkEligibilityRequestDtoSchemasDocumentSourceValue$outbo
     HrisCreateWorkEligibilityRequestDtoSchemasDocumentSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemasDocumentSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateWorkEligibilityRequestDtoSchemasDocument4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateWorkEligibilityRequestDtoSchemasDocument4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateWorkEligibilityRequestDtoSchemasDocumentSourceValueToJSON(
   hrisCreateWorkEligibilityRequestDtoSchemasDocumentSourceValue:
@@ -1752,24 +1755,26 @@ export const HrisCreateWorkEligibilityRequestDtoCategory$outboundSchema:
     HrisCreateWorkEligibilityRequestDtoCategory$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoCategory
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateWorkEligibilityRequestDtoSchemasDocument4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateWorkEligibilityRequestDtoSchemasDocument4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateWorkEligibilityRequestDtoCategoryToJSON(
   hrisCreateWorkEligibilityRequestDtoCategory:
@@ -1792,7 +1797,7 @@ export const HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4$outbo
     HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4ToJSON(
   hrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4:
@@ -1818,15 +1823,17 @@ export const HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormatSourceV
     HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormatSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormatSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() =>
-      HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4$outboundSchema
-    ),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() =>
+        HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4$outboundSchema
+      ),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormatSourceValueToJSON(
   hrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormatSourceValue:
@@ -1846,8 +1853,10 @@ export const HrisCreateWorkEligibilityRequestDtoSchemasDocumentValue$outboundSch
     string,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemasDocumentValueOpen
-  > = openEnums.outboundSchema(
-    HrisCreateWorkEligibilityRequestDtoSchemasDocumentValue,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      HrisCreateWorkEligibilityRequestDtoSchemasDocumentValue,
+    )
   );
 
 /** @internal */
@@ -1869,26 +1878,28 @@ export const HrisCreateWorkEligibilityRequestDtoFileFormat$outboundSchema:
     HrisCreateWorkEligibilityRequestDtoFileFormat$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoFileFormat
-  > = z.object({
-    sourceValue: z.nullable(
-      z.union([
-        z.string(),
-        z.number(),
-        z.boolean(),
-        z.lazy(() =>
-          HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4$outboundSchema
-        ),
-        z.array(z.any()),
-      ]),
-    ).optional(),
-    value: z.nullable(
-      HrisCreateWorkEligibilityRequestDtoSchemasDocumentValue$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sourceValue: "source_value",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      sourceValue: z.nullable(
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.lazy(() =>
+            HrisCreateWorkEligibilityRequestDtoSchemasDocumentFileFormat4$outboundSchema
+          ),
+          z.array(z.any()),
+        ]),
+      ).optional(),
+      value: z.nullable(
+        HrisCreateWorkEligibilityRequestDtoSchemasDocumentValue$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        sourceValue: "source_value",
+      });
+    })
+  );
 
 export function hrisCreateWorkEligibilityRequestDtoFileFormatToJSON(
   hrisCreateWorkEligibilityRequestDtoFileFormat:
@@ -1926,31 +1937,35 @@ export const Document$outboundSchema: z.ZodType<
   Document$Outbound,
   z.ZodTypeDef,
   Document
-> = z.object({
-  category: z.nullable(
-    z.lazy(() => HrisCreateWorkEligibilityRequestDtoCategory$outboundSchema),
-  ).optional(),
-  categoryId: z.nullable(z.string()).optional(),
-  contents: z.nullable(z.array(Content$outboundSchema)).optional(),
-  createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  fileFormat: z.nullable(
-    z.lazy(() => HrisCreateWorkEligibilityRequestDtoFileFormat$outboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  remoteUrl: z.nullable(z.string()).optional(),
-  updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    categoryId: "category_id",
-    createdAt: "created_at",
-    fileFormat: "file_format",
-    remoteId: "remote_id",
-    remoteUrl: "remote_url",
-    updatedAt: "updated_at",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    category: z.nullable(
+      z.lazy(() => HrisCreateWorkEligibilityRequestDtoCategory$outboundSchema),
+    ).optional(),
+    categoryId: z.nullable(z.string()).optional(),
+    contents: z.nullable(z.array(Content$outboundSchema)).optional(),
+    createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    fileFormat: z.nullable(
+      z.lazy(() =>
+        HrisCreateWorkEligibilityRequestDtoFileFormat$outboundSchema
+      ),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    remoteUrl: z.nullable(z.string()).optional(),
+    updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      categoryId: "category_id",
+      createdAt: "created_at",
+      fileFormat: "file_format",
+      remoteId: "remote_id",
+      remoteUrl: "remote_url",
+      updatedAt: "updated_at",
+    });
+  })
+);
 
 export function documentToJSON(document: Document): string {
   return JSON.stringify(Document$outboundSchema.parse(document));
@@ -1964,7 +1979,7 @@ export const HrisCreateWorkEligibilityRequestDto4$outboundSchema: z.ZodType<
   HrisCreateWorkEligibilityRequestDto4$Outbound,
   z.ZodTypeDef,
   HrisCreateWorkEligibilityRequestDto4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateWorkEligibilityRequestDto4ToJSON(
   hrisCreateWorkEligibilityRequestDto4: HrisCreateWorkEligibilityRequestDto4,
@@ -1990,13 +2005,15 @@ export const HrisCreateWorkEligibilityRequestDtoSourceValue$outboundSchema:
     HrisCreateWorkEligibilityRequestDtoSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisCreateWorkEligibilityRequestDto4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => HrisCreateWorkEligibilityRequestDto4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateWorkEligibilityRequestDtoSourceValueToJSON(
   hrisCreateWorkEligibilityRequestDtoSourceValue:
@@ -2014,7 +2031,9 @@ export const HrisCreateWorkEligibilityRequestDtoValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   HrisCreateWorkEligibilityRequestDtoValueOpen
-> = openEnums.outboundSchema(HrisCreateWorkEligibilityRequestDtoValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(HrisCreateWorkEligibilityRequestDtoValue)
+);
 
 /** @internal */
 export type IssuedBy$Outbound = {
@@ -2034,23 +2053,25 @@ export const IssuedBy$outboundSchema: z.ZodType<
   IssuedBy$Outbound,
   z.ZodTypeDef,
   IssuedBy
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisCreateWorkEligibilityRequestDto4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(HrisCreateWorkEligibilityRequestDtoValue$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => HrisCreateWorkEligibilityRequestDto4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(HrisCreateWorkEligibilityRequestDtoValue$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function issuedByToJSON(issuedBy: IssuedBy): string {
   return JSON.stringify(IssuedBy$outboundSchema.parse(issuedBy));
@@ -2065,7 +2086,7 @@ export const HrisCreateWorkEligibilityRequestDtoSchemas4$outboundSchema:
     HrisCreateWorkEligibilityRequestDtoSchemas4$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemas4
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hrisCreateWorkEligibilityRequestDtoSchemas4ToJSON(
   hrisCreateWorkEligibilityRequestDtoSchemas4:
@@ -2092,13 +2113,15 @@ export const HrisCreateWorkEligibilityRequestDtoSchemasSourceValue$outboundSchem
     HrisCreateWorkEligibilityRequestDtoSchemasSourceValue$Outbound,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemasSourceValue
-  > = z.union([
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.lazy(() => HrisCreateWorkEligibilityRequestDtoSchemas4$outboundSchema),
-    z.array(z.any()),
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.lazy(() => HrisCreateWorkEligibilityRequestDtoSchemas4$outboundSchema),
+      z.array(z.any()),
+    ])
+  );
 
 export function hrisCreateWorkEligibilityRequestDtoSchemasSourceValueToJSON(
   hrisCreateWorkEligibilityRequestDtoSchemasSourceValue:
@@ -2117,7 +2140,9 @@ export const HrisCreateWorkEligibilityRequestDtoSchemasValue$outboundSchema:
     string,
     z.ZodTypeDef,
     HrisCreateWorkEligibilityRequestDtoSchemasValueOpen
-  > = openEnums.outboundSchema(HrisCreateWorkEligibilityRequestDtoSchemasValue);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(HrisCreateWorkEligibilityRequestDtoSchemasValue)
+  );
 
 /** @internal */
 export type HrisCreateWorkEligibilityRequestDtoType$Outbound = {
@@ -2137,24 +2162,28 @@ export const HrisCreateWorkEligibilityRequestDtoType$outboundSchema: z.ZodType<
   HrisCreateWorkEligibilityRequestDtoType$Outbound,
   z.ZodTypeDef,
   HrisCreateWorkEligibilityRequestDtoType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => HrisCreateWorkEligibilityRequestDtoSchemas4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(
-    HrisCreateWorkEligibilityRequestDtoSchemasValue$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() =>
+          HrisCreateWorkEligibilityRequestDtoSchemas4$outboundSchema
+        ),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(
+      HrisCreateWorkEligibilityRequestDtoSchemasValue$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function hrisCreateWorkEligibilityRequestDtoTypeToJSON(
   hrisCreateWorkEligibilityRequestDtoType:
@@ -2184,25 +2213,27 @@ export const HrisCreateWorkEligibilityRequestDto$outboundSchema: z.ZodType<
   HrisCreateWorkEligibilityRequestDto$Outbound,
   z.ZodTypeDef,
   HrisCreateWorkEligibilityRequestDto
-> = z.object({
-  document: z.nullable(z.lazy(() => Document$outboundSchema)).optional(),
-  issuedBy: z.nullable(z.lazy(() => IssuedBy$outboundSchema)).optional(),
-  number: z.nullable(z.string()).optional(),
-  passthrough: z.nullable(z.record(z.any())).optional(),
-  subType: z.nullable(z.string()).optional(),
-  type: z.nullable(
-    z.lazy(() => HrisCreateWorkEligibilityRequestDtoType$outboundSchema),
-  ).optional(),
-  validFrom: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  validTo: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    issuedBy: "issued_by",
-    subType: "sub_type",
-    validFrom: "valid_from",
-    validTo: "valid_to",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    document: z.nullable(z.lazy(() => Document$outboundSchema)).optional(),
+    issuedBy: z.nullable(z.lazy(() => IssuedBy$outboundSchema)).optional(),
+    number: z.nullable(z.string()).optional(),
+    passthrough: z.nullable(z.record(z.any())).optional(),
+    subType: z.nullable(z.string()).optional(),
+    type: z.nullable(
+      z.lazy(() => HrisCreateWorkEligibilityRequestDtoType$outboundSchema),
+    ).optional(),
+    validFrom: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    validTo: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      issuedBy: "issued_by",
+      subType: "sub_type",
+      validFrom: "valid_from",
+      validTo: "valid_to",
+    });
+  })
+);
 
 export function hrisCreateWorkEligibilityRequestDtoToJSON(
   hrisCreateWorkEligibilityRequestDto: HrisCreateWorkEligibilityRequestDto,

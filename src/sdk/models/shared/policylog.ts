@@ -4,11 +4,15 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  PolicyLogFaultedSet,
+  PolicyLogFaultedSet$inboundSchema,
+} from "./policylogfaultedset.js";
 import {
   PolicyLogMaskedField,
   PolicyLogMaskedField$inboundSchema,
@@ -26,12 +30,16 @@ import {
   PolicyLogPolicy$inboundSchema,
 } from "./policylogpolicy.js";
 import {
+  PolicyLogRedactedClass,
+  PolicyLogRedactedClass$inboundSchema,
+} from "./policylogredactedclass.js";
+import {
   PolicyLogResolution,
   PolicyLogResolution$inboundSchema,
 } from "./policylogresolution.js";
 
 /**
- * The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but a monitor-mode rule would have refused it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
+ * The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but an observing rule would have blocked it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
  */
 export enum PolicyLogResult {
   Skipped = "skipped",
@@ -42,9 +50,37 @@ export enum PolicyLogResult {
   Error = "error",
 }
 /**
- * The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but a monitor-mode rule would have refused it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
+ * The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but an observing rule would have blocked it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
  */
 export type PolicyLogResultOpen = OpenEnum<typeof PolicyLogResult>;
+
+/**
+ * Why it may not have been enforced. `no-engine`: nothing was available to redact with. `streamed`: the response was streamed, which cannot be rewritten. `engine-skipped`: redaction was skipped, for example over a size limit. `engine-failed`: redaction failed, so the response went back unredacted.
+ */
+export enum PolicyLogReason {
+  NoEngine = "no-engine",
+  Streamed = "streamed",
+  EngineSkipped = "engine-skipped",
+  EngineFailed = "engine-failed",
+}
+/**
+ * Why it may not have been enforced. `no-engine`: nothing was available to redact with. `streamed`: the response was streamed, which cannot be rewritten. `engine-skipped`: redaction was skipped, for example over a size limit. `engine-failed`: redaction failed, so the response went back unredacted.
+ */
+export type PolicyLogReasonOpen = OpenEnum<typeof PolicyLogReason>;
+
+/**
+ * Set when a readPii rule blocked a class that may have reached the caller anyway, alongside `error`
+ */
+export type UnenforcedRedaction = {
+  /**
+   * The blocked classes that went unredacted. Absent when that is not known, which is the case for `no-engine` and `engine-skipped`.
+   */
+  classes?: Array<string> | null | undefined;
+  /**
+   * Why it may not have been enforced. `no-engine`: nothing was available to redact with. `streamed`: the response was streamed, which cannot be rewritten. `engine-skipped`: redaction was skipped, for example over a size limit. `engine-failed`: redaction failed, so the response went back unredacted.
+   */
+  reason: PolicyLogReasonOpen;
+};
 
 export type PolicyLog = {
   /**
@@ -64,6 +100,10 @@ export type PolicyLog = {
    */
   decidedAt: string;
   /**
+   * Every level whose policies could not be evaluated, by question. Absent when none faulted, and on decisions stored before faults were recorded this way.
+   */
+  faultedSets?: Array<PolicyLogFaultedSet> | null | undefined;
+  /**
    * Which narrowing level decided. Absent when nothing was evaluated.
    */
   level?: string | null | undefined;
@@ -72,11 +112,11 @@ export type PolicyLog = {
    */
   maskedFields?: Array<PolicyLogMaskedField> | null | undefined;
   /**
-   * Rules that would have refused had their level been enforcing
+   * Rules that would have blocked the call had their level been enforcing
    */
   observed?: Array<PolicyLogObservation> | null | undefined;
   /**
-   * Fields a monitor-mode rule would have removed, which the caller nonetheless received. The output of a monitored `readField` rollout, kept apart from `masked_fields` so what would have happened is never read as what did. A field an enforcing rule actually removed appears only in `masked_fields`.
+   * Fields an observing rule would have removed, which the caller nonetheless received. The output of an observing `readField` rollout, kept apart from `masked_fields` so what would have happened is never read as what did. A field an enforcing rule actually removed appears only in `masked_fields`.
    */
   observedFields?: Array<PolicyLogObservedField> | null | undefined;
   /**
@@ -84,7 +124,7 @@ export type PolicyLog = {
    */
   policies?: Array<PolicyLogPolicy> | null | undefined;
   /**
-   * The rules that determined the outcome. Empty unless something refused.
+   * The rules that determined the outcome. Empty unless something blocked.
    */
   policyIds: Array<string>;
   /**
@@ -92,13 +132,25 @@ export type PolicyLog = {
    */
   principal?: { [k: string]: any } | null | undefined;
   /**
+   * The classes of personal data redacted from the response, present when `result` is `partial`, or `error` when the read side also failed
+   */
+  redactedClasses?: Array<PolicyLogRedactedClass> | null | undefined;
+  /**
+   * Set when values were redacted without a class: URL values past the check limit are redacted whole, so the response changed even where `redacted_classes` names nothing
+   */
+  redactedUnclassified?: boolean | null | undefined;
+  /**
    * What every level answered, allows included
    */
   resolved?: Array<PolicyLogResolution> | null | undefined;
   /**
-   * The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but a monitor-mode rule would have refused it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
+   * The outcome recorded for the call. `partial` means the call was permitted but a rule removed fields from the response; `monitored` means the call ran unchanged but an observing rule would have blocked it, or would have removed fields from it (see `observed` and `observed_fields`); `error` means the layer could not decide and failed safe.
    */
   result: PolicyLogResultOpen;
+  /**
+   * Set when a readPii rule blocked a class that may have reached the caller anyway, alongside `error`
+   */
+  unenforcedRedaction?: UnenforcedRedaction | null | undefined;
 };
 
 /** @internal */
@@ -106,40 +158,84 @@ export const PolicyLogResult$inboundSchema: z.ZodType<
   PolicyLogResultOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(PolicyLogResult);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PolicyLogResult));
+
+/** @internal */
+export const PolicyLogReason$inboundSchema: z.ZodType<
+  PolicyLogReasonOpen,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PolicyLogReason));
+
+/** @internal */
+export const UnenforcedRedaction$inboundSchema: z.ZodType<
+  UnenforcedRedaction,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    classes: z.nullable(z.array(z.string())).optional(),
+    reason: PolicyLogReason$inboundSchema,
+  })
+);
+
+export function unenforcedRedactionFromJSON(
+  jsonString: string,
+): SafeParseResult<UnenforcedRedaction, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UnenforcedRedaction$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UnenforcedRedaction' from JSON`,
+  );
+}
 
 /** @internal */
 export const PolicyLog$inboundSchema: z.ZodType<
   PolicyLog,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_secure_id: z.string(),
-  action_id: z.string(),
-  action_run_id: z.string(),
-  decided_at: z.string(),
-  level: z.nullable(z.string()).optional(),
-  masked_fields: z.nullable(z.array(PolicyLogMaskedField$inboundSchema))
-    .optional(),
-  observed: z.nullable(z.array(PolicyLogObservation$inboundSchema)).optional(),
-  observed_fields: z.nullable(z.array(PolicyLogObservedField$inboundSchema))
-    .optional(),
-  policies: z.nullable(z.array(PolicyLogPolicy$inboundSchema)).optional(),
-  policy_ids: z.array(z.string()),
-  principal: z.nullable(z.record(z.any())).optional(),
-  resolved: z.nullable(z.array(PolicyLogResolution$inboundSchema)).optional(),
-  result: PolicyLogResult$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "account_secure_id": "accountSecureId",
-    "action_id": "actionId",
-    "action_run_id": "actionRunId",
-    "decided_at": "decidedAt",
-    "masked_fields": "maskedFields",
-    "observed_fields": "observedFields",
-    "policy_ids": "policyIds",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_secure_id: z.string(),
+    action_id: z.string(),
+    action_run_id: z.string(),
+    decided_at: z.string(),
+    faulted_sets: z.nullable(z.array(PolicyLogFaultedSet$inboundSchema))
+      .optional(),
+    level: z.nullable(z.string()).optional(),
+    masked_fields: z.nullable(z.array(PolicyLogMaskedField$inboundSchema))
+      .optional(),
+    observed: z.nullable(z.array(PolicyLogObservation$inboundSchema))
+      .optional(),
+    observed_fields: z.nullable(z.array(PolicyLogObservedField$inboundSchema))
+      .optional(),
+    policies: z.nullable(z.array(PolicyLogPolicy$inboundSchema)).optional(),
+    policy_ids: z.array(z.string()),
+    principal: z.nullable(z.record(z.any())).optional(),
+    redacted_classes: z.nullable(z.array(PolicyLogRedactedClass$inboundSchema))
+      .optional(),
+    redacted_unclassified: z.nullable(z.boolean()).optional(),
+    resolved: z.nullable(z.array(PolicyLogResolution$inboundSchema)).optional(),
+    result: PolicyLogResult$inboundSchema,
+    unenforced_redaction: z.nullable(
+      z.lazy(() => UnenforcedRedaction$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_secure_id": "accountSecureId",
+      "action_id": "actionId",
+      "action_run_id": "actionRunId",
+      "decided_at": "decidedAt",
+      "faulted_sets": "faultedSets",
+      "masked_fields": "maskedFields",
+      "observed_fields": "observedFields",
+      "policy_ids": "policyIds",
+      "redacted_classes": "redactedClasses",
+      "redacted_unclassified": "redactedUnclassified",
+      "unenforced_redaction": "unenforcedRedaction",
+    });
+  })
+);
 
 export function policyLogFromJSON(
   jsonString: string,

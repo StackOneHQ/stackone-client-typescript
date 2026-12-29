@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -109,15 +109,17 @@ export const AtsListApplicationDocumentsQueryParamFilter$outboundSchema:
     AtsListApplicationDocumentsQueryParamFilter$Outbound,
     z.ZodTypeDef,
     AtsListApplicationDocumentsQueryParamFilter
-  > = z.object({
-    type: z.nullable(z.string()).optional(),
-    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      updatedAfter: "updated_after",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: z.nullable(z.string()).optional(),
+      updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        updatedAfter: "updated_after",
+      });
+    })
+  );
 
 export function atsListApplicationDocumentsQueryParamFilterToJSON(
   atsListApplicationDocumentsQueryParamFilter:
@@ -154,30 +156,33 @@ export const AtsListApplicationDocumentsRequest$outboundSchema: z.ZodType<
   AtsListApplicationDocumentsRequest$Outbound,
   z.ZodTypeDef,
   AtsListApplicationDocumentsRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => AtsListApplicationDocumentsQueryParamFilter$outboundSchema),
-  ).optional(),
-  id: z.string(),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  syncToken: z.nullable(z.string()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    pageSize: "page_size",
-    syncToken: "sync_token",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => AtsListApplicationDocumentsQueryParamFilter$outboundSchema),
+    ).optional(),
+    id: z.string(),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    syncToken: z.nullable(z.string()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      pageSize: "page_size",
+      syncToken: "sync_token",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function atsListApplicationDocumentsRequestToJSON(
   atsListApplicationDocumentsRequest: AtsListApplicationDocumentsRequest,
@@ -194,21 +199,24 @@ export const AtsListApplicationDocumentsResponse$inboundSchema: z.ZodType<
   AtsListApplicationDocumentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  AtsDocumentsPaginated: shared.AtsDocumentsPaginated$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "AtsDocumentsPaginated": "atsDocumentsPaginated",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    AtsDocumentsPaginated: shared.AtsDocumentsPaginated$inboundSchema
+      .optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "AtsDocumentsPaginated": "atsDocumentsPaginated",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function atsListApplicationDocumentsResponseFromJSON(
   jsonString: string,

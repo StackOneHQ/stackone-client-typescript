@@ -3,11 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export type Body = string | { [k: string]: any } | Array<number>;
+export type RawResponseBody = string | { [k: string]: any } | Array<number>;
 
 export type ResponseT = { [k: string]: any } | Array<any> | string;
 
@@ -19,25 +19,40 @@ export type RawResponse = {
 };
 
 /** @internal */
-export const Body$inboundSchema: z.ZodType<Body, z.ZodTypeDef, unknown> = z
-  .union([z.string(), z.record(z.any()), z.array(z.number().int())]);
+export const RawResponseBody$inboundSchema: z.ZodType<
+  RawResponseBody,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.string(), z.record(z.any()), z.array(z.number().int())])
+);
 /** @internal */
-export type Body$Outbound = string | { [k: string]: any } | Array<number>;
+export type RawResponseBody$Outbound =
+  | string
+  | { [k: string]: any }
+  | Array<number>;
 
 /** @internal */
-export const Body$outboundSchema: z.ZodType<Body$Outbound, z.ZodTypeDef, Body> =
-  z.union([z.string(), z.record(z.any()), z.array(z.number().int())]);
+export const RawResponseBody$outboundSchema: z.ZodType<
+  RawResponseBody$Outbound,
+  z.ZodTypeDef,
+  RawResponseBody
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.string(), z.record(z.any()), z.array(z.number().int())])
+);
 
-export function bodyToJSON(body: Body): string {
-  return JSON.stringify(Body$outboundSchema.parse(body));
+export function rawResponseBodyToJSON(
+  rawResponseBody: RawResponseBody,
+): string {
+  return JSON.stringify(RawResponseBody$outboundSchema.parse(rawResponseBody));
 }
-export function bodyFromJSON(
+export function rawResponseBodyFromJSON(
   jsonString: string,
-): SafeParseResult<Body, SDKValidationError> {
+): SafeParseResult<RawResponseBody, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Body$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Body' from JSON`,
+    (x) => RawResponseBody$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RawResponseBody' from JSON`,
   );
 }
 
@@ -46,7 +61,9 @@ export const ResponseT$inboundSchema: z.ZodType<
   ResponseT,
   z.ZodTypeDef,
   unknown
-> = z.union([z.record(z.any()), z.array(z.any()), z.string()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.record(z.any()), z.array(z.any()), z.string()])
+);
 /** @internal */
 export type ResponseT$Outbound = { [k: string]: any } | Array<any> | string;
 
@@ -55,7 +72,9 @@ export const ResponseT$outboundSchema: z.ZodType<
   ResponseT$Outbound,
   z.ZodTypeDef,
   ResponseT
-> = z.union([z.record(z.any()), z.array(z.any()), z.string()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.record(z.any()), z.array(z.any()), z.string()])
+);
 
 export function responseToJSON(responseT: ResponseT): string {
   return JSON.stringify(ResponseT$outboundSchema.parse(responseT));
@@ -75,16 +94,18 @@ export const RawResponse$inboundSchema: z.ZodType<
   RawResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  body: z.nullable(
-    z.union([z.string(), z.record(z.any()), z.array(z.number().int())]),
-  ).optional(),
-  method: z.string(),
-  response: z.nullable(
-    z.union([z.record(z.any()), z.array(z.any()), z.string()]),
-  ).optional(),
-  url: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    body: z.nullable(
+      z.union([z.string(), z.record(z.any()), z.array(z.number().int())]),
+    ).optional(),
+    method: z.string(),
+    response: z.nullable(
+      z.union([z.record(z.any()), z.array(z.any()), z.string()]),
+    ).optional(),
+    url: z.string(),
+  })
+);
 /** @internal */
 export type RawResponse$Outbound = {
   body?: string | { [k: string]: any } | Array<number> | null | undefined;
@@ -98,16 +119,18 @@ export const RawResponse$outboundSchema: z.ZodType<
   RawResponse$Outbound,
   z.ZodTypeDef,
   RawResponse
-> = z.object({
-  body: z.nullable(
-    z.union([z.string(), z.record(z.any()), z.array(z.number().int())]),
-  ).optional(),
-  method: z.string(),
-  response: z.nullable(
-    z.union([z.record(z.any()), z.array(z.any()), z.string()]),
-  ).optional(),
-  url: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    body: z.nullable(
+      z.union([z.string(), z.record(z.any()), z.array(z.number().int())]),
+    ).optional(),
+    method: z.string(),
+    response: z.nullable(
+      z.union([z.record(z.any()), z.array(z.any()), z.string()]),
+    ).optional(),
+    url: z.string(),
+  })
+);
 
 export function rawResponseToJSON(rawResponse: RawResponse): string {
   return JSON.stringify(RawResponse$outboundSchema.parse(rawResponse));

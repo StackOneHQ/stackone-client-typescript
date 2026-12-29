@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -142,7 +142,7 @@ export const ContentBlock4$inboundSchema: z.ZodType<
   ContentBlock4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function contentBlock4FromJSON(
   jsonString: string,
@@ -159,13 +159,15 @@ export const ContentBlockSourceValue$inboundSchema: z.ZodType<
   ContentBlockSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => ContentBlock4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => ContentBlock4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function contentBlockSourceValueFromJSON(
   jsonString: string,
@@ -182,29 +184,33 @@ export const ContentBlockValue$inboundSchema: z.ZodType<
   ContentBlockValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ContentBlockValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ContentBlockValue)
+);
 
 /** @internal */
 export const ContentBlockStatus$inboundSchema: z.ZodType<
   ContentBlockStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => ContentBlock4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ContentBlockValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => ContentBlock4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ContentBlockValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function contentBlockStatusFromJSON(
   jsonString: string,
@@ -221,7 +227,7 @@ export const ContentBlockSchemas4$inboundSchema: z.ZodType<
   ContentBlockSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function contentBlockSchemas4FromJSON(
   jsonString: string,
@@ -238,13 +244,15 @@ export const ContentBlockSchemasSourceValue$inboundSchema: z.ZodType<
   ContentBlockSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => ContentBlockSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => ContentBlockSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function contentBlockSchemasSourceValueFromJSON(
   jsonString: string,
@@ -261,29 +269,33 @@ export const ContentBlockSchemasValue$inboundSchema: z.ZodType<
   ContentBlockSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ContentBlockSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ContentBlockSchemasValue)
+);
 
 /** @internal */
 export const ContentBlockType$inboundSchema: z.ZodType<
   ContentBlockType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => ContentBlockSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ContentBlockSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => ContentBlockSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ContentBlockSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function contentBlockTypeFromJSON(
   jsonString: string,
@@ -300,27 +312,30 @@ export const ContentBlock$inboundSchema: z.ZodType<
   ContentBlock,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  content: z.nullable(z.string()).optional(),
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  status: z.nullable(z.lazy(() => ContentBlockStatus$inboundSchema)).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  type: z.nullable(z.lazy(() => ContentBlockType$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    content: z.nullable(z.string()).optional(),
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    status: z.nullable(z.lazy(() => ContentBlockStatus$inboundSchema))
+      .optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    type: z.nullable(z.lazy(() => ContentBlockType$inboundSchema)).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function contentBlockFromJSON(
   jsonString: string,

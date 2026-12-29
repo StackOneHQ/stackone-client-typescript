@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import * as b64$ from "../../../lib/base64.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,10 +28,12 @@ export const DownloadApiModel$inboundSchema: z.ZodType<
   DownloadApiModel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data: b64$.zodInbound,
-  headers: DownloadHeadersApiModel$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: b64$.zodInbound,
+    headers: DownloadHeadersApiModel$inboundSchema,
+  })
+);
 
 export function downloadApiModelFromJSON(
   jsonString: string,

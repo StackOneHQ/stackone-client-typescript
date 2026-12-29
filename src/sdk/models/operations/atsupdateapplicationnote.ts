@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -57,19 +57,21 @@ export const AtsUpdateApplicationNoteRequest$outboundSchema: z.ZodType<
   AtsUpdateApplicationNoteRequest$Outbound,
   z.ZodTypeDef,
   AtsUpdateApplicationNoteRequest
-> = z.object({
-  atsUpdateNotesRequestDto: shared.AtsUpdateNotesRequestDto$outboundSchema,
-  prefer: z.string().optional(),
-  id: z.string(),
-  subResourceId: z.string(),
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    atsUpdateNotesRequestDto: "AtsUpdateNotesRequestDto",
-    prefer: "Prefer",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    atsUpdateNotesRequestDto: shared.AtsUpdateNotesRequestDto$outboundSchema,
+    prefer: z.string().optional(),
+    id: z.string(),
+    subResourceId: z.string(),
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      atsUpdateNotesRequestDto: "AtsUpdateNotesRequestDto",
+      prefer: "Prefer",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function atsUpdateApplicationNoteRequestToJSON(
   atsUpdateApplicationNoteRequest: AtsUpdateApplicationNoteRequest,
@@ -86,21 +88,23 @@ export const AtsUpdateApplicationNoteResponse$inboundSchema: z.ZodType<
   AtsUpdateApplicationNoteResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  UpdateResult: shared.UpdateResult$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "UpdateResult": "updateResult",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    UpdateResult: shared.UpdateResult$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "UpdateResult": "updateResult",
+    });
+  })
+);
 
 export function atsUpdateApplicationNoteResponseFromJSON(
   jsonString: string,

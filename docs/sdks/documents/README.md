@@ -427,6 +427,7 @@ async function run() {
     prefer: "heartbeat",
     fields: "id,remote_id,name,description,url,created_at,updated_at,unified_custom_fields",
     filter: {
+      name: "Engineering",
       updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
     },
     updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
@@ -463,6 +464,7 @@ async function run() {
     prefer: "heartbeat",
     fields: "id,remote_id,name,description,url,created_at,updated_at,unified_custom_fields",
     filter: {
+      name: "Engineering",
       updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
     },
     updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
@@ -521,6 +523,7 @@ List Files
 <!-- UsageSnippet language="typescript" operationID="documents_list_files" method="get" path="/unified/documents/files" -->
 ```typescript
 import { StackOne } from "@stackone/stackone-client-ts";
+import { MineOnly, OrderBy, OrderDirection } from "@stackone/stackone-client-ts/sdk/models/operations";
 
 const stackOne = new StackOne({
   security: {
@@ -537,8 +540,13 @@ async function run() {
       content: "FAQ of the project",
       createdAfter: new Date("2020-01-01T00:00:00.000Z"),
       driveId: "1234567890",
+      fileType: "docs,pdf",
       folderId: "1234567890",
+      mimeType: "application/pdf,text/plain",
+      mineOnly: MineOnly.True,
       name: "john_doe_resume.pdf",
+      orderBy: OrderBy.UpdatedAt,
+      orderDirection: OrderDirection.Desc,
       updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
     },
     folderId: "1234567890",
@@ -563,6 +571,7 @@ The standalone function version of this method:
 ```typescript
 import { StackOneCore } from "@stackone/stackone-client-ts/core.js";
 import { documentsListFiles } from "@stackone/stackone-client-ts/funcs/documentsListFiles.js";
+import { MineOnly, OrderBy, OrderDirection } from "@stackone/stackone-client-ts/sdk/models/operations";
 
 // Use `StackOneCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -581,8 +590,13 @@ async function run() {
       content: "FAQ of the project",
       createdAfter: new Date("2020-01-01T00:00:00.000Z"),
       driveId: "1234567890",
+      fileType: "docs,pdf",
       folderId: "1234567890",
+      mimeType: "application/pdf,text/plain",
+      mineOnly: MineOnly.True,
       name: "john_doe_resume.pdf",
+      orderBy: OrderBy.UpdatedAt,
+      orderDirection: OrderDirection.Desc,
       updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
     },
     folderId: "1234567890",
@@ -644,6 +658,7 @@ List Folders
 <!-- UsageSnippet language="typescript" operationID="documents_list_folders" method="get" path="/unified/documents/folders" -->
 ```typescript
 import { StackOne } from "@stackone/stackone-client-ts";
+import { QueryParamMineOnly, QueryParamOrderBy, QueryParamOrderDirection } from "@stackone/stackone-client-ts/sdk/models/operations";
 
 const stackOne = new StackOne({
   security: {
@@ -658,8 +673,13 @@ async function run() {
     fields: "id,remote_id,name,description,url,size,path,owner_id,remote_owner_id,parent_folder_id,remote_parent_folder_id,drive_id,remote_drive_id,created_at,updated_at,has_content,has_children,is_root,all_parent_folder_ids,remote_all_parent_folder_ids,unified_custom_fields",
     filter: {
       driveId: "1234567890",
+      fileType: "folders",
       folderId: "1234567890",
+      mimeType: "application/vnd.google-apps.folder",
+      mineOnly: QueryParamMineOnly.True,
       name: "Engineering",
+      orderBy: QueryParamOrderBy.Name,
+      orderDirection: QueryParamOrderDirection.Asc,
       updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
     },
     folderId: "1234567890",
@@ -684,6 +704,7 @@ The standalone function version of this method:
 ```typescript
 import { StackOneCore } from "@stackone/stackone-client-ts/core.js";
 import { documentsListFolders } from "@stackone/stackone-client-ts/funcs/documentsListFolders.js";
+import { QueryParamMineOnly, QueryParamOrderBy, QueryParamOrderDirection } from "@stackone/stackone-client-ts/sdk/models/operations";
 
 // Use `StackOneCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -700,8 +721,13 @@ async function run() {
     fields: "id,remote_id,name,description,url,size,path,owner_id,remote_owner_id,parent_folder_id,remote_parent_folder_id,drive_id,remote_drive_id,created_at,updated_at,has_content,has_children,is_root,all_parent_folder_ids,remote_all_parent_folder_ids,unified_custom_fields",
     filter: {
       driveId: "1234567890",
+      fileType: "folders",
       folderId: "1234567890",
+      mimeType: "application/vnd.google-apps.folder",
+      mineOnly: QueryParamMineOnly.True,
       name: "Engineering",
+      orderBy: QueryParamOrderBy.Name,
+      orderDirection: QueryParamOrderDirection.Asc,
       updatedAfter: new Date("2020-01-01T00:00:00.000Z"),
     },
     folderId: "1234567890",

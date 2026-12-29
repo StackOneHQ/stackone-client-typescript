@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -96,8 +96,8 @@ export type Note = {
 };
 
 /** @internal */
-export const Note4$inboundSchema: z.ZodType<Note4, z.ZodTypeDef, unknown> = z
-  .object({});
+export const Note4$inboundSchema: z.ZodType<Note4, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function note4FromJSON(
   jsonString: string,
@@ -114,13 +114,15 @@ export const NoteSourceValue$inboundSchema: z.ZodType<
   NoteSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Note4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Note4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function noteSourceValueFromJSON(
   jsonString: string,
@@ -137,29 +139,31 @@ export const NoteValue$inboundSchema: z.ZodType<
   NoteValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(NoteValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(NoteValue));
 
 /** @internal */
 export const NoteVisibility$inboundSchema: z.ZodType<
   NoteVisibility,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Note4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(NoteValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Note4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(NoteValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function noteVisibilityFromJSON(
   jsonString: string,
@@ -172,36 +176,39 @@ export function noteVisibilityFromJSON(
 }
 
 /** @internal */
-export const Note$inboundSchema: z.ZodType<Note, z.ZodTypeDef, unknown> = z
-  .object({
-    author_id: z.nullable(z.string()).optional(),
-    content: z.nullable(z.array(NoteContentApiModel$inboundSchema)).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    deleted_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    id: z.nullable(z.string()).optional(),
-    remote_author_id: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    visibility: z.nullable(z.lazy(() => NoteVisibility$inboundSchema))
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "author_id": "authorId",
-      "created_at": "createdAt",
-      "deleted_at": "deletedAt",
-      "remote_author_id": "remoteAuthorId",
-      "remote_id": "remoteId",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+export const Note$inboundSchema: z.ZodType<Note, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      author_id: z.nullable(z.string()).optional(),
+      content: z.nullable(z.array(NoteContentApiModel$inboundSchema))
+        .optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      deleted_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      id: z.nullable(z.string()).optional(),
+      remote_author_id: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      visibility: z.nullable(z.lazy(() => NoteVisibility$inboundSchema))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "author_id": "authorId",
+        "created_at": "createdAt",
+        "deleted_at": "deletedAt",
+        "remote_author_id": "remoteAuthorId",
+        "remote_id": "remoteId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function noteFromJSON(
   jsonString: string,

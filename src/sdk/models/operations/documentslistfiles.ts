@@ -4,10 +4,36 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
+
+/**
+ * When "true", only include files owned by the authenticated account. Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). On Google Drive, matches nothing in Shared Drives because Shared Drive items have no individual owners.
+ */
+export enum MineOnly {
+  True = "true",
+  False = "false",
+}
+
+/**
+ * Field to order results by. Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). On Google Drive, defaults to asc for name and desc for updated_at, created_at, and size; ignored when filter[content] is set; large nested listings may be sorted only within each chunk.
+ */
+export enum OrderBy {
+  Name = "name",
+  UpdatedAt = "updated_at",
+  Size = "size",
+  CreatedAt = "created_at",
+}
+
+/**
+ * Direction to order results. Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). When order_by is omitted on Google Drive, sorts files by modifiedTime (or viewedByMeTime for drive_id=recent); ignored when filter[content] is set.
+ */
+export enum OrderDirection {
+  Asc = "asc",
+  Desc = "desc",
+}
 
 /**
  * Documents Files Filter
@@ -22,17 +48,37 @@ export type DocumentsListFilesQueryParamFilter = {
    */
   createdAfter?: Date | null | undefined;
   /**
-   * Use to only include Files within the specified Drive
+   * Use to only include Files within the specified Drive. On Google Drive, also accepts reserved values: root (My Drive), shared_with_me, recent, starred, and all. When folder_id is also provided, folder_id takes precedence over drive_id. Note: root or a Shared Drive ID alone returns top-level items only; adding name, content, mime_type, file_type, mine_only, or date filters widens the search (for root, corpora=user is used without a root parent clause, which may also include items shared directly with the user).
    */
   driveId?: string | null | undefined;
+  /**
+   * Comma-separated list of file type categories to filter by (docs, sheets, slides, pdf, images; folders is also accepted for cross-endpoint parity while /files excludes folders). Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). On Google Drive, categories match the item MIME type only (shortcuts have application/vnd.google-apps.shortcut).
+   */
+  fileType?: string | null | undefined;
   /**
    * Use to only include Files within the specified Folder. Required when requesting nested items
    */
   folderId?: string | null | undefined;
   /**
+   * Comma-separated list of MIME types to filter files by (max 20). Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). On Google Drive, filters match the item MIME type only (Google Drive search queries do not support filtering by shortcutDetails.targetMimeType).
+   */
+  mimeType?: string | null | undefined;
+  /**
+   * When "true", only include files owned by the authenticated account. Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). On Google Drive, matches nothing in Shared Drives because Shared Drive items have no individual owners.
+   */
+  mineOnly?: MineOnly | null | undefined;
+  /**
    * Search if the name of the file contains the string
    */
   name?: string | null | undefined;
+  /**
+   * Field to order results by. Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). On Google Drive, defaults to asc for name and desc for updated_at, created_at, and size; ignored when filter[content] is set; large nested listings may be sorted only within each chunk.
+   */
+  orderBy?: OrderBy | null | undefined;
+  /**
+   * Direction to order results. Support varies by connector (currently Google Drive only; unsupported connectors ignore this filter). When order_by is omitted on Google Drive, sorts files by modifiedTime (or viewedByMeTime for drive_id=recent); ignored when filter[content] is set.
+   */
+  orderDirection?: OrderDirection | null | undefined;
   /**
    * Use a string with a date to only select results updated after that given date
    */
@@ -123,12 +169,30 @@ export type DocumentsListFilesResponse = {
 };
 
 /** @internal */
+export const MineOnly$outboundSchema: z.ZodNativeEnum<typeof MineOnly> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MineOnly));
+
+/** @internal */
+export const OrderBy$outboundSchema: z.ZodNativeEnum<typeof OrderBy> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OrderBy));
+
+/** @internal */
+export const OrderDirection$outboundSchema: z.ZodNativeEnum<
+  typeof OrderDirection
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OrderDirection));
+
+/** @internal */
 export type DocumentsListFilesQueryParamFilter$Outbound = {
   content?: string | null | undefined;
   created_after?: string | null | undefined;
   drive_id?: string | null | undefined;
+  file_type?: string | null | undefined;
   folder_id?: string | null | undefined;
+  mime_type?: string | null | undefined;
+  mine_only?: string | null | undefined;
   name?: string | null | undefined;
+  order_by?: string | null | undefined;
+  order_direction?: string | null | undefined;
   updated_after?: string | null | undefined;
 };
 
@@ -137,21 +201,35 @@ export const DocumentsListFilesQueryParamFilter$outboundSchema: z.ZodType<
   DocumentsListFilesQueryParamFilter$Outbound,
   z.ZodTypeDef,
   DocumentsListFilesQueryParamFilter
-> = z.object({
-  content: z.nullable(z.string()).optional(),
-  createdAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  driveId: z.nullable(z.string()).optional(),
-  folderId: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    createdAfter: "created_after",
-    driveId: "drive_id",
-    folderId: "folder_id",
-    updatedAfter: "updated_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    content: z.nullable(z.string()).optional(),
+    createdAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    driveId: z.nullable(z.string()).optional(),
+    fileType: z.nullable(z.string()).optional(),
+    folderId: z.nullable(z.string()).optional(),
+    mimeType: z.nullable(z.string()).optional(),
+    mineOnly: z.nullable(MineOnly$outboundSchema).optional(),
+    name: z.nullable(z.string()).optional(),
+    orderBy: z.nullable(OrderBy$outboundSchema).optional(),
+    orderDirection: z.nullable(OrderDirection$outboundSchema).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      createdAfter: "created_after",
+      driveId: "drive_id",
+      fileType: "file_type",
+      folderId: "folder_id",
+      mimeType: "mime_type",
+      mineOnly: "mine_only",
+      orderBy: "order_by",
+      orderDirection: "order_direction",
+      updatedAfter: "updated_after",
+    });
+  })
+);
 
 export function documentsListFilesQueryParamFilterToJSON(
   documentsListFilesQueryParamFilter: DocumentsListFilesQueryParamFilter,
@@ -186,34 +264,37 @@ export const DocumentsListFilesRequest$outboundSchema: z.ZodType<
   DocumentsListFilesRequest$Outbound,
   z.ZodTypeDef,
   DocumentsListFilesRequest
-> = z.object({
-  prefer: z.string().optional(),
-  fields: z.nullable(z.string()).optional(),
-  filter: z.nullable(
-    z.lazy(() => DocumentsListFilesQueryParamFilter$outboundSchema),
-  ).optional(),
-  folderId: z.nullable(z.string()).optional(),
-  include: z.nullable(z.string()).optional(),
-  nestedItems: z.nullable(z.string().default("false")),
-  next: z.nullable(z.string()).optional(),
-  page: z.nullable(z.string()).optional(),
-  pageSize: z.nullable(z.string()).optional(),
-  proxy: z.nullable(z.record(z.any())).optional(),
-  raw: z.nullable(z.boolean()).optional(),
-  updatedAfter: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  xAccountId: z.string(),
-  xStackoneApiSessionToken: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    folderId: "folder_id",
-    nestedItems: "nested_items",
-    pageSize: "page_size",
-    updatedAfter: "updated_after",
-    xAccountId: "x-account-id",
-    xStackoneApiSessionToken: "x-stackone-api-session-token",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    fields: z.nullable(z.string()).optional(),
+    filter: z.nullable(
+      z.lazy(() => DocumentsListFilesQueryParamFilter$outboundSchema),
+    ).optional(),
+    folderId: z.nullable(z.string()).optional(),
+    include: z.nullable(z.string()).optional(),
+    nestedItems: z.nullable(z.string().default("false")),
+    next: z.nullable(z.string()).optional(),
+    page: z.nullable(z.string()).optional(),
+    pageSize: z.nullable(z.string()).optional(),
+    proxy: z.nullable(z.record(z.any())).optional(),
+    raw: z.nullable(z.boolean()).optional(),
+    updatedAfter: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    xAccountId: z.string(),
+    xStackoneApiSessionToken: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      folderId: "folder_id",
+      nestedItems: "nested_items",
+      pageSize: "page_size",
+      updatedAfter: "updated_after",
+      xAccountId: "x-account-id",
+      xStackoneApiSessionToken: "x-stackone-api-session-token",
+    });
+  })
+);
 
 export function documentsListFilesRequestToJSON(
   documentsListFilesRequest: DocumentsListFilesRequest,
@@ -228,21 +309,23 @@ export const DocumentsListFilesResponse$inboundSchema: z.ZodType<
   DocumentsListFilesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  FilesPaginated: shared.FilesPaginated$inboundSchema.optional(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "FilesPaginated": "filesPaginated",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    FilesPaginated: shared.FilesPaginated$inboundSchema.optional(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "FilesPaginated": "filesPaginated",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function documentsListFilesResponseFromJSON(
   jsonString: string,

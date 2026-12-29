@@ -2087,3 +2087,13 @@ Based on:
 - [typescript v4.35.0] .
 ### Releases
 - [NPM v4.35.0] https://www.npmjs.com/package/@stackone/stackone-client-ts/v/4.35.0 - .
+
+## 2026-12-28 09:12:49
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v4.36.0] .
+### Releases
+- [NPM v4.36.0] https://www.npmjs.com/package/@stackone/stackone-client-ts/v/4.36.0 - .

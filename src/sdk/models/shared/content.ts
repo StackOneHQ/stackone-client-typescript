@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -205,8 +205,8 @@ export type Content = {
 };
 
 /** @internal */
-export const Content2$inboundSchema: z.ZodNativeEnum<typeof Content2> = z
-  .nativeEnum(Content2);
+export const Content2$inboundSchema: z.ZodNativeEnum<typeof Content2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Content2));
 /** @internal */
 export const Content2$outboundSchema: z.ZodNativeEnum<typeof Content2> =
   Content2$inboundSchema;
@@ -216,7 +216,9 @@ export const ContentActive$inboundSchema: z.ZodType<
   ContentActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), Content2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Content2$inboundSchema])
+);
 /** @internal */
 export type ContentActive$Outbound = boolean | string;
 
@@ -225,7 +227,9 @@ export const ContentActive$outboundSchema: z.ZodType<
   ContentActive$Outbound,
   z.ZodTypeDef,
   ContentActive
-> = z.union([z.boolean(), Content2$outboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), Content2$outboundSchema])
+);
 
 export function contentActiveToJSON(contentActive: ContentActive): string {
   return JSON.stringify(ContentActive$outboundSchema.parse(contentActive));
@@ -245,7 +249,7 @@ export const Content4$inboundSchema: z.ZodType<
   Content4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
 export type Content4$Outbound = {};
 
@@ -254,7 +258,7 @@ export const Content4$outboundSchema: z.ZodType<
   Content4$Outbound,
   z.ZodTypeDef,
   Content4
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function content4ToJSON(content4: Content4): string {
   return JSON.stringify(Content4$outboundSchema.parse(content4));
@@ -274,13 +278,15 @@ export const ContentSourceValue$inboundSchema: z.ZodType<
   ContentSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Content4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Content4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 /** @internal */
 export type ContentSourceValue$Outbound =
   | string
@@ -294,13 +300,15 @@ export const ContentSourceValue$outboundSchema: z.ZodType<
   ContentSourceValue$Outbound,
   z.ZodTypeDef,
   ContentSourceValue
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => Content4$outboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => Content4$outboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function contentSourceValueToJSON(
   contentSourceValue: ContentSourceValue,
@@ -324,35 +332,37 @@ export const ContentValue$inboundSchema: z.ZodType<
   ContentValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ContentValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ContentValue));
 /** @internal */
 export const ContentValue$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   ContentValueOpen
-> = openEnums.outboundSchema(ContentValue);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(ContentValue));
 
 /** @internal */
 export const ContentContentType$inboundSchema: z.ZodType<
   ContentContentType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Content4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ContentValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Content4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ContentValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 /** @internal */
 export type ContentContentType$Outbound = {
   source_value?:
@@ -371,22 +381,24 @@ export const ContentContentType$outboundSchema: z.ZodType<
   ContentContentType$Outbound,
   z.ZodTypeDef,
   ContentContentType
-> = z.object({
-  sourceValue: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => Content4$outboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(ContentValue$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    sourceValue: "source_value",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    sourceValue: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => Content4$outboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(ContentValue$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sourceValue: "source_value",
+    });
+  })
+);
 
 export function contentContentTypeToJSON(
   contentContentType: ContentContentType,
@@ -407,55 +419,57 @@ export function contentContentTypeFromJSON(
 
 /** @internal */
 export const Content$inboundSchema: z.ZodType<Content, z.ZodTypeDef, unknown> =
-  z.object({
-    active: z.nullable(z.union([z.boolean(), Content2$inboundSchema]))
-      .optional(),
-    authors: z.nullable(z.array(AuthorModel$inboundSchema)).optional(),
-    categories: z.nullable(z.array(Category$inboundSchema)).optional(),
-    content_type: z.nullable(z.lazy(() => ContentContentType$inboundSchema))
-      .optional(),
-    content_url: z.nullable(z.string()).optional(),
-    course_ids: z.nullable(z.array(z.string())).optional(),
-    cover_url: z.nullable(z.string()).optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    description: z.nullable(z.string()).optional(),
-    duration: z.nullable(z.string()).optional(),
-    external_reference: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    languages: z.nullable(z.array(LanguageEnum$inboundSchema)).optional(),
-    localizations: z.nullable(z.array(LocalizationModel$inboundSchema))
-      .optional(),
-    mobile_launch_content_url: z.nullable(z.string()).optional(),
-    order: z.nullable(z.number()).optional(),
-    provider: z.nullable(z.string()).optional(),
-    remote_course_ids: z.nullable(z.array(z.string())).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    short_description: z.nullable(z.string()).optional(),
-    skills: z.nullable(z.array(Skills$inboundSchema)).optional(),
-    tags: z.nullable(z.array(z.string())).optional(),
-    title: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "content_type": "contentType",
-      "content_url": "contentUrl",
-      "course_ids": "courseIds",
-      "cover_url": "coverUrl",
-      "created_at": "createdAt",
-      "external_reference": "externalReference",
-      "mobile_launch_content_url": "mobileLaunchContentUrl",
-      "remote_course_ids": "remoteCourseIds",
-      "remote_id": "remoteId",
-      "short_description": "shortDescription",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: z.nullable(z.union([z.boolean(), Content2$inboundSchema]))
+        .optional(),
+      authors: z.nullable(z.array(AuthorModel$inboundSchema)).optional(),
+      categories: z.nullable(z.array(Category$inboundSchema)).optional(),
+      content_type: z.nullable(z.lazy(() => ContentContentType$inboundSchema))
+        .optional(),
+      content_url: z.nullable(z.string()).optional(),
+      course_ids: z.nullable(z.array(z.string())).optional(),
+      cover_url: z.nullable(z.string()).optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      description: z.nullable(z.string()).optional(),
+      duration: z.nullable(z.string()).optional(),
+      external_reference: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      languages: z.nullable(z.array(LanguageEnum$inboundSchema)).optional(),
+      localizations: z.nullable(z.array(LocalizationModel$inboundSchema))
+        .optional(),
+      mobile_launch_content_url: z.nullable(z.string()).optional(),
+      order: z.nullable(z.number()).optional(),
+      provider: z.nullable(z.string()).optional(),
+      remote_course_ids: z.nullable(z.array(z.string())).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      short_description: z.nullable(z.string()).optional(),
+      skills: z.nullable(z.array(Skills$inboundSchema)).optional(),
+      tags: z.nullable(z.array(z.string())).optional(),
+      title: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "content_type": "contentType",
+        "content_url": "contentUrl",
+        "course_ids": "courseIds",
+        "cover_url": "coverUrl",
+        "created_at": "createdAt",
+        "external_reference": "externalReference",
+        "mobile_launch_content_url": "mobileLaunchContentUrl",
+        "remote_course_ids": "remoteCourseIds",
+        "remote_id": "remoteId",
+        "short_description": "shortDescription",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 /** @internal */
 export type Content$Outbound = {
   active?: boolean | string | null | undefined;
@@ -490,51 +504,53 @@ export const Content$outboundSchema: z.ZodType<
   Content$Outbound,
   z.ZodTypeDef,
   Content
-> = z.object({
-  active: z.nullable(z.union([z.boolean(), Content2$outboundSchema]))
-    .optional(),
-  authors: z.nullable(z.array(AuthorModel$outboundSchema)).optional(),
-  categories: z.nullable(z.array(Category$outboundSchema)).optional(),
-  contentType: z.nullable(z.lazy(() => ContentContentType$outboundSchema))
-    .optional(),
-  contentUrl: z.nullable(z.string()).optional(),
-  courseIds: z.nullable(z.array(z.string())).optional(),
-  coverUrl: z.nullable(z.string()).optional(),
-  createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  description: z.nullable(z.string()).optional(),
-  duration: z.nullable(z.string()).optional(),
-  externalReference: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  languages: z.nullable(z.array(LanguageEnum$outboundSchema)).optional(),
-  localizations: z.nullable(z.array(LocalizationModel$outboundSchema))
-    .optional(),
-  mobileLaunchContentUrl: z.nullable(z.string()).optional(),
-  order: z.nullable(z.number()).optional(),
-  provider: z.nullable(z.string()).optional(),
-  remoteCourseIds: z.nullable(z.array(z.string())).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  shortDescription: z.nullable(z.string()).optional(),
-  skills: z.nullable(z.array(Skills$outboundSchema)).optional(),
-  tags: z.nullable(z.array(z.string())).optional(),
-  title: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-  updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contentType: "content_type",
-    contentUrl: "content_url",
-    courseIds: "course_ids",
-    coverUrl: "cover_url",
-    createdAt: "created_at",
-    externalReference: "external_reference",
-    mobileLaunchContentUrl: "mobile_launch_content_url",
-    remoteCourseIds: "remote_course_ids",
-    remoteId: "remote_id",
-    shortDescription: "short_description",
-    unifiedCustomFields: "unified_custom_fields",
-    updatedAt: "updated_at",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.nullable(z.union([z.boolean(), Content2$outboundSchema]))
+      .optional(),
+    authors: z.nullable(z.array(AuthorModel$outboundSchema)).optional(),
+    categories: z.nullable(z.array(Category$outboundSchema)).optional(),
+    contentType: z.nullable(z.lazy(() => ContentContentType$outboundSchema))
+      .optional(),
+    contentUrl: z.nullable(z.string()).optional(),
+    courseIds: z.nullable(z.array(z.string())).optional(),
+    coverUrl: z.nullable(z.string()).optional(),
+    createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    description: z.nullable(z.string()).optional(),
+    duration: z.nullable(z.string()).optional(),
+    externalReference: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    languages: z.nullable(z.array(LanguageEnum$outboundSchema)).optional(),
+    localizations: z.nullable(z.array(LocalizationModel$outboundSchema))
+      .optional(),
+    mobileLaunchContentUrl: z.nullable(z.string()).optional(),
+    order: z.nullable(z.number()).optional(),
+    provider: z.nullable(z.string()).optional(),
+    remoteCourseIds: z.nullable(z.array(z.string())).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    shortDescription: z.nullable(z.string()).optional(),
+    skills: z.nullable(z.array(Skills$outboundSchema)).optional(),
+    tags: z.nullable(z.array(z.string())).optional(),
+    title: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+    updatedAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contentType: "content_type",
+      contentUrl: "content_url",
+      courseIds: "course_ids",
+      coverUrl: "cover_url",
+      createdAt: "created_at",
+      externalReference: "external_reference",
+      mobileLaunchContentUrl: "mobile_launch_content_url",
+      remoteCourseIds: "remote_course_ids",
+      remoteId: "remote_id",
+      shortDescription: "short_description",
+      unifiedCustomFields: "unified_custom_fields",
+      updatedAt: "updated_at",
+    });
+  })
+);
 
 export function contentToJSON(content: Content): string {
   return JSON.stringify(Content$outboundSchema.parse(content));

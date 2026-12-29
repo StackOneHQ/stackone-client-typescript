@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,6 +35,10 @@ export type GuideStepMeta = {
    */
   displayScopes?: boolean | null | undefined;
   /**
+   * The connector profile setup field keys this step fills in, plus `callbackUrl` for the Callback URL
+   */
+  fields?: Array<string> | null | undefined;
+  /**
    * An image for the step
    */
   image?: GuideStepMetaImage | null | undefined;
@@ -53,10 +57,12 @@ export const GuideStepMetaImage$inboundSchema: z.ZodType<
   GuideStepMetaImage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  alt: z.string(),
-  src: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alt: z.string(),
+    src: z.string(),
+  })
+);
 
 export function guideStepMetaImageFromJSON(
   jsonString: string,
@@ -73,14 +79,18 @@ export const GuideStepMeta$inboundSchema: z.ZodType<
   GuideStepMeta,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  applicableScopes: z.nullable(z.array(z.string())).optional(),
-  content: z.string(),
-  displayScopes: z.nullable(z.boolean()).optional(),
-  image: z.nullable(z.lazy(() => GuideStepMetaImage$inboundSchema)).optional(),
-  list: z.nullable(z.array(z.string())).optional(),
-  title: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    applicableScopes: z.nullable(z.array(z.string())).optional(),
+    content: z.string(),
+    displayScopes: z.nullable(z.boolean()).optional(),
+    fields: z.nullable(z.array(z.string())).optional(),
+    image: z.nullable(z.lazy(() => GuideStepMetaImage$inboundSchema))
+      .optional(),
+    list: z.nullable(z.array(z.string())).optional(),
+    title: z.string(),
+  })
+);
 
 export function guideStepMetaFromJSON(
   jsonString: string,

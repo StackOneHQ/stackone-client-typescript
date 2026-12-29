@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -53,17 +53,19 @@ export const DocumentsUploadFileRequest$outboundSchema: z.ZodType<
   DocumentsUploadFileRequest$Outbound,
   z.ZodTypeDef,
   DocumentsUploadFileRequest
-> = z.object({
-  unifiedUploadRequestDto: shared.UnifiedUploadRequestDto$outboundSchema,
-  xAccountId: z.string(),
-  xStackoneApiSessionToken: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    unifiedUploadRequestDto: "UnifiedUploadRequestDto",
-    xAccountId: "x-account-id",
-    xStackoneApiSessionToken: "x-stackone-api-session-token",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    unifiedUploadRequestDto: shared.UnifiedUploadRequestDto$outboundSchema,
+    xAccountId: z.string(),
+    xStackoneApiSessionToken: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      unifiedUploadRequestDto: "UnifiedUploadRequestDto",
+      xAccountId: "x-account-id",
+      xStackoneApiSessionToken: "x-stackone-api-session-token",
+    });
+  })
+);
 
 export function documentsUploadFileRequestToJSON(
   documentsUploadFileRequest: DocumentsUploadFileRequest,
@@ -78,21 +80,23 @@ export const DocumentsUploadFileResponse$inboundSchema: z.ZodType<
   DocumentsUploadFileResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-  WriteResultApiModel: shared.WriteResultApiModel$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-    "WriteResultApiModel": "writeResultApiModel",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+    WriteResultApiModel: shared.WriteResultApiModel$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+      "WriteResultApiModel": "writeResultApiModel",
+    });
+  })
+);
 
 export function documentsUploadFileResponseFromJSON(
   jsonString: string,

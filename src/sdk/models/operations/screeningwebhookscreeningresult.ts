@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -53,17 +53,19 @@ export const ScreeningWebhookScreeningResultRequest$outboundSchema: z.ZodType<
   ScreeningWebhookScreeningResultRequest$Outbound,
   z.ZodTypeDef,
   ScreeningWebhookScreeningResultRequest
-> = z.object({
-  prefer: z.string().optional(),
-  screeningResultWebhook: shared.ScreeningResultWebhook$outboundSchema,
-  xAccountId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    prefer: "Prefer",
-    screeningResultWebhook: "ScreeningResultWebhook",
-    xAccountId: "x-account-id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    prefer: z.string().optional(),
+    screeningResultWebhook: shared.ScreeningResultWebhook$outboundSchema,
+    xAccountId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      prefer: "Prefer",
+      screeningResultWebhook: "ScreeningResultWebhook",
+      xAccountId: "x-account-id",
+    });
+  })
+);
 
 export function screeningWebhookScreeningResultRequestToJSON(
   screeningWebhookScreeningResultRequest:
@@ -81,22 +83,24 @@ export const ScreeningWebhookScreeningResultResponse$inboundSchema: z.ZodType<
   ScreeningWebhookScreeningResultResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  ScreeningResultWebhook: shared.ScreeningResultWebhook$inboundSchema
-    .optional(),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "ScreeningResultWebhook": "screeningResultWebhook",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    ScreeningResultWebhook: shared.ScreeningResultWebhook$inboundSchema
+      .optional(),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "ScreeningResultWebhook": "screeningResultWebhook",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function screeningWebhookScreeningResultResponseFromJSON(
   jsonString: string,

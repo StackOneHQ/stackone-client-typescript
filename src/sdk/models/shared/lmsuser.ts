@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -62,15 +62,17 @@ export type LmsUser = {
 };
 
 /** @internal */
-export const LmsUser2$inboundSchema: z.ZodNativeEnum<typeof LmsUser2> = z
-  .nativeEnum(LmsUser2);
+export const LmsUser2$inboundSchema: z.ZodNativeEnum<typeof LmsUser2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(LmsUser2));
 
 /** @internal */
 export const LmsUserActive$inboundSchema: z.ZodType<
   LmsUserActive,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), LmsUser2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), LmsUser2$inboundSchema])
+);
 
 export function lmsUserActiveFromJSON(
   jsonString: string,
@@ -84,32 +86,34 @@ export function lmsUserActiveFromJSON(
 
 /** @internal */
 export const LmsUser$inboundSchema: z.ZodType<LmsUser, z.ZodTypeDef, unknown> =
-  z.object({
-    active: z.nullable(z.union([z.boolean(), LmsUser2$inboundSchema]))
-      .optional(),
-    created_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-    email: z.nullable(z.string()).optional(),
-    external_reference: z.nullable(z.string()).optional(),
-    id: z.nullable(z.string()).optional(),
-    name: z.nullable(z.string()).optional(),
-    phone_number: z.nullable(z.string()).optional(),
-    remote_id: z.nullable(z.string()).optional(),
-    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-    updated_at: z.nullable(
-      z.string().datetime({ offset: true }).transform(v => new Date(v)),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "created_at": "createdAt",
-      "external_reference": "externalReference",
-      "phone_number": "phoneNumber",
-      "remote_id": "remoteId",
-      "unified_custom_fields": "unifiedCustomFields",
-      "updated_at": "updatedAt",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: z.nullable(z.union([z.boolean(), LmsUser2$inboundSchema]))
+        .optional(),
+      created_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      email: z.nullable(z.string()).optional(),
+      external_reference: z.nullable(z.string()).optional(),
+      id: z.nullable(z.string()).optional(),
+      name: z.nullable(z.string()).optional(),
+      phone_number: z.nullable(z.string()).optional(),
+      remote_id: z.nullable(z.string()).optional(),
+      unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+      updated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "created_at": "createdAt",
+        "external_reference": "externalReference",
+        "phone_number": "phoneNumber",
+        "remote_id": "remoteId",
+        "unified_custom_fields": "unifiedCustomFields",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function lmsUserFromJSON(
   jsonString: string,

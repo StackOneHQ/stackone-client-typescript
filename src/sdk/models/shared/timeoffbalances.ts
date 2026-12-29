@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -278,7 +278,7 @@ export const TimeOffBalances4$inboundSchema: z.ZodType<
   TimeOffBalances4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function timeOffBalances4FromJSON(
   jsonString: string,
@@ -295,13 +295,15 @@ export const TimeOffBalancesSourceValue$inboundSchema: z.ZodType<
   TimeOffBalancesSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TimeOffBalances4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TimeOffBalances4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function timeOffBalancesSourceValueFromJSON(
   jsonString: string,
@@ -318,29 +320,33 @@ export const TimeOffBalancesValue$inboundSchema: z.ZodType<
   TimeOffBalancesValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TimeOffBalancesValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TimeOffBalancesValue)
+);
 
 /** @internal */
 export const BalanceUnit$inboundSchema: z.ZodType<
   BalanceUnit,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TimeOffBalances4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TimeOffBalancesValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TimeOffBalances4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TimeOffBalancesValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function balanceUnitFromJSON(
   jsonString: string,
@@ -355,14 +361,16 @@ export function balanceUnitFromJSON(
 /** @internal */
 export const TimeOffBalances2$inboundSchema: z.ZodNativeEnum<
   typeof TimeOffBalances2
-> = z.nativeEnum(TimeOffBalances2);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TimeOffBalances2));
 
 /** @internal */
 export const IsUnlimited$inboundSchema: z.ZodType<
   IsUnlimited,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), TimeOffBalances2$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), TimeOffBalances2$inboundSchema])
+);
 
 export function isUnlimitedFromJSON(
   jsonString: string,
@@ -379,7 +387,7 @@ export const TimeOffBalancesSchemas4$inboundSchema: z.ZodType<
   TimeOffBalancesSchemas4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function timeOffBalancesSchemas4FromJSON(
   jsonString: string,
@@ -396,13 +404,15 @@ export const TimeOffBalancesSchemasSourceValue$inboundSchema: z.ZodType<
   TimeOffBalancesSchemasSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TimeOffBalancesSchemas4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TimeOffBalancesSchemas4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function timeOffBalancesSchemasSourceValueFromJSON(
   jsonString: string,
@@ -419,29 +429,33 @@ export const TimeOffBalancesSchemasValue$inboundSchema: z.ZodType<
   TimeOffBalancesSchemasValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TimeOffBalancesSchemasValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TimeOffBalancesSchemasValue)
+);
 
 /** @internal */
 export const TimeOffBalancesDurationUnit$inboundSchema: z.ZodType<
   TimeOffBalancesDurationUnit,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TimeOffBalancesSchemas4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TimeOffBalancesSchemasValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TimeOffBalancesSchemas4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TimeOffBalancesSchemasValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function timeOffBalancesDurationUnitFromJSON(
   jsonString: string,
@@ -458,7 +472,7 @@ export const TimeOffBalancesSchemasPolicy4$inboundSchema: z.ZodType<
   TimeOffBalancesSchemasPolicy4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function timeOffBalancesSchemasPolicy4FromJSON(
   jsonString: string,
@@ -475,13 +489,15 @@ export const TimeOffBalancesSchemasPolicySourceValue$inboundSchema: z.ZodType<
   TimeOffBalancesSchemasPolicySourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => TimeOffBalancesSchemasPolicy4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => TimeOffBalancesSchemasPolicy4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function timeOffBalancesSchemasPolicySourceValueFromJSON(
   jsonString: string,
@@ -504,29 +520,34 @@ export const TimeOffBalancesSchemasPolicyValue$inboundSchema: z.ZodType<
   TimeOffBalancesSchemasPolicyValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TimeOffBalancesSchemasPolicyValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TimeOffBalancesSchemasPolicyValue)
+);
 
 /** @internal */
 export const TimeOffBalancesType$inboundSchema: z.ZodType<
   TimeOffBalancesType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => TimeOffBalancesSchemasPolicy4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(TimeOffBalancesSchemasPolicyValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => TimeOffBalancesSchemasPolicy4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(TimeOffBalancesSchemasPolicyValue$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function timeOffBalancesTypeFromJSON(
   jsonString: string,
@@ -543,30 +564,33 @@ export const TimeOffBalancesPolicy$inboundSchema: z.ZodType<
   TimeOffBalancesPolicy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  description: z.nullable(z.string()).optional(),
-  duration_unit: z.nullable(
-    z.lazy(() => TimeOffBalancesDurationUnit$inboundSchema),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  name: z.nullable(z.string()).optional(),
-  reasons: z.nullable(z.array(Reason$inboundSchema)).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => TimeOffBalancesType$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "duration_unit": "durationUnit",
-    "remote_id": "remoteId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    description: z.nullable(z.string()).optional(),
+    duration_unit: z.nullable(
+      z.lazy(() => TimeOffBalancesDurationUnit$inboundSchema),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
+    reasons: z.nullable(z.array(Reason$inboundSchema)).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => TimeOffBalancesType$inboundSchema))
+      .optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "duration_unit": "durationUnit",
+      "remote_id": "remoteId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function timeOffBalancesPolicyFromJSON(
   jsonString: string,
@@ -583,46 +607,49 @@ export const TimeOffBalances$inboundSchema: z.ZodType<
   TimeOffBalances,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  balance_expiry_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  balance_start_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  balance_unit: z.nullable(z.lazy(() => BalanceUnit$inboundSchema)).optional(),
-  current_balance: z.nullable(z.number()).optional(),
-  employee_id: z.nullable(z.string()).optional(),
-  id: z.nullable(z.string()).optional(),
-  initial_balance: z.nullable(z.number()).optional(),
-  is_unlimited: z.nullable(
-    z.union([z.boolean(), TimeOffBalances2$inboundSchema]),
-  ).optional(),
-  policy: z.nullable(z.lazy(() => TimeOffBalancesPolicy$inboundSchema))
-    .optional(),
-  policy_id: z.nullable(z.string()).optional(),
-  remote_employee_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_policy_id: z.nullable(z.string()).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "balance_expiry_date": "balanceExpiryDate",
-    "balance_start_date": "balanceStartDate",
-    "balance_unit": "balanceUnit",
-    "current_balance": "currentBalance",
-    "employee_id": "employeeId",
-    "initial_balance": "initialBalance",
-    "is_unlimited": "isUnlimited",
-    "policy_id": "policyId",
-    "remote_employee_id": "remoteEmployeeId",
-    "remote_id": "remoteId",
-    "remote_policy_id": "remotePolicyId",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    balance_expiry_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    balance_start_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    balance_unit: z.nullable(z.lazy(() => BalanceUnit$inboundSchema))
+      .optional(),
+    current_balance: z.nullable(z.number()).optional(),
+    employee_id: z.nullable(z.string()).optional(),
+    id: z.nullable(z.string()).optional(),
+    initial_balance: z.nullable(z.number()).optional(),
+    is_unlimited: z.nullable(
+      z.union([z.boolean(), TimeOffBalances2$inboundSchema]),
+    ).optional(),
+    policy: z.nullable(z.lazy(() => TimeOffBalancesPolicy$inboundSchema))
+      .optional(),
+    policy_id: z.nullable(z.string()).optional(),
+    remote_employee_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_policy_id: z.nullable(z.string()).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "balance_expiry_date": "balanceExpiryDate",
+      "balance_start_date": "balanceStartDate",
+      "balance_unit": "balanceUnit",
+      "current_balance": "currentBalance",
+      "employee_id": "employeeId",
+      "initial_balance": "initialBalance",
+      "is_unlimited": "isUnlimited",
+      "policy_id": "policyId",
+      "remote_employee_id": "remoteEmployeeId",
+      "remote_id": "remoteId",
+      "remote_policy_id": "remotePolicyId",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function timeOffBalancesFromJSON(
   jsonString: string,

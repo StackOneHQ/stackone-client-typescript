@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -96,12 +96,14 @@ export const ScreeningResultScore$inboundSchema: z.ZodType<
   ScreeningResultScore,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  label: z.nullable(z.string()).optional(),
-  max: z.nullable(z.string()).optional(),
-  min: z.nullable(z.string()).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    label: z.nullable(z.string()).optional(),
+    max: z.nullable(z.string()).optional(),
+    min: z.nullable(z.string()).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 /** @internal */
 export type ScreeningResultScore$Outbound = {
   label?: string | null | undefined;
@@ -115,12 +117,14 @@ export const ScreeningResultScore$outboundSchema: z.ZodType<
   ScreeningResultScore$Outbound,
   z.ZodTypeDef,
   ScreeningResultScore
-> = z.object({
-  label: z.nullable(z.string()).optional(),
-  max: z.nullable(z.string()).optional(),
-  min: z.nullable(z.string()).optional(),
-  value: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    label: z.nullable(z.string()).optional(),
+    max: z.nullable(z.string()).optional(),
+    min: z.nullable(z.string()).optional(),
+    value: z.nullable(z.string()).optional(),
+  })
+);
 
 export function screeningResultScoreToJSON(
   screeningResultScore: ScreeningResultScore,
@@ -144,45 +148,51 @@ export const ScreeningResultStatus$inboundSchema: z.ZodType<
   ScreeningResultStatusOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ScreeningResultStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ScreeningResultStatus)
+);
 /** @internal */
 export const ScreeningResultStatus$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
   ScreeningResultStatusOpen
-> = openEnums.outboundSchema(ScreeningResultStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(ScreeningResultStatus)
+);
 
 /** @internal */
 export const ScreeningResult$inboundSchema: z.ZodType<
   ScreeningResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  order_id: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  result_url: z.nullable(z.string()).optional(),
-  score: z.nullable(z.lazy(() => ScreeningResultScore$inboundSchema))
-    .optional(),
-  start_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  status: z.nullable(ScreeningResultStatus$inboundSchema).optional(),
-  submission_date: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  summary: z.nullable(z.string()).optional(),
-  unified_custom_fields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "order_id": "orderId",
-    "remote_id": "remoteId",
-    "result_url": "resultUrl",
-    "start_date": "startDate",
-    "submission_date": "submissionDate",
-    "unified_custom_fields": "unifiedCustomFields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    order_id: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    result_url: z.nullable(z.string()).optional(),
+    score: z.nullable(z.lazy(() => ScreeningResultScore$inboundSchema))
+      .optional(),
+    start_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    status: z.nullable(ScreeningResultStatus$inboundSchema).optional(),
+    submission_date: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    summary: z.nullable(z.string()).optional(),
+    unified_custom_fields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "order_id": "orderId",
+      "remote_id": "remoteId",
+      "result_url": "resultUrl",
+      "start_date": "startDate",
+      "submission_date": "submissionDate",
+      "unified_custom_fields": "unifiedCustomFields",
+    });
+  })
+);
 /** @internal */
 export type ScreeningResult$Outbound = {
   id?: string | null | undefined;
@@ -202,29 +212,31 @@ export const ScreeningResult$outboundSchema: z.ZodType<
   ScreeningResult$Outbound,
   z.ZodTypeDef,
   ScreeningResult
-> = z.object({
-  id: z.nullable(z.string()).optional(),
-  orderId: z.nullable(z.string()).optional(),
-  remoteId: z.nullable(z.string()).optional(),
-  resultUrl: z.nullable(z.string()).optional(),
-  score: z.nullable(z.lazy(() => ScreeningResultScore$outboundSchema))
-    .optional(),
-  startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
-  status: z.nullable(ScreeningResultStatus$outboundSchema).optional(),
-  submissionDate: z.nullable(z.date().transform(v => v.toISOString()))
-    .optional(),
-  summary: z.nullable(z.string()).optional(),
-  unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    orderId: "order_id",
-    remoteId: "remote_id",
-    resultUrl: "result_url",
-    startDate: "start_date",
-    submissionDate: "submission_date",
-    unifiedCustomFields: "unified_custom_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.nullable(z.string()).optional(),
+    orderId: z.nullable(z.string()).optional(),
+    remoteId: z.nullable(z.string()).optional(),
+    resultUrl: z.nullable(z.string()).optional(),
+    score: z.nullable(z.lazy(() => ScreeningResultScore$outboundSchema))
+      .optional(),
+    startDate: z.nullable(z.date().transform(v => v.toISOString())).optional(),
+    status: z.nullable(ScreeningResultStatus$outboundSchema).optional(),
+    submissionDate: z.nullable(z.date().transform(v => v.toISOString()))
+      .optional(),
+    summary: z.nullable(z.string()).optional(),
+    unifiedCustomFields: z.nullable(z.record(z.any())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      orderId: "order_id",
+      remoteId: "remote_id",
+      resultUrl: "result_url",
+      startDate: "start_date",
+      submissionDate: "submission_date",
+      unifiedCustomFields: "unified_custom_fields",
+    });
+  })
+);
 
 export function screeningResultToJSON(
   screeningResult: ScreeningResult,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -43,9 +43,11 @@ export const StackoneGetConnectSessionRequest$outboundSchema: z.ZodType<
   StackoneGetConnectSessionRequest$Outbound,
   z.ZodTypeDef,
   StackoneGetConnectSessionRequest
-> = z.object({
-  id: z.number(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.number(),
+  })
+);
 
 export function stackoneGetConnectSessionRequestToJSON(
   stackoneGetConnectSessionRequest: StackoneGetConnectSessionRequest,
@@ -62,21 +64,23 @@ export const StackoneGetConnectSessionResponse$inboundSchema: z.ZodType<
   StackoneGetConnectSessionResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ConnectSession: shared.ConnectSession$inboundSchema.optional(),
-  ContentType: z.string(),
-  Headers: z.record(z.array(z.string())).default({}),
-  StatusCode: z.number().int(),
-  RawResponse: z.instanceof(Response),
-}).transform((v) => {
-  return remap$(v, {
-    "ConnectSession": "connectSession",
-    "ContentType": "contentType",
-    "Headers": "headers",
-    "StatusCode": "statusCode",
-    "RawResponse": "rawResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ConnectSession: shared.ConnectSession$inboundSchema.optional(),
+    ContentType: z.string(),
+    Headers: z.record(z.array(z.string())).default({}),
+    StatusCode: z.number().int(),
+    RawResponse: z.instanceof(Response),
+  }).transform((v) => {
+    return remap$(v, {
+      "ConnectSession": "connectSession",
+      "ContentType": "contentType",
+      "Headers": "headers",
+      "StatusCode": "statusCode",
+      "RawResponse": "rawResponse",
+    });
+  })
+);
 
 export function stackoneGetConnectSessionResponseFromJSON(
   jsonString: string,

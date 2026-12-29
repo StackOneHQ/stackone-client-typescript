@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -124,16 +124,19 @@ export type ConnectSessionTokenAuthLink = {
 
 /** @internal */
 export const ConnectSessionTokenAuthLinkCategories$inboundSchema:
-  z.ZodNativeEnum<typeof ConnectSessionTokenAuthLinkCategories> = z.nativeEnum(
-    ConnectSessionTokenAuthLinkCategories,
-  );
+  z.ZodNativeEnum<typeof ConnectSessionTokenAuthLinkCategories> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ConnectSessionTokenAuthLinkCategories)
+    );
 
 /** @internal */
 export const ConnectSessionTokenAuthLinkStatus$inboundSchema: z.ZodType<
   ConnectSessionTokenAuthLinkStatusOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ConnectSessionTokenAuthLinkStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ConnectSessionTokenAuthLinkStatus)
+);
 
 /** @internal */
 export const ConnectSessionTokenAuthLinkLatestConnectionAttempt$inboundSchema:
@@ -141,28 +144,30 @@ export const ConnectSessionTokenAuthLinkLatestConnectionAttempt$inboundSchema:
     ConnectSessionTokenAuthLinkLatestConnectionAttempt,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    account_secure_id: z.nullable(z.string()).optional(),
-    created_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ),
-    id: z.string(),
-    oauth_error_code: z.nullable(z.string()).optional(),
-    oauth_error_description: z.nullable(z.string()).optional(),
-    status: z.nullable(ConnectSessionTokenAuthLinkStatus$inboundSchema)
-      .optional(),
-    updated_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "account_secure_id": "accountSecureId",
-      "created_at": "createdAt",
-      "oauth_error_code": "oauthErrorCode",
-      "oauth_error_description": "oauthErrorDescription",
-      "updated_at": "updatedAt",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      account_secure_id: z.nullable(z.string()).optional(),
+      created_at: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
+      id: z.string(),
+      oauth_error_code: z.nullable(z.string()).optional(),
+      oauth_error_description: z.nullable(z.string()).optional(),
+      status: z.nullable(ConnectSessionTokenAuthLinkStatus$inboundSchema)
+        .optional(),
+      updated_at: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "account_secure_id": "accountSecureId",
+        "created_at": "createdAt",
+        "oauth_error_code": "oauthErrorCode",
+        "oauth_error_description": "oauthErrorDescription",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function connectSessionTokenAuthLinkLatestConnectionAttemptFromJSON(
   jsonString: string,
@@ -185,7 +190,7 @@ export const ConnectSessionTokenAuthLinkMetadata$inboundSchema: z.ZodType<
   ConnectSessionTokenAuthLinkMetadata,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function connectSessionTokenAuthLinkMetadataFromJSON(
   jsonString: string,
@@ -203,59 +208,65 @@ export const ConnectSessionTokenAuthLinkType$inboundSchema: z.ZodType<
   ConnectSessionTokenAuthLinkTypeOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ConnectSessionTokenAuthLinkType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ConnectSessionTokenAuthLinkType)
+);
 
 /** @internal */
 export const ConnectSessionTokenAuthLink$inboundSchema: z.ZodType<
   ConnectSessionTokenAuthLink,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_id: z.nullable(z.string()).optional(),
-  auth_link_url: z.string(),
-  categories: z.nullable(
-    z.array(ConnectSessionTokenAuthLinkCategories$inboundSchema),
-  ).optional(),
-  connector_profile_id: z.nullable(z.string()).optional(),
-  connector_profile_ids: z.nullable(z.array(z.string())).optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  external_trigger_token: z.nullable(z.string()).optional(),
-  id: z.number(),
-  integration_id: z.nullable(z.string()).optional(),
-  label: z.nullable(z.string()).optional(),
-  latest_connection_attempt: z.nullable(
-    z.lazy(() =>
-      ConnectSessionTokenAuthLinkLatestConnectionAttempt$inboundSchema
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_id: z.nullable(z.string()).optional(),
+    auth_link_url: z.string(),
+    categories: z.nullable(
+      z.array(ConnectSessionTokenAuthLinkCategories$inboundSchema),
+    ).optional(),
+    connector_profile_id: z.nullable(z.string()).optional(),
+    connector_profile_ids: z.nullable(z.array(z.string())).optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
     ),
-  ).optional(),
-  metadata: z.nullable(
-    z.lazy(() => ConnectSessionTokenAuthLinkMetadata$inboundSchema),
-  ).optional(),
-  organization_id: z.string(),
-  origin_owner_id: z.string(),
-  origin_owner_name: z.string(),
-  origin_username: z.nullable(z.string()).optional(),
-  project_id: z.string(),
-  provider: z.nullable(z.string()).optional(),
-  token: z.string(),
-  type: z.nullable(ConnectSessionTokenAuthLinkType$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_id": "accountId",
-    "auth_link_url": "authLinkUrl",
-    "connector_profile_id": "connectorProfileId",
-    "connector_profile_ids": "connectorProfileIds",
-    "created_at": "createdAt",
-    "external_trigger_token": "externalTriggerToken",
-    "integration_id": "integrationId",
-    "latest_connection_attempt": "latestConnectionAttempt",
-    "organization_id": "organizationId",
-    "origin_owner_id": "originOwnerId",
-    "origin_owner_name": "originOwnerName",
-    "origin_username": "originUsername",
-    "project_id": "projectId",
-  });
-});
+    external_trigger_token: z.nullable(z.string()).optional(),
+    id: z.number(),
+    integration_id: z.nullable(z.string()).optional(),
+    label: z.nullable(z.string()).optional(),
+    latest_connection_attempt: z.nullable(
+      z.lazy(() =>
+        ConnectSessionTokenAuthLinkLatestConnectionAttempt$inboundSchema
+      ),
+    ).optional(),
+    metadata: z.nullable(
+      z.lazy(() => ConnectSessionTokenAuthLinkMetadata$inboundSchema),
+    ).optional(),
+    organization_id: z.string(),
+    origin_owner_id: z.string(),
+    origin_owner_name: z.string(),
+    origin_username: z.nullable(z.string()).optional(),
+    project_id: z.string(),
+    provider: z.nullable(z.string()).optional(),
+    token: z.string(),
+    type: z.nullable(ConnectSessionTokenAuthLinkType$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_id": "accountId",
+      "auth_link_url": "authLinkUrl",
+      "connector_profile_id": "connectorProfileId",
+      "connector_profile_ids": "connectorProfileIds",
+      "created_at": "createdAt",
+      "external_trigger_token": "externalTriggerToken",
+      "integration_id": "integrationId",
+      "latest_connection_attempt": "latestConnectionAttempt",
+      "organization_id": "organizationId",
+      "origin_owner_id": "originOwnerId",
+      "origin_owner_name": "originOwnerName",
+      "origin_username": "originUsername",
+      "project_id": "projectId",
+    });
+  })
+);
 
 export function connectSessionTokenAuthLinkFromJSON(
   jsonString: string,

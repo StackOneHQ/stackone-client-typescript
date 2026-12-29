@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
-import { safeParse } from "../../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -114,7 +114,7 @@ export const InterviewPart4$inboundSchema: z.ZodType<
   InterviewPart4,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function interviewPart4FromJSON(
   jsonString: string,
@@ -131,13 +131,15 @@ export const InterviewPartSourceValue$inboundSchema: z.ZodType<
   InterviewPartSourceValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-  z.lazy(() => InterviewPart4$inboundSchema),
-  z.array(z.any()),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.lazy(() => InterviewPart4$inboundSchema),
+    z.array(z.any()),
+  ])
+);
 
 export function interviewPartSourceValueFromJSON(
   jsonString: string,
@@ -154,29 +156,33 @@ export const InterviewPartValue$inboundSchema: z.ZodType<
   InterviewPartValueOpen,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(InterviewPartValue);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(InterviewPartValue)
+);
 
 /** @internal */
 export const InterviewPartType$inboundSchema: z.ZodType<
   InterviewPartType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  source_value: z.nullable(
-    z.union([
-      z.string(),
-      z.number(),
-      z.boolean(),
-      z.lazy(() => InterviewPart4$inboundSchema),
-      z.array(z.any()),
-    ]),
-  ).optional(),
-  value: z.nullable(InterviewPartValue$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "source_value": "sourceValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    source_value: z.nullable(
+      z.union([
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.lazy(() => InterviewPart4$inboundSchema),
+        z.array(z.any()),
+      ]),
+    ).optional(),
+    value: z.nullable(InterviewPartValue$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "source_value": "sourceValue",
+    });
+  })
+);
 
 export function interviewPartTypeFromJSON(
   jsonString: string,
@@ -193,40 +199,42 @@ export const InterviewPart$inboundSchema: z.ZodType<
   InterviewPart,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  end_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  id: z.nullable(z.string()).optional(),
-  interviewer_ids: z.nullable(z.array(z.string())).optional(),
-  meeting_provider: z.nullable(z.string()).optional(),
-  meeting_url: z.nullable(z.string()).optional(),
-  remote_id: z.nullable(z.string()).optional(),
-  remote_interviewer_ids: z.nullable(z.array(z.string())).optional(),
-  start_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  title: z.nullable(z.string()).optional(),
-  type: z.nullable(z.lazy(() => InterviewPartType$inboundSchema)).optional(),
-  updated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "end_at": "endAt",
-    "interviewer_ids": "interviewerIds",
-    "meeting_provider": "meetingProvider",
-    "meeting_url": "meetingUrl",
-    "remote_id": "remoteId",
-    "remote_interviewer_ids": "remoteInterviewerIds",
-    "start_at": "startAt",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    end_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    id: z.nullable(z.string()).optional(),
+    interviewer_ids: z.nullable(z.array(z.string())).optional(),
+    meeting_provider: z.nullable(z.string()).optional(),
+    meeting_url: z.nullable(z.string()).optional(),
+    remote_id: z.nullable(z.string()).optional(),
+    remote_interviewer_ids: z.nullable(z.array(z.string())).optional(),
+    start_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    title: z.nullable(z.string()).optional(),
+    type: z.nullable(z.lazy(() => InterviewPartType$inboundSchema)).optional(),
+    updated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "end_at": "endAt",
+      "interviewer_ids": "interviewerIds",
+      "meeting_provider": "meetingProvider",
+      "meeting_url": "meetingUrl",
+      "remote_id": "remoteId",
+      "remote_interviewer_ids": "remoteInterviewerIds",
+      "start_at": "startAt",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function interviewPartFromJSON(
   jsonString: string,
